@@ -2,10 +2,12 @@
 // 🎨 DOMAIN COLOR SYSTEM
 // ================================
 const DOMAINS = {
-  hardware: { label: "HARDWARE & MECHANICAL", color: "#22c55e" },
-  systems: { label: "SYSTEMS & CONTROL", color: "#ff8000" },
+  hardware: { label: "DESIGN & PROTOTYPING", color: "#22c55e" },
+  systems: { label: "ANALYSIS, CONTROLS & SIMULATION", color: "#ff8000" },
+  robotics: { label: "ROBOTICS, MECHATRONICS & HARDWARE", color: "#a855f7" },
+  product: { label: "PROGRAMMING & AI / ML", color: "#facc15" },
+  manufacturing: { label: "MANUFACTURING & CONTINUOUS IMPROVEMENT", color: "#f43f5e" },
   experimental: { label: "EXPERIMENTATION & RESEARCH", color: "#38bdf8" },
-  product: { label: "SOFTWARE & PRODUCT", color: "#facc15" },
   leadership: { label: "LEADERSHIP & INITIATIVE", color: "#9ca3af" }
 };
 
@@ -13,27 +15,81 @@ const DOMAINS = {
 // 🏷️ TAG REGISTRY
 // ================================
 const TAGS = {
+  // ---- Design & Prototyping ----
   cad: { label: "CAD", domain: "hardware" },
-  fea: { label: "FEA", domain: "hardware" },
-  printing3d: { label: "3D PRINTING", domain: "hardware" },
+  solidworks: { label: "SOLIDWORKS", domain: "hardware" },
+  onshape: { label: "ONSHAPE", domain: "hardware" },
+  autocad: { label: "AUTOCAD", domain: "hardware" },
+  gdt: { label: "GD&T (ASME Y14.5)", domain: "hardware" },
+  dfma: { label: "DFMA", domain: "hardware" },
+  tolerance: { label: "TOLERANCE STACK-UP", domain: "hardware" },
+  drawings: { label: "TECHNICAL DRAWINGS", domain: "hardware" },
+  prototyping: { label: "RAPID PROTOTYPING", domain: "hardware" },
+  printing3d: { label: "FDM 3D PRINTING", domain: "hardware" },
+  fixtures: { label: "FIXTURE DESIGN", domain: "hardware" },
 
+  // ---- Analysis, Controls & Simulation ----
+  fea: { label: "FEA", domain: "systems" },
+  ansys: { label: "ANSYS", domain: "systems" },
+  stress: { label: "STRESS & STRAIN ANALYSIS", domain: "systems" },
   matlab: { label: "MATLAB", domain: "systems" },
   simulink: { label: "SIMULINK", domain: "systems" },
-  python: { label: "PYTHON", domain: "systems" },
-  ml: { label: "MACHINE LEARNING", domain: "systems" },
+  statespace: { label: "STATE-SPACE MODELING", domain: "systems" },
+  digitaltwin: { label: "DIGITAL TWIN", domain: "systems" },
+  orbital: { label: "ORBITAL MECHANICS", domain: "systems" },
+  quaternion: { label: "QUATERNION DYNAMICS", domain: "systems" },
+  adcs: { label: "CLOSED-LOOP ADCS", domain: "systems" },
+  ekf: { label: "EXTENDED KALMAN FILTER", domain: "systems" },
+  pdcontrol: { label: "PD CONTROL", domain: "systems" },
+  multiagent: { label: "MULTI-AGENT CONTROL", domain: "systems" },
+  gazebo: { label: "GAZEBO", domain: "systems" },
+  hil: { label: "HIL SIMULATION", domain: "systems" },
 
+  // ---- Robotics, Mechatronics & Hardware ----
+  mechatronics: { label: "MECHATRONICS", domain: "robotics" },
+  electromech: { label: "ELECTROMECHANICAL SYSTEMS", domain: "robotics" },
+  ros: { label: "ROS", domain: "robotics" },
+  arduino: { label: "ARDUINO", domain: "robotics" },
+  plc: { label: "PLC", domain: "robotics" },
+  pneumatics: { label: "PNEUMATICS", domain: "robotics" },
+  sensors: { label: "SENSOR INTEGRATION", domain: "robotics" },
+  actuators: { label: "ACTUATORS & MOTORS", domain: "robotics" },
+  testing: { label: "SYSTEM TESTING", domain: "robotics" },
+
+  // ---- Programming & AI / ML ----
+  python: { label: "PYTHON", domain: "product" },
+  ml: { label: "DEEP LEARNING", domain: "product" },
+  pytorch: { label: "PYTORCH", domain: "product" },
+  tensorflow: { label: "TENSORFLOW", domain: "product" },
+  vscode: { label: "VS CODE", domain: "product" },
+  git: { label: "GIT", domain: "product" },
+  github: { label: "GITHUB", domain: "product" },
+  kaggle: { label: "KAGGLE", domain: "product" },
+  web: { label: "WEB DEVELOPMENT", domain: "product" },
+
+  // ---- Manufacturing, Continuous Improvement & Operations ----
+  leansixsigma: { label: "LEAN SIX SIGMA", domain: "manufacturing" },
+  dmaic: { label: "DMAIC", domain: "manufacturing" },
+  kaizen: { label: "KAIZEN", domain: "manufacturing" },
+  rca: { label: "ROOT CAUSE ANALYSIS", domain: "manufacturing" },
+  capa: { label: "CAPA", domain: "manufacturing" },
+  fives: { label: "5S", domain: "manufacturing" },
+  pokayoke: { label: "POKA-YOKE", domain: "manufacturing" },
+  vsm: { label: "VALUE STREAM MAPPING", domain: "manufacturing" },
+  sops: { label: "SOPs & WORK INSTRUCTIONS", domain: "manufacturing" },
+  kpi: { label: "KPI TRACKING", domain: "manufacturing" },
+  safety: { label: "OSHA & LOTO", domain: "manufacturing" },
+
+  // ---- Experimentation & Research ----
   research: { label: "RESEARCH", domain: "experimental" },
   data: { label: "DATA ANALYSIS", domain: "experimental" },
-  hackathon: { label: "HACKATHON", domain: "experimental" },
-
-  web: { label: "WEB DEVELOPMENT", domain: "product" },
-  github: { label: "GITHUB", domain: "product" }
+  hackathon: { label: "HACKATHON", domain: "experimental" }
 };
 
 // ================================
 // 🖼️ MEDIA PLACEHOLDER [Temporary]
 // ================================
-const PLACEHOLDER_IMAGE = "assets/images/project-placeholder.jpg";
+const PLACEHOLDER_IMAGE = "assets/general/project-placeholder.jpg";
 
 // ============================================================================================
 // 🚀 PROJECT DATA
@@ -50,121 +106,117 @@ const projects = [
     progress: "complete",
     years: [2025],
     tags: ["matlab", "simulink"],
-    thumbnail: "assets/thumbnails/jeopardy-clashroyale.jpg",
+    thumbnail: "assets/projects/jeopardy-clashroyale/thumbnail.jpg",
 
     summary:
-      "Interactive MATLAB-based game system combining App Designer UI architecture with Simulink-driven logic and synchronized multimedia effects.",
+      "A five-window Jeopardy game built in MATLAB App Designer and Simulink, with an Excel-driven question bank, timed difficulty levels, and turn-based multiplayer.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-This semester-long project involved building a fully interactive Jeopardy-style game in MATLAB using App Designer and Simulink. The system combined structured backend logic with a Clash Royale–themed visual and audio experience, resulting in a polished, multi-window game application.
+A semester-long team project to build a complete, playable Jeopardy-style game in MATLAB, themed around Clash Royale. I helped design both the user interface and the backend game engine.
 </p>
 
-<h3>What I Built</h3>
-<p>
-I helped architect both the frontend UI and the backend game engine. The application includes multiple windows (Main Menu, Single Player, Multiplayer, Instructions, and End Screen) with smooth navigation managed through structured callbacks and event-driven logic.
-</p>
-
-<p>
-The backend was designed to handle question selection, answer validation, score tracking, difficulty-based timers, randomized Double Jeopardy functionality, and turn-based multiplayer logic. All game data (questions, answers, hints, point values) is dynamically loaded from external Excel spreadsheets through a custom data pipeline, making the system scalable and easy to update.
-</p>
-
-<h3>Technical Focus</h3>
+<h3>At a Glance</h3>
 <ul>
-  <li>Event-driven programming using MATLAB App Designer</li>
-  <li>Custom function development for gameplay logic</li>
-  <li>External data integration and runtime parsing</li>
-  <li>State management across multiple UI windows</li>
-  <li>Debugging large interconnected callback systems</li>
+  <li><strong>5 connected windows:</strong> Main Menu, Single Player, Multiplayer, Instructions, and End Screen</li>
+  <li><strong>Data-driven content:</strong> questions, answers, hints, and point values load from Excel at runtime, so the game can be updated without touching code</li>
+  <li><strong>Full game logic:</strong> answer checking, scoring, difficulty-based timers, randomized Double Jeopardy, and turn-based multiplayer</li>
 </ul>
 
+<h3>What I Did</h3>
+<ul>
+  <li>Structured navigation between windows with event-driven callbacks and shared game state.</li>
+  <li>Wrote custom functions for question selection, answer validation, scoring, and timers.</li>
+  <li>Built the pipeline that reads and parses the Excel question bank at runtime.</li>
+  <li>Debugged a large set of interconnected callbacks across multiple windows.</li>
+</ul>
+
+<h3>What I Learned</h3>
 <p>
-The final result is a structured, modular MATLAB application that blends UI design, backend system architecture, and real-time logic control into a cohesive interactive game platform.
-</p> `,
+How to organize a larger piece of software so it stays maintainable: separating content from code, keeping state consistent across windows, and debugging systems where one callback triggers many others.
+</p>
+
+<h3>Tools</h3>
+<ul>
+  <li>MATLAB App Designer, Simulink, Excel data integration</li>
+</ul>`,
 
     media: [
-      { type: "image", src: "assets/media/images/jeopardy-clashroyale.png", label: "Screenshot of the Game MainMenu UI" },
-      { type: "video", src: "assets/media/videos/jeopardy-clashroyale.mp4", label: "Screen Recording of the Game System in Action" }
+      { type: "image", src: "assets/projects/jeopardy-clashroyale/jeopardy-clashroyale.png", label: "Screenshot of the Game Main Menu" },
+      { type: "video", src: "assets/projects/jeopardy-clashroyale/jeopardy-clashroyale.mp4", label: "Screen Recording of the Game in Action" }
     ],
 
     attachments: [
-      { label: "Project Files (.zip)", src: "assets/attachments/zips/jeopardy-clashroyale.zip" }
+      { label: "Project Files (.zip)", src: "assets/projects/jeopardy-clashroyale/jeopardy-clashroyale.zip" }
     ]
   },
 
   {
     id: "gravityspy-ml",
     title: "GravitySPY ML Framework",
-    subtitle: "Gravitational Wave Data Classification",
+    subtitle: "Multi-View Deep Learning for Gravitational Wave Glitch Classification",
     status: "highlighted",
     progress: "complete",
     years: [2024],
-    tags: ["python", "ml", "data", "research"],
-    thumbnail: "assets/thumbnails/gravityspy-ml.png",
+    tags: ["python", "ml", "tensorflow", "data", "research", "kaggle"],
+    thumbnail: "assets/projects/gravityspy-ml/thumbnail.png",
 
     summary:
-      "Designed and implemented multi-view CNN architectures (early, intermediate, and late fusion) to classify gravitational wave glitches.",
+      "Designed and benchmarked three multi-view CNN architectures to classify noise glitches in LIGO gravitational wave data, reaching 95.85% validation accuracy across 22 classes.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-This research project focused on developing multi-view deep learning models to classify glitches in gravitational wave strain data from LIGO’s O3 observing run. Gravitational wave detectors are extremely sensitive instruments, and non-cosmological noise artifacts (“glitches”) can interfere with true signal detection. Our objective was to design and compare multiple fusion-based convolutional neural network (CNN) architectures to improve glitch classification accuracy and robustness.
+Gravitational wave detectors like LIGO are so sensitive that non-astrophysical noise bursts ("glitches") can hide or mimic real signals. This research project developed deep learning models that classify these glitches from LIGO's O3 observing run, using four time-window views of each event to improve accuracy.
 </p>
 
-<p>
-The project explored three multi-view fusion strategies: Early Fusion, Intermediate Fusion, and Late Fusion, using four time-duration views (0.5s, 1.0s, 2.0s, 4.0s) for each glitch sample. The goal was to evaluate how different architectural integration strategies impact classification performance across 22 glitch classes.
-</p>
-
-<h3>What I Built</h3>
-<p>
-I helped design and implement a four-input deep learning framework in Python using TensorFlow and Keras. The system processes spectrogram images from multiple time windows and integrates them using different fusion strategies to improve classification reliability.
-</p>
-
-<p>
-I worked on dataset restructuring, multi-view data pipeline development, custom generator design for memory-efficient training, and model architecture experimentation. Due to RAM limitations, we engineered custom NumPy-based data loaders and generators to dynamically construct inputs during training, avoiding full dataset loading into memory.
-</p>
-
-<p>
-Three models were developed and benchmarked:
-</p>
-
+<h3>At a Glance</h3>
 <ul>
-  <li><strong>Early Fusion:</strong> Combined four 224×224 views into a single 448×448 composite input before feature extraction.</li>
-  <li><strong>Intermediate Fusion:</strong> Extracted features independently from each view, then concatenated them using custom attention layers and Inception-Residual blocks.</li>
-  <li><strong>Late Fusion:</strong> Trained four independent CNNs and aggregated prediction probabilities using a custom fusion class.</li>
+  <li><strong>95.85%</strong> validation accuracy (Early Fusion), the best of three architectures</li>
+  <li><strong>22,000+</strong> samples across <strong>22</strong> glitch classes</li>
+  <li><strong>4 views per sample</strong> (0.5 s, 1.0 s, 2.0 s, 4.0 s spectrograms)</li>
+  <li><strong>3 fusion strategies</strong> designed and compared head-to-head</li>
 </ul>
 
-<h3>Technical Focus</h3>
+<h3>What I Did</h3>
 <ul>
-  <li>Multi-view CNN architecture design (Early, Intermediate, Late Fusion)</li>
-  <li>TensorFlow / Keras model development</li>
-  <li>Custom data generators for memory-efficient training</li>
-  <li>NumPy-based dataset engineering and preprocessing pipelines</li>
-  <li>Attention mechanisms and Inception-Residual block implementation</li>
-  <li>Model checkpointing, validation monitoring, and hyperparameter tuning</li>
-  <li>Confusion matrix analysis and classification report generation</li>
+  <li>Helped design and implement a four-input deep learning framework in TensorFlow/Keras.</li>
+  <li>Restructured the dataset and built the multi-view data pipeline.</li>
+  <li>Engineered custom NumPy-based data generators that assemble inputs on the fly during training, working around RAM limits that prevented loading the full dataset.</li>
+  <li>Developed and benchmarked three architectures:
+    <ul>
+      <li><strong>Early Fusion</strong> (95.85%): four 224×224 views combined into one 448×448 image before feature extraction.</li>
+      <li><strong>Late Fusion</strong> (95.76%): four independent CNNs with predictions combined by a custom fusion class.</li>
+      <li><strong>Intermediate Fusion</strong> (94.40%): per-view feature extraction merged through custom attention layers and Inception-Residual blocks.</li>
+    </ul>
+  </li>
+  <li>Evaluated models with confusion matrices and classification reports, using checkpointing and validation monitoring during training.</li>
 </ul>
 
-<p>
-The models were trained on 22,000+ samples across 22 glitch classes. All architectures used categorical cross-entropy loss with the Adam optimizer. The Early Fusion model achieved the highest validation accuracy (95.85%), followed closely by Late Fusion (95.76%), while Intermediate Fusion achieved 94.40% with more architectural complexity.
-</p>
+<h3>Key Takeaways</h3>
+<ul>
+  <li><strong>More complexity did not mean more accuracy.</strong> The most sophisticated model (Intermediate Fusion) scored lowest, while the simplest approach scored highest.</li>
+  <li><strong>Engineering constraints shape ML work.</strong> Memory limits forced a custom data-loading design, which was as important to the project as the model architecture.</li>
+</ul>
 
-<p>
-This project strengthened my understanding of deep learning system design beyond just model building, including dataset restructuring, computational constraints, architectural trade-offs, and fusion strategy benchmarking. The final framework demonstrates how multi-view learning can significantly enhance classification reliability in high-noise scientific datasets.
-</p>`,
+<h3>Tools</h3>
+<ul>
+  <li>Python, TensorFlow/Keras, NumPy, Kaggle</li>
+  <li>Multi-view CNNs, attention layers, Inception-Residual blocks, Adam optimizer, categorical cross-entropy</li>
+</ul>`,
 
     media: [
-      { type: "pdf", src: "assets/media/pdfs/gravityspy-ml.pdf", label: "Research Paper" },
-      { type: "image", src: "assets/media/images/gravityspy-ml1.png", label: "Data Distribution" },
-      { type: "image", src: "assets/media/images/gravityspy-ml2.png", label: "Data Distribution Visualization" },
-      { type: "image", src: "assets/media/images/gravityspy-ml3.png", label: "Data Categorization" },
-      { type: "image", src: "assets/media/images/gravityspy-ml4.jpg", label: "Different Views of the Same Data Sample" },
-      { type: "image", src: "assets/media/images/gravityspy-ml5.jpg", label: "Early View Model Architecture" },
-      { type: "image", src: "assets/media/images/gravityspy-ml6.jpg", label: "Intermediate View Model Architecture" },
-      { type: "image", src: "assets/media/images/gravityspy-ml7.jpg", label: "Late View Model Architecture" }
+      { type: "pdf", src: "assets/projects/gravityspy-ml/gravityspy-ml.pdf", label: "Research Paper" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml1.png", label: "Data Distribution" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml2.png", label: "Data Distribution Visualization" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml3.png", label: "Data Categorization" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml4.jpg", label: "Different Views of the Same Data Sample" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml5.jpg", label: "Early Fusion Model Architecture" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml6.jpg", label: "Intermediate Fusion Model Architecture" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml7.jpg", label: "Late Fusion Model Architecture" }
     ],
 
     attachments: [
-      { label: "Kaggle Profile [Code Files, ML Models, and Dataset Used to Train the Models] (Webpage)", src: "https://www.kaggle.com/n1kulx0" }
+      { label: "Kaggle Profile [Code, Trained Models, and Dataset] (Webpage)", src: "https://www.kaggle.com/n1kulx0" }
     ]
   },
 
@@ -175,49 +227,36 @@ This project strengthened my understanding of deep learning system design beyond
     status: "archived",
     progress: "complete",
     years: [2025, 2026],
-    tags: ["web", "github"],
-    thumbnail: "assets/thumbnails/portfolio-website.png",
+    tags: ["web", "github", "git", "vscode"],
+    thumbnail: "assets/projects/portfolio-website/thumbnail.png",
 
     summary:
-      "Personal portfolio website built from scratch with a focus on clarity, performance, and technical presentation.",
+      "This site: a personal portfolio built from scratch in plain HTML, CSS, and JavaScript, with a data-driven project system and GitHub Pages deployment.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-This website is my personal portfolio, designed and built entirely from scratch to document my projects, and potential some other stuff as well. It serves as a central hub for my work, presenting technical projects in a structured and visually cohesive format.
+A personal portfolio built from scratch to document my engineering work. I had no prior web development experience when I started; the goal was a fast, lightweight site that I fully control instead of a template or website builder.
 </p>
 
-<p>
-The site was developed using HTML, CSS, and JavaScript, stuff that I had not previously worked with before starting this project. The goal was to create something lightweight, fast, and fully controlled by me rather than relying on templates or website builders.
-</p>
-
-<h3>What I Built</h3>
-<p>
-I designed and implemented the entire website architecture, including layout structure, styling system, project rendering logic, and media embedding. Each project entry is dynamically structured for clarity, with standardized formatting to maintain consistency.
-</p>
-
-<p>
-Much of the process did involve using my friend Chat, but also independent debugging, reading documentation, experimenting, and iterating repeatedly. Through systematic problem-solving and persistence, I resolved layout inconsistencies, rendering bugs, styling conflicts, and deployment issues.
-</p>
-
-<p>
-The site is hosted using GitHub Pages, which also marked my first experience using GitHub for version control and deployment. This repository currently serves as my primary and only GitHub project, functioning as both a learning experience and a live product.
-</p>
-
-<h3>Technical Focus</h3>
+<h3>At a Glance</h3>
 <ul>
-  <li>Vanilla HTML, CSS, and JavaScript development (no frameworks)</li>
-  <li>Custom project rendering structure and content organization</li>
-  <li>Responsive layout design and visual consistency</li>
-  <li>Manual debugging and iterative refinement</li>
-  <li>Git-based version control and GitHub Pages deployment</li>
+  <li><strong>No frameworks:</strong> plain HTML, CSS, and JavaScript</li>
+  <li><strong>Data-driven:</strong> every project page is generated from one structured data file, so adding a project means adding an entry, not writing a new page</li>
+  <li><strong>Rich media:</strong> embedded videos, PDFs, images, and interactive 3D CAD models</li>
+  <li><strong>Live deployment</strong> through GitHub Pages with Git version control</li>
 </ul>
 
-<p>
-This project represents more than just a website, it reflects my ability to learn unfamiliar technologies quickly, debug independently, and build a functional system from the ground up. The portfolio is still a work in progress, and I plan to continue refining it with new features and improvements.
-</p>
+<h3>What I Did</h3>
+<ul>
+  <li>Designed the site layout, styling system, and project rendering logic.</li>
+  <li>Built a tag and color system that groups skills by domain across all projects.</li>
+  <li>Learned and debugged layout, rendering, styling, and deployment issues by working through documentation and iterating, using AI tools as a learning aid along the way.</li>
+  <li>Set up Git and GitHub for the first time for version control and hosting.</li>
+</ul>
 
+<h3>What I Learned</h3>
 <p>
-Feel free to explore the live site above and see the work firsthand. If you have suggestions or feedback, I’d genuinely appreciate hearing them via email as I continue developing and documenting my journey digitally.
+How to pick up an unfamiliar technology stack quickly, structure content so it scales, and ship a working product that I keep improving. Suggestions and feedback are always welcome by email.
 </p>`,
 
     media: [
@@ -232,137 +271,121 @@ Feel free to explore the live site above and see the work firsthand. If you have
   {
     id: "solidworks-model-mania",
     title: "Parametric CAD Challenges",
-    subtitle: "High-Speed Parametric CAD Challenges",
+    subtitle: "SOLIDWORKS Model Mania® Speed-Modeling Challenges (2000–2010)",
     status: "archived",
     progress: "complete",
     years: [2025, 2026],
-    tags: ["cad", "fea"],
-    thumbnail: "assets/thumbnails/solidworks-model-mania.png",
+    tags: ["solidworks", "drawings", "fea"],
+    thumbnail: "assets/projects/solidworks-model-mania/thumbnail.png",
 
     summary:
-      "Advanced parametric CAD challenges emphasizing speed, accuracy, and design intent.",
+      "Rebuilt 11 past SOLIDWORKS Model Mania® competition parts from technical drawings, with design changes and SimulationXpress stress studies, focusing on speed, accuracy, and robust design intent.",
 
     detailHTML: `<h2>Overview</h2>
-
-    <h3>--WILL UPLOAD MORE MODELS SOON--</h3>
 <p>
-This project focused on solving advanced parametric CAD challenges from the past SOLIDWORKS Model Mania® competition. The objective is to rapidly model complex mechanical components from 2D drawings while maintaining strict dimensional accuracy, design intent, and modification flexibility.
+SOLIDWORKS Model Mania® is a timed competition that mirrors real engineering work: model a part from a 2D drawing, then make engineering changes without the model breaking. I worked through past challenges from 2000 to 2010 to build speed and to practice building models that hold up under revision. More models will be added.
 </p>
 
-<p>
-Each challenge simulates real-world engineering workflows: first building a fully defined part from a drawing, then implementing controlled engineering changes without breaking model stability. The emphasis is on speed, accuracy, and intelligent feature structuring rather than simple geometry replication.
-</p>
-
-<h3>What I Built</h3>
-<p>
-I recreated multiple mechanical parts from Model Mania's technical drawings, carefully structuring sketches, reference geometry, and features to ensure full parametric control. The goal was to design models that could withstand dimensional edits and design revisions without failure.
-</p>
-
-<p>
-Beyond modeling geometry, I focused on design intent, strategically ordering features, using reference planes effectively, and constraining sketches to maintain robustness during Phase 2-style modifications. Several parts were rebuilt multiple times to optimize rebuild time, feature clarity, and adaptability.
-</p>
-
-<h3>Technical Focus</h3>
+<h3>At a Glance</h3>
 <ul>
-  <li>Parametric modeling and design intent planning</li>
-  <li>Fully defined sketch construction and constraint management</li>
-  <li>Feature tree optimization and rebuild efficiency</li>
-  <li>Configuration management and controlled design changes</li>
-  <li>Engineering drawing interpretation and dimensional accuracy</li>
+  <li><strong>11 competition parts</strong> modeled from drawings, viewable as interactive 3D models below</li>
+  <li><strong>3 stress studies</strong> in SOLIDWORKS SimulationXpress (2008, 2009, 2010 challenges)</li>
+  <li>Phase 2 design changes applied without rebuild failures</li>
 </ul>
 
+<h3>What I Did</h3>
+<ul>
+  <li>Read and interpreted the competition drawings, then built fully defined sketches and features to match every dimension.</li>
+  <li>Planned feature order and reference geometry so that later dimension changes would not break the model.</li>
+  <li>Rebuilt several parts more than once to make the feature tree cleaner, faster to rebuild, and easier to modify.</li>
+  <li>Ran static stress studies on the challenges that included a simulation phase.</li>
+</ul>
+
+<h3>What I Learned</h3>
 <p>
-This practice significantly strengthened my ability to think like a mechanical designer rather than just a CAD user. The exercises improved my modeling speed, structural planning of feature trees, and ability to anticipate downstream design changes, skills directly applicable to real-world product development and mechanical systems design.
-</p>`,
+The difference between drawing geometry and designing a model. A part that rebuilds cleanly after a design change takes planning: which features depend on which, what is referenced to what, and what an engineer is likely to change next.
+</p>
+
+<h3>Tools</h3>
+<ul>
+  <li>SOLIDWORKS (part modeling, configurations, SimulationXpress), engineering drawing interpretation</li>
+</ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/f37feab56b7545d6936064cdd8c11b58/embed", label: "Model Mania Challange Year 2000 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/bd5c6a26b017411083a42fcb77556969/embed", label: "Model Mania Challange Year 2001 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/5d4b0e20e80f429c9d4c5a85a70088f4/embed", label: "Model Mania Challange Year 2002 Phase 1" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/24d459a510f640cea27b65921498faaf/embed", label: "Model Mania Challange Year 2003 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/a61d88c7bafe470ea3129179c2770b86/embed", label: "Model Mania Challange Year 2004 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/2648ce4a717448b0bca068dee78653a1/embed", label: "Model Mania Challange Year 2005 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/04a08f17703345e6904d5b77e266ef70/embed", label: "Model Mania Challange Year 2006 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/4e5e083e4d6942f98b80b5460f8055d1/embed", label: "Model Mania Challange Year 2007 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/6eb9548f6f4943f8afefe9ad79b90085/embed", label: "Model Mania Challange Year 2008 Phase 2" },
-      { type: "pdf", src: "assets/media/pdfs/solidworks-model-mania1.pdf", label: "Solidworks SimExpress Study 2008 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/af23c09f140449389042c7e066e2214c/embed", label: "Model Mania Challange Year 2009 Phase 1" },
-      { type: "pdf", src: "assets/media/pdfs/solidworks-model-mania2.pdf", label: "Solidworks SimExpress Study 2009 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/67c1a5534ad14803b2af969f999e05ee/embed", label: "Model Mania Challange Year 2010 Phase 2" },
-      { type: "pdf", src: "assets/media/pdfs/solidworks-model-mania3.pdf", label: "Solidworks SimExpress Study 2010 Phase 2" }
+      { type: "sketchfab", src: "https://sketchfab.com/models/f37feab56b7545d6936064cdd8c11b58/embed", label: "Model Mania Challenge Year 2000 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/bd5c6a26b017411083a42fcb77556969/embed", label: "Model Mania Challenge Year 2001 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/5d4b0e20e80f429c9d4c5a85a70088f4/embed", label: "Model Mania Challenge Year 2002 Phase 1" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/24d459a510f640cea27b65921498faaf/embed", label: "Model Mania Challenge Year 2003 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/a61d88c7bafe470ea3129179c2770b86/embed", label: "Model Mania Challenge Year 2004 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/2648ce4a717448b0bca068dee78653a1/embed", label: "Model Mania Challenge Year 2005 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/04a08f17703345e6904d5b77e266ef70/embed", label: "Model Mania Challenge Year 2006 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/4e5e083e4d6942f98b80b5460f8055d1/embed", label: "Model Mania Challenge Year 2007 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/6eb9548f6f4943f8afefe9ad79b90085/embed", label: "Model Mania Challenge Year 2008 Phase 2" },
+      { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania1.pdf", label: "SOLIDWORKS SimulationXpress Study 2008 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/af23c09f140449389042c7e066e2214c/embed", label: "Model Mania Challenge Year 2009 Phase 1" },
+      { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania2.pdf", label: "SOLIDWORKS SimulationXpress Study 2009 Phase 2" },
+      { type: "sketchfab", src: "https://sketchfab.com/models/67c1a5534ad14803b2af969f999e05ee/embed", label: "Model Mania Challenge Year 2010 Phase 2" },
+      { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania3.pdf", label: "SOLIDWORKS SimulationXpress Study 2010 Phase 2" }
     ],
 
     attachments: [
-      { label: "SolidWorks Project Files (.zip)   [will upload soon!]", src: "assets/attachments/zips/solidworks-model-mania.zip" }
+      { label: "SOLIDWORKS Project Files (.zip) [Coming Soon]", src: "assets/projects/solidworks-model-mania/solidworks-model-mania.zip" }
     ]
   },
 
   {
     id: "home-me",
     title: "HomeMe",
-    subtitle: "48-Hour Hackathon Project",
+    subtitle: "48-Hour Hackathon: Enclosure Design for a Portable GPS Device",
     status: "highlighted",
     progress: "complete",
     years: [2025],
-    tags: ["cad", "printing3d", "hackathon"],
-    thumbnail: "assets/thumbnails/home-me.png",
+    tags: ["solidworks", "printing3d", "prototyping", "dfma", "hackathon"],
+    thumbnail: "assets/projects/home-me/thumbnail.png",
 
     summary:
-      "A portable, GPS-driven relocation assistant that dynamically maps local community events and essential utility providers to help you master your new neighborhood instantly.",
+      "Designed and 3D printed the enclosure for a portable GPS relocation assistant in 48 hours, packaging a Raspberry Pi, Arduino GPS module, and touchscreen into a print-safe PLA/TPU housing.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-Home-Me was a 48-hour hackathon project for STEM Connect Hackathon Fall 2025, focused on building a portable GPS-driven relocation assistant. While the broader system integrated hardware, backend APIs, and a touchscreen interface, my role centered entirely on the mechanical design and rapid fabrication of the physical enclosure.
+HomeMe was built at the STEM Connect Hackathon (Fall 2025): a portable device that uses GPS to show new residents nearby community events and utility providers. The team built the hardware, backend, and touchscreen interface; <strong>my role was the mechanical design and fabrication of the enclosure</strong>.
 </p>
 
-<p>
-The challenge was to design and 3D print a functional, portable casing under extreme time constraints using limited hardware availability. The enclosure needed to securely house a Raspberry Pi, Arduino with GPS shield, wiring, and a touchscreen display while remaining print-safe and structurally reliable.
-</p>
-
-<h3>What I Built</h3>
-<p>
-I designed a modular enclosure in SOLIDWORKS optimized specifically for rapid prototyping and print reliability. Given the 48-hour constraint and lack of replacement materials, the design intentionally avoided complex overhangs, steep support structures, and high-risk geometries that could lead to print failures.
-</p>
-
-<p>
-The casing was structured with flat, stable surfaces to maximize bed adhesion and reduce warping. Internal clearances were carefully planned to accommodate wiring paths, mounting points, and ventilation while keeping assembly straightforward. The form factor prioritized portability and quick assembly over aesthetic complexity.
-</p>
-
-<p>
-For visual identity and team branding, I incorporated subtle engraved design elements, including a manually carved panda (our team mascot) and the SASE logo representing the hosting organization. These additions were integrated without compromising structural integrity or print reliability, balancing creativity with engineering constraints.
-</p>
-
-<p>
-Material selection was intentional:
-</p>
-
+<h3>At a Glance</h3>
 <ul>
-  <li><strong>PLA</strong> was used for rigid structural components to provide dimensional stability and stiffness.</li>
-  <li><strong>TPU</strong> was used for flexible elements requiring slight compliance, such as the part holding the screen securely in place.</li>
+  <li><strong>48 hours</strong> from concept to a printed, assembled enclosure</li>
+  <li>Housed a <strong>Raspberry Pi, Arduino with GPS shield, wiring, and a touchscreen</strong></li>
+  <li><strong>Two materials:</strong> rigid PLA for structure, flexible TPU for the screen retainer</li>
+  <li>Printed without failures on limited material with no spare parts</li>
 </ul>
 
-<h3>Technical Focus</h3>
+<h3>What I Did</h3>
 <ul>
-  <li>Design for Additive Manufacturing (DfAM)</li>
-  <li>Print-failure risk reduction through flat geometry planning</li>
-  <li>Material-based functional segmentation (rigid vs flexible components)</li>
-  <li>Internal component packaging and spatial planning</li>
-  <li>Rapid prototyping under time and hardware constraints</li>
+  <li>Designed a modular enclosure in SOLIDWORKS built around reliable printing: flat surfaces for bed adhesion, no steep overhangs, and minimal supports.</li>
+  <li>Planned internal clearances for wiring, mounting points, and ventilation, keeping assembly fast.</li>
+  <li>Chose materials by function: PLA where stiffness mattered, TPU where the part needed to flex to hold the screen securely.</li>
+  <li>Added engraved branding (the team's panda mascot and the SASE logo) without adding print risk.</li>
 </ul>
 
+<h3>What I Learned</h3>
 <p>
-This project strengthened my ability to think beyond CAD modeling and focus on manufacturability, risk mitigation, and material behavior. Designing under hackathon pressure required balancing speed, structural integrity, aesthetic creativity, and real-world print constraints, an exercise in practical mechanical engineering rather than purely aesthetic design.
-</p>`,
+Under a hard deadline with no second chances, design for manufacturing comes first. Every geometry choice was judged by whether it would print correctly the first time, which is the same trade-off engineers make when designing for any production process.
+</p>
+
+<h3>Tools</h3>
+<ul>
+  <li>SOLIDWORKS, FDM 3D printing (PLA, TPU), design for additive manufacturing</li>
+</ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/53a7dbeee48447498cb29ee4433de224/embed?ui_theme=dark", label: "3D Model" },
-      { type: "image", src: "assets/media/images/home-me1.jpg", label: "Image from the Hackathon Presentation" },
-      { type: "image", src: "assets/media/images/home-me2.png", label: "CAD Snapshot" },
-      { type: "image", src: "assets/media/images/home-me3.png", label: "AI Polished Final Product" }
+      { type: "sketchfab", src: "https://sketchfab.com/models/53a7dbeee48447498cb29ee4433de224/embed?ui_theme=dark", label: "Interactive 3D Model" },
+      { type: "image", src: "assets/projects/home-me/home-me1.jpg", label: "Hackathon Presentation" },
+      { type: "image", src: "assets/projects/home-me/home-me2.png", label: "CAD Snapshot" },
+      { type: "image", src: "assets/projects/home-me/home-me3.png", label: "AI-Polished Render of the Final Product" }
     ],
 
     attachments: [
-      { label: "CAD Files (.zip)", src: "assets/attachments/zips/home-me.zip" },
+      { label: "CAD Files (.zip)", src: "assets/projects/home-me/home-me.zip" },
       { label: "Hackathon Submission Page (Webpage)", src: "https://devpost.com/software/home-me-76dsv8" }
     ]
   },
@@ -370,88 +393,82 @@ This project strengthened my ability to think beyond CAD modeling and focus on m
   {
     id: "cubesat-digital-twin",
     title: "CubeSat Digital Twin",
-    subtitle: "Simulating spacecraft dynamics and closed-loop control from physical SOLIDWORKS CAD to 3D telemetry rendering.",
+    subtitle: "From SOLIDWORKS CAD to Closed-Loop Attitude Control and 3D Telemetry",
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["cad", "fea", "matlab", "simulink", "research"],
-    thumbnail: "assets/thumbnails/cubesat-digital-twin.jpeg",
+    tags: ["solidworks", "matlab", "digitaltwin", "orbital", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "research"],
+    thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.jpeg",
 
     summary:
-      "An end-to-end 3U CubeSat digital twin integrating SOLIDWORKS structural CAD, closed-loop MATLAB orbital dynamics, discrete ADCS flight software, and real-time 3D telemetry visualization.",
+      "An end-to-end digital twin of a 3U CubeSat: SOLIDWORKS CAD feeds real mass properties into a MATLAB orbital physics engine, closed-loop EKF + PD attitude control, and 3D telemetry visualization.",
 
     detailHTML: `<h2>Overview</h2>
-    <p><strong>--ACTIVE DEVELOPMENT: This project is a work in progress--</strong></p>
+<p><strong>Active development: this project is a work in progress.</strong></p>
 <p>
-This project focuses on architecting an end-to-end, high-fidelity digital twin of a 3U CubeSat, bridging mechanical hardware design with real-time orbital mechanics and closed-loop Attitude Determination and Control System (ADCS) flight software. The overarching objective is to mirror professional aerospace systems engineering workflows: modeling complete physical structures, performing FEA, characterizing mass and inertia properties, using them for simulating environmental space dynamics, testing flight control software against physical hardware limits, and verifying mission performance in 3D before committing to physical prototyping.
+A digital twin lets engineers test a spacecraft in simulation before building it. This project models a 3U CubeSat from the hardware up: a detailed CAD model supplies the real mass and inertia, a physics engine simulates the space environment, and onboard flight software has to keep the satellite pointed correctly against disturbances. The workflow mirrors how professional aerospace teams verify a design before prototyping.
 </p>
 
-<h3>Technical Focus & Capabilities</h3>
-<ol>
-  <li><strong>Structural Hardware:</strong> SOLIDWORKS 3U CubeSat CAD modeling & Finite Element Analysis (FEA in progress).</li>
-  <li><strong>Mass Properties:</strong> Accurate material characterization, mass budget, and inertia tensor extraction for simulation.</li>
-  <li><strong>Physics Engine:</strong> MATLAB-based orbital mechanics & environmental perturbation modeling (geomagnetic field, aero drag, gravity gradient).</li>
-  <li><strong>Spacecraft Dynamics:</strong> Rotational kinematics, quaternion attitude propagation, and multi-body dynamics.</li>
-  <li><strong>Flight Software (ADCS):</strong> Extended Kalman Filter (EKF) state estimation, Proportional-Derivative (PD) control, and Feedforward Gyroscopic Decoupling.</li>
-  <li><strong>Actuator Management:</strong> Reaction wheel allocation, RPM saturation handling, and magnetorquer momentum dumping.</li>
-  <li><strong>Autonomous Operations:</strong> Multi-phase mission state machine for slew execution, disturbance rejection, and recovery.</li>
-  <li><strong>Visualization:</strong> Time-stepped discrete-continuous co-simulation & real-time 3D telemetry rendering.</li>
-  <li><strong>Next-Gen Integration:</strong> Simulink block-diagram model-based design (in progress).</li>
-</ol>
-
-<h3>Digital Twin Architecture: What I've Built So Far</h3>
-<p>
-To ensure high technical fidelity, the digital twin is segmented into five interconnected architectural layers:
-</p>
-
-<ol>
-  <li>
-    <strong>CAD Design (The Hardware):</strong> 
-    I modeled the complete 3U nanosatellite from scratch in SOLIDWORKS, adhering strictly to standard 3U CubeSat Design Specifications. The mechanical assembly integrates a modular 3U structural chassis, avionics stacks, solar arrays, payload enclosures, and an ADCS module. I assigned realistic physical material profiles (such as aerospace-grade Aluminum 6061-T6 and FR-4 avionics boards) across the entire assembly to extract exact physical mass distributions, center of mass (CoM), and the complete mass moment of inertia tensor directly into MATLAB, replacing idealized rigid-body assumptions.
-  </li>
-  <li>
-    <strong>Physics Engine (The Universe):</strong> 
-    I programmed the continuous physical laws governing low Earth orbit (LEO) directly in MATLAB. The environment model simulates orbital mechanics, atmospheric drag, Earth geomagnetic field variations, gravity-gradient torques, and gyroscopic rigid-body rotational dynamics governed by Euler's equations of motion and quaternion-based kinematics.
-  </li>
-  <li>
-    <strong>Control Algorithms (The Flight Software Brain):</strong> 
-    I engineered the discrete flight software executing onboard the satellite. This incorporates an <strong>Extended Kalman Filter (EKF)</strong> to filter and fuse noisy sensor readings (magnetometers, sun sensors, and rate gyroscopes), a <strong>PD (Proportional-Derivative) attitude controller</strong> computing optimal torque vectors for three-axis stabilization, and actuator allocation logic commanding reaction wheels for precision pointing alongside magnetorquers for momentum management and desaturation.
-  </li>
-  <li>
-    <strong>Closed-Loop Simulation (The Verification Testbed):</strong> 
-    I interconnected the flight software brain and the physics engine into a synchronized, discrete-continuous time-stepped simulation loop. This closed-loop harness continuously forces the onboard flight software to counteract orbital disturbances, sensor noise, actuator torque limitations, and momentum saturation over time.
-  </li>
-  <li>
-    <strong>3D Telemetry Visualization (Real-Time Verification):</strong> 
-    I utilized the MATLAB Aerospace Toolbox to create an interactive 3D visualizer, routing the raw mathematical attitude telemetry (quaternions and angular rate vectors) calculated during simulation runs directly into the visualizer. This enables real-time visual tracking of the custom CAD satellite model maneuvering through space, confirming that mathematical convergence translates to correct physical attitude dynamics.
-  </li>
-</ol>
-
-<h3>Simulation Test 1: Nadir Slew & Disturbance Rejection (150s Mission Run)</h3>
-<p>
-The closed-loop architecture was benchmarked in an end-to-end 150-second mission scenario:
-</p>
+<h3>At a Glance</h3>
 <ul>
-  <li><strong>Phase 1: Nadir Pointing Slew:</strong> The satellite was initialized with an arbitrary tumble orientation and commanded to execute a three-axis slew maneuver to orient its payload camera boresight directly towards Earth (nadir pointing). The PD controller successfully drove reaction wheel torques to converge on the target quaternion with minimal overshoot.</li>
-  <li><strong>Phase 2: Artificial Disturbance Injection:</strong> Once stabilized, a high-magnitude rotational disturbance torque was injected into the system to simulate unexpected external perturbations or severe environmental anomalies.</li>
-  <li><strong>Phase 3: Autonomous Detection & Recovery:</strong> The Extended Kalman Filter rapidly tracked the resulting angular rate surge despite measurement noise. The control system commanded immediate corrective counter-torques, fully arresting residual body rates and returning the satellite to stable nadir lock within the 150-second simulation window.</li>
+  <li><strong>Full 3U CubeSat CAD</strong> to CubeSat Design Specification, with real materials (Al 6061-T6, FR-4)</li>
+  <li><strong>Mass properties from CAD</strong> (mass, center of mass, full inertia tensor) feed directly into the simulation</li>
+  <li><strong>Closed-loop flight software:</strong> Extended Kalman Filter + PD attitude controller driving reaction wheels and magnetorquers</li>
+  <li><strong>150-second mission test:</strong> slew to Earth-pointing, survive an injected disturbance, and recover to stable pointing</li>
+</ul>
+
+<h3>What I've Built So Far</h3>
+<ol>
+  <li>
+    <strong>Hardware (CAD):</strong>
+    Modeled the complete satellite in SOLIDWORKS: structural chassis, avionics stack, solar arrays, payload enclosure, and ADCS module. Realistic material assignments give the true mass distribution instead of an idealized rigid body.
+  </li>
+  <li>
+    <strong>Physics engine:</strong>
+    Programmed the low Earth orbit environment in MATLAB: orbital motion, atmospheric drag, Earth's magnetic field, gravity-gradient torque, and rigid-body rotation using Euler's equations and quaternion kinematics.
+  </li>
+  <li>
+    <strong>Flight software:</strong>
+    An Extended Kalman Filter fuses noisy magnetometer, sun sensor, and gyroscope readings; a PD controller computes the torque needed for three-axis pointing; and actuator logic splits it between reaction wheels (precision pointing) and magnetorquers (momentum dumping).
+  </li>
+  <li>
+    <strong>Closed-loop simulation:</strong>
+    Connected the flight software and physics engine in a time-stepped loop, so the controller must deal with sensor noise, disturbances, torque limits, and wheel saturation over time.
+  </li>
+  <li>
+    <strong>3D visualization:</strong>
+    Fed the simulated attitude telemetry into a MATLAB Aerospace Toolbox viewer that animates the CAD model in orbit, confirming that the numbers translate into correct physical motion.
+  </li>
+</ol>
+
+<h3>Simulation Test 1: Slew, Disturbance, and Recovery (150 s)</h3>
+<ul>
+  <li><strong>Slew:</strong> starting from an arbitrary tumbling orientation, the controller rotated the satellite to point its camera at Earth, converging with minimal overshoot.</li>
+  <li><strong>Disturbance:</strong> a large torque was injected to simulate an unexpected external disturbance.</li>
+  <li><strong>Recovery:</strong> the filter tracked the sudden rate change despite sensor noise, and the controller stopped the rotation and returned to stable Earth-pointing within the run.</li>
 </ul>
 <p>
-Telemetry outputs, including quaternion tracking error, body angular rates, control torques, and reaction wheel speed profiles, are documented in the media viewport alongside mission visualization recordings.
+Pointing error, body rates, control torques, and wheel speeds are shown in the media panel alongside the mission animation.
 </p>
 
-<h3>Roadmap & Next Steps</h3>
+<h3>Next Steps</h3>
 <ul>
-  <li><strong>Simulink Co-Simulation:</strong> Expanding the physics engine and control algorithms into a modular MATLAB/Simulink co-simulation framework to facilitate non-linear multi-body dynamics, automated gain tuning, and hardware-in-the-loop (HIL) testing interfaces.</li>
-  <li><strong>Advanced Maneuver Experiments:</strong> Executing complex orbital scenarios, including sun-tracking solar power charging modes, ground station target tracking slews, and magnetic B-dot detumbling optimization.</li>
-  <li><strong>Structural FEA & Environmental Qualification:</strong> Conducting comprehensive Finite Element Analysis (FEA) on the SOLIDWORKS structural CAD model, evaluating quasi-static launch g-loads, random vibration sweeps, and modal frequency response against standard rocket launch vehicle dispenser envelopes (e.g., Cal Poly CDS vibration profiles).</li>
+  <li><strong>Simulink model:</strong> move the physics and control into a modular Simulink framework for gain tuning and future hardware-in-the-loop testing.</li>
+  <li><strong>More missions:</strong> sun-tracking for power, ground-station tracking, and magnetic detumbling.</li>
+  <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis against standard CubeSat launch requirements.</li>
+</ul>
+
+<h3>Tools</h3>
+<ul>
+  <li>SOLIDWORKS (CAD, mass properties), MATLAB, MATLAB Aerospace Toolbox</li>
+  <li>Quaternion attitude dynamics, Extended Kalman Filter, PD control, reaction wheel and magnetorquer allocation</li>
 </ul>`,
 
     media: [
       { type: "sketchfab", src: "https://sketchfab.com/models/05f3b9d144fb48cfae423ccf7d74dcc9/embed", label: "Interactive 3D CAD Model (Completed 3U Assembly)" },
       { type: "sketchfab", src: "https://sketchfab.com/models/988333df49b84d5e8547e31b2508a53f/embed", label: "Interactive 3D CAD Model (Internal Avionics & Payload Stack)" },
-      { type: "video", src: "assets/media/videos/cubesat-digital-twin1.mp4", label: "Simulation Test 1: Nadir Slew & Artifical Disturbance Recovery (Graphs in next tab)" },
-      { type: "image", src: "assets/media/images/cubesat-digital-twin1.png", label: "Simulation Test 1: Telemetry, Attitude Error & Wheel Torques" }
+      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation Test 1: Earth-Pointing Slew & Disturbance Recovery (Graphs in Next Tab)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation Test 1: Telemetry, Attitude Error & Wheel Torques" }
     ],
 
     attachments: [
@@ -465,158 +482,246 @@ Telemetry outputs, including quaternion tracking error, body angular rates, cont
     title: "Active Vehicle Suspension System",
     subtitle: "2-DOF Quarter-Car Dynamics, State-Space Modeling & Electromechanical Voice Coil Actuation",
     status: "highlighted",
-    progress: "in-progress",
+    progress: "complete",
     years: [2026],
-    tags: ["matlab", "simulink", "data"],
-    thumbnail: "assets/thumbnails/active-suspension.png",
+    tags: ["matlab", "statespace", "electromech", "data"],
+    thumbnail: "assets/projects/active-suspension-quarter-car/thumbnail.png",
 
     summary:
-      "Dynamical systems modeling and simulation of a 2-DOF quarter-car suspension, integrating static/transient parameter identification, state-space formulation, and active electromechanical voice coil control for road vibration mitigation.",
+      "Modeled, identified, and simulated a 2-DOF quarter-car suspension with an electromechanical voice coil actuator in MATLAB. A shaped actuator voltage cut peak body motion by 32% and RMS vibration by 38% compared with the passive suspension.",
 
     detailHTML: `<h2>Overview</h2>
-    <p><strong>WORK IN PROGRESS: Analytical derivations, state-space models, and comparative simulation plots will be published soon</strong></p>
 <p>
-This project focuses on the dynamical modeling, simulation, and active vibration control of a two-degree-of-freedom (2-DOF) quarter-car vehicle suspension system under road surface excitations. Developed within the context of <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University, the primary objective is to investigate how active electromechanical actuation can mitigate road-induced vibrations, suppress vehicle body accelerations, and optimize the fundamental engineering trade-off between passenger ride comfort and tire-road handling performance.
+A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names ommited for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
 </p>
 
-<h3>Technical Focus</h3>
+<h3>At a Glance</h3>
 <ul>
-  <li>2-DOF mechanical vibration and quarter-car suspension dynamics modeling</li>
-  <li>State-variable (state-space) formulation in standard continuous-time matrix form (<b>ẋ</b> = <b>Ax</b> + <b>Bu</b>)</li>
-  <li>Empirical parameter identification: suspension stiffness (<i>k</i>₁) from static loading and damping (<i>b</i>₁) from transient logarithmic decrement</li>
-  <li>Electromechanical transduction modeling: Lorentz actuation force (<i>F<sub>a</sub></i> = α · <i>i<sub>a</sub></i>) and back-EMF voltage (<i>e</i><sub>emf</sub> = α(<i>ẏ</i>₁ − <i>ẏ</i>₂))</li>
-  <li>Coupled electrical-mechanical differential equation simulation in MATLAB</li>
-  <li>Pulse road disturbance response analysis (0.05 m rectangular bump profile) and parametric sensitivity sweeps (10× variation)</li>
-  <li>Active control voltage optimization to isolate vehicle body acceleration and minimize settling time</li>
+  <li><strong>32% lower</strong> peak body displacement with a −24 V actuator pulse</li>
+  <li><strong>47% smaller</strong> rebound and <strong>38% lower</strong> RMS vibration with a shaped, time-varying voltage</li>
+  <li><strong>10% lower</strong> peak tire deflection, so road holding improved as well as ride comfort</li>
+  <li>Suspension parameters identified from test data: <i>k</i>₁ = 16,776 N/m, <i>b</i>₁ = 2,498 N·s/m, damping ratio ζ = 0.431</li>
+  <li>961-case design-space sweep mapping peak body motion across stiffness and damping</li>
 </ul>
 
-<h3>Project Scope & Methodology</h3>
-<p>
-The project investigates both passive and actively controlled suspension architectures across two core stages:
-</p>
-
+<h3>What Was Done</h3>
 <ol>
   <li>
-    <strong>Part 1 : Nominal System Modeling & Empirical Parameter Extraction:</strong> 
-    Deriving the coupled differential equations of motion for the sprung vehicle mass (<i>m</i>₁ = 500 kg) and unsprung wheel mass (<i>m</i>₂ = 15 kg, <i>k</i>₂ = 60,000 N/m). Using static displacement load test data to determine suspension stiffness (<i>k</i>₁), and analyzing damped free-response oscillations to calculate equivalent suspension damping (<i>b</i>₁). Constructing the 4-state linear state-space matrix model and evaluating vehicle displacement response (<i>y</i>₁, <i>y</i>₂) to a 0.05 m rectangular road pulse bump alongside parametric sensitivity sweeps (10× stiffness and damping variations).
+    <strong>Modeling from first principles:</strong>
+    Derived the coupled equations of motion for the car body (<i>m</i>₁ = 500 kg) and wheel (<i>m</i>₂ = 15 kg) using free-body diagrams and Newton's second law, then rewrote them as a 4-state model in standard state-space form (<b>ẋ</b> = <b>Ax</b> + <b>Bu</b>).
   </li>
   <li>
-    <strong>Part 2 : Active Control Integration via Voice Coil Actuator:</strong> 
-    Integrating an electromechanical voice coil actuator in parallel with the passive spring-damper suspension. Developing the augmented 5-state electromechanical state-variable model combining electrical coil dynamics (winding resistance <i>R<sub>w</sub></i> = 5 Ω, inductance <i>L<sub>w</sub></i> = 0.01 H, coupling coefficient α = 100 N/A) with multi-body mechanics. Simulating multi-voltage step/pulse excitations (<i>E</i> = [−24, −12, 0, +12, +24] V) to benchmark active disturbance rejection against the passive system, and formulating dynamic feedback voltage strategies to minimize vehicle body acceleration (<i>ÿ</i>₁).
+    <strong>Parameter identification from test data:</strong>
+    Found the suspension stiffness with a least-squares fit to static loading data, and the damping with the logarithmic decrement of a measured free-vibration decay. The peak ratios stayed constant across all four cycles, which confirmed that a viscous damping model fits.
+  </li>
+  <li>
+    <strong>Simulation and sensitivity studies:</strong>
+    Simulated the response to a 0.05 m road bump and repeated it with the stiffness and damping each increased and decreased tenfold. A finer sweep showed the nominal damping is <em>not</em> the optimum: peak body motion is lowest at about 2× the nominal damping.
+  </li>
+  <li>
+    <strong>Electromechanical actuator modeling:</strong>
+    Added a voice coil actuator in parallel with the suspension. It is modeled with a Lorentz force (<i>F<sub>a</sub></i> = α<i>i<sub>a</sub></i>), a back-EMF voltage (<i>e</i><sub>emf</sub> = α(<i>ẏ</i>₁ − <i>ẏ</i>₂)), and a coil circuit equation from Kirchhoff's voltage law. The coil current becomes a fifth state, giving a coupled electrical–mechanical model with two inputs and three outputs.
+  </li>
+  <li>
+    <strong>Control strategy:</strong>
+    Compared five constant voltages (−24 V to +24 V) against the passive suspension. Then designed a shaped voltage profile: −24 V during the bump, then +24 V to catch the rebound, with the switching time tuned by a parameter sweep.
+  </li>
+  <li>
+    <strong>Visualization pipeline:</strong>
+    Built a single MATLAB script that reproduces every result and automatically renders the animations, design-space map, pole map, frequency response, and summary dashboard shown here.
   </li>
 </ol>
 
-<h3>Planned Deliverables & Upcoming Updates</h3>
-<p>
-As development progresses, comprehensive technical documentation will be integrated into this page, including:
-</p>
+<h3>Key Engineering Insights</h3>
 <ul>
-  <li>Complete analytical derivations for both nominal and electromechanically coupled state-space matrices (<b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>)</li>
-  <li>Comparative time-domain response plots of vehicle displacement (<i>y</i>₁), velocity (<i>ẏ</i>₁), and acceleration (<i>ÿ</i>₁) under varied actuator voltages</li>
-  <li>Parametric sensitivity analysis evaluating the effects of stiffness and damping extremes on settling time and overshoot</li>
-  <li>Proposed closed-loop dynamic control laws for optimal active ride leveling and disturbance attenuation</li>
+  <li><strong>Passive design is always a compromise.</strong> A 10× softer spring cut peak motion by 30%, but the car would sag about 2.9 m under its own weight, which is impossible. Isolation has to be balanced against static deflection.</li>
+  <li><strong>The actuator adds damping even when switched off.</strong> With 0 V applied, the back-EMF drives current through the coil resistance, adding α²/<i>R<sub>w</sub></i> = 2,000 N·s/m of damping, nearly doubling the suspension's own.</li>
+  <li><strong>Timing matters more than magnitude.</strong> A constant voltage reduces the peak but leaves the rebound almost unchanged. Reversing the voltage at the right moment removes most of the rebound within the same ±24 V limit.</li>
+  <li><strong>Open-loop has limits.</strong> The shaped profile only works because the bump timing is known in advance. A real vehicle would need feedback, such as a voltage proportional to measured body velocity ("skyhook" control).</li>
+</ul>
+
+<h3>Tools &amp; Methods</h3>
+<ul>
+  <li>MATLAB, Control System Toolbox (<code>ss</code>, <code>lsim</code>, <code>freqresp</code>, pole analysis)</li>
+  <li>State-space modeling of coupled electromechanical systems</li>
+  <li>System identification: least-squares regression, logarithmic decrement</li>
+  <li>Parametric sweeps, transmissibility analysis, and programmatic animation (MP4 and GIF export)</li>
 </ul>`,
 
     media: [
-      { type: "image", src: "assets/media/images/active-vehicle-suspension-system1.png", label: "Schematic of the quarter car suspension model" },
-      { type: "image", src: "assets/media/images/active-vehicle-suspension-system2.png", label: "Schematic of quarter car suspension model with voice coil actuator" }
+      { type: "video", src: "assets/projects/active-suspension-quarter-car/Anim4_ActiveControl.mp4", label: "Active Control: Passive vs. −24 V Pulse vs. Shaped Voltage" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Dashboard_Summary.png", label: "Project Summary Dashboard" },
+      { type: "video", src: "assets/projects/active-suspension-quarter-car/Anim1_Nominal.mp4", label: "Nominal Quarter-Car Response to a 5 cm Bump" },
+      { type: "video", src: "assets/projects/active-suspension-quarter-car/Anim2_Stiffness.mp4", label: "Effect of Suspension Stiffness (0.1× / 1× / 10×)" },
+      { type: "video", src: "assets/projects/active-suspension-quarter-car/Anim3_Damping.mp4", label: "Effect of Suspension Damping (0.1× / 1× / 10×)" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB2_DesignSpaceMap.png", label: "Design Space: Peak Body Motion vs. Stiffness and Damping" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigA1_StaticFit.png", label: "Parameter Identification: Static Loading Test (Stiffness)" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigA2_LogDecrement.png", label: "Parameter Identification: Free-Response Decay (Damping)" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig02_NominalResponse.png", label: "Nominal Vehicle and Wheel Response" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig03_Stiffness_Vehicle.png", label: "Stiffness Study: Vehicle Displacement" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig04_Stiffness_Wheel.png", label: "Stiffness Study: Wheel Displacement" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig05_Damping_Vehicle.png", label: "Damping Study: Vehicle Displacement" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig06_Damping_Wheel.png", label: "Damping Study: Wheel Displacement" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB1_DampingSweep.png", label: "Damping Sweep: Optimum Near 2× Nominal" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig07_VoltageComparison.png", label: "Vehicle Displacement for Different Actuator Voltages" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/Fig08_ImprovedVoltage.png", label: "Constant vs. Shaped Actuator Voltage" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB3_PulseEndSweep.png", label: "Tuning the Shaped Voltage Switching Time" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB4_ActuatorEffort.png", label: "Actuator Effort: Voltage, Current, and Force" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB5_PoleMap.png", label: "Pole Map: Passive Cases vs. Voice Coil System" },
+      { type: "image", src: "assets/projects/active-suspension-quarter-car/FigB6_Transmissibility.png", label: "Road-to-Body Transmissibility" },
+      { type: "pdf", src: "assets/projects/active-suspension-quarter-car/active-vehicle-suspension-system.pdf", label: "Project Report" },
     ],
 
     attachments: [
-      { label: "Coming soon" }
+      { label: "Project Files including MATLAB Code(.zip)", src: "assets/projects/active-suspension-quarter-car/active-vehicle-suspension-system.zip" }
     ]
   },
 
   {
     id: "power-cleaner-cad-model",
     title: "Cordless Power Cleaner Reverse-Engineering",
-    subtitle: "Full-Scale Solid Modeling, Production Drawings & 3DS Max Kinematic Animations",
+    subtitle: "Full-Scale Solid Modeling, Production Drawings & 3ds Max Animations",
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["cad", "printing3d", "fea"],
-    thumbnail: "assets/thumbnails/power-cleaner.png",
+    tags: ["solidworks", "drawings", "gdt", "printing3d"],
+    thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.png",
 
     summary:
-      "Comprehensive true-size SolidWorks modeling and reverse engineering of a cordless power cleaner, featuring clam-shell housing, battery subsystem, interchangeable sprayers, GD&T production drawings, and 3DS Max animations.",
+      "Reverse-engineering a commercial cordless power cleaner into true-size SOLIDWORKS models, production drawings with GD&T, exploded assemblies with BOMs, and 3ds Max animations.",
 
     detailHTML: `<h2>Overview</h2>
-    <p><strong>WORK IN PROGRESS: 3D models, dimensioned drawings, and 3DS Max renders will be published soon</strong></p>
+<p><strong>Work in progress: 3D models, drawings, and renders will be published here as they are completed.</strong></p>
 <p>
-This project focuses on the comprehensive parametric CAD modeling, assembly architecture, and digital engineering documentation of a commercial cordless handheld Power Cleaner. Developed for <strong>ME 444</strong> at Clarkson University, the overarching goal is to reverse-engineer the physical product from real-world component measurements, generating true-size, manufacturing-ready 3D solid models in SOLIDWORKS, complete with material specifications, mass property calculations, dimensioned orthographic production drawings, exploded assembly views with Bills of Materials (BOM), and kinematic 3ds Max animations.
+For <strong>ME 444</strong> at Clarkson University, I am reverse-engineering a real cordless handheld power cleaner: measuring the physical product and rebuilding it as true-size, manufacturing-ready SOLIDWORKS models, then documenting it the way a production engineering team would.
 </p>
 
-<h3>Technical Focus</h3>
+<h3>Scope</h3>
 <ul>
-  <li>Parametric 3D solid modeling of complex ergonomic surfaces and molded clam-shell enclosures (SOLIDWORKS)</li>
-  <li>Multi-body subassembly integration and kinematic constraint management</li>
-  <li>Material characterization, world-coordinate center of gravity (CG), and mass property extraction</li>
-  <li>Production drafting: 3rd angle orthographic projections, section views, and GD&T dimensioning</li>
-  <li>Exploded assembly documentation with numbered balloon callouts and Bills of Materials (BOM)</li>
-  <li>Photorealistic rendering and multi-camera kinematic animation in Autodesk 3ds Max</li>
-  <li>Manufacturing expansion: Scaled 3D print fabrication, marketing poster presentation, and FEA stress evaluation</li>
-</ul>
-
-<h3>Project Scope & Deliverables Rubric</h3>
-<p>
-The project encompasses end-to-end mechanical product modeling and documentation structured across the following primary deliverables:
-</p>
-
-<ol>
-  <li>
-    <strong>Solid Models of Primary Components:</strong>
-    Modeling all physical parts to exact scale in SOLIDWORKS with true thread leads, labels, and designated materials:
+  <li><strong>9 modeled components</strong> from real measurements:
     <ul>
-      <li><em>Shell Housing (Parts 1 & 2):</em> Ergonomic two-piece clam-shell body with handle, trigger mechanism, vents, internal screw bosses, and structural ribbing.</li>
-      <li><em>Battery Compartment (Parts 3 through 5):</em> Removable battery pack enclosure, internal guide rails, locking latch mechanism, and electrical contact interface.</li>
-      <li><em>Sprayer Heads & Attachments (Parts 6 through 8):</em> Extended high-pressure spray lance wand (Part 6), compact angled nozzle attachment (Part 7), and detergent reservoir bottle (Part 8) with functional threads.</li>
-      <li><em>Internal & Accessory Hardware (Part 9):</em> Internal pump fittings, high-pressure connectors, motor mounting brackets, and seal O-rings.</li>
+      <li>Two-piece clam-shell housing with handle, trigger, vents, screw bosses, and ribbing (Parts 1–2)</li>
+      <li>Removable battery compartment with guide rails, latch, and contact interface (Parts 3–5)</li>
+      <li>Spray lance wand, angled nozzle, and detergent reservoir with functional threads (Parts 6–8)</li>
+      <li>Internal pump fittings, connectors, motor brackets, and O-rings (Part 9)</li>
     </ul>
   </li>
-  <li>
-    <strong>Mass Properties Analysis:</strong>
-    Assigning authentic material definitions to calculate the total mass, volume, surface area, and center of mass in global coordinates for every individual component and complete assembly.
-  </li>
-  <li>
-    <strong>Dimensioned 2D Production Drawings:</strong>
-    Generating ANSI/ASME standard 3rd angle projection drawing packages (isometric, front, top, and detailed section views with hidden line conventions) defining all manufacturing dimensions, tolerances, and title blocks.
-  </li>
-  <li>
-    <strong>Subassemblies & Complete Product Assemblies:</strong>
-    Constructing the internal shell subassembly and two distinct full product configurations: Assembly 1 (featuring the extended high-pressure wand) and Assembly 2 (featuring the foam detergent reservoir).
-  </li>
-  <li>
-    <strong>Exploded Assembly Views & Parts List:</strong>
-    Creating detailed exploded views with dashed assembly routing lines, numbered balloon callouts, and structured Bill of Materials (BOM) tables.
-  </li>
-  <li>
-    <strong>3DS Max Kinematic Animations:</strong>
-    Producing three cinematic animations: a 360-degree turntable beauty reel, an exploded disassembly sequence, and an operational spray demonstration.
-  </li>
-  <li>
-    <strong>Additional Deliverables:</strong>
-    Fabrication of a scaled 3D-printed model of the final assembly, a large-format technical marketing poster, and preliminary structural FEA stress and kinematic analysis.
-  </li>
-</ol>
+  <li><strong>Mass properties</strong> for every part and assembly from assigned materials (mass, volume, surface area, center of mass)</li>
+  <li><strong>Production drawings</strong> to ANSI/ASME standards: third-angle projection, section views, dimensions, tolerances, and GD&amp;T</li>
+  <li><strong>Assemblies:</strong> an internal shell subassembly plus two full product configurations (spray wand and foam reservoir)</li>
+  <li><strong>Exploded views</strong> with balloon callouts and Bills of Materials</li>
+  <li><strong>Three 3ds Max animations:</strong> 360° turntable, exploded disassembly, and spray operation</li>
+  <li><strong>Extras:</strong> a scaled 3D-printed model, a technical marketing poster, and preliminary FEA stress analysis</li>
+</ul>
 
-<h3>Planned Deliverables & Upcoming Updates</h3>
+<h3>Why It Matters</h3>
 <p>
-As modeling and rendering progress, the following technical assets will be published on this page:
+Reverse engineering a real product exercises the full design-documentation chain: measuring accurately, modeling complex ergonomic surfaces, building assemblies that fit together, and producing drawings someone else could manufacture from.
 </p>
+
+<h3>Coming Soon</h3>
 <ul>
-  <li>Interactive Sketchfab 3D models of the completed shell assembly and full product configurations</li>
-  <li>High-resolution shaded and wireframe isometric orthographic drawing sheets</li>
-  <li>Cinematic 3ds Max animation video clips demonstrating assembly and operation</li>
-  <li>Complete engineering design report and downloadable CAD assembly archives (.zip)</li>
+  <li>Interactive 3D models of the shell assembly and both product configurations</li>
+  <li>Drawing sheets and exploded-view documentation</li>
+  <li>3ds Max animation clips</li>
+  <li>Final design report and CAD files</li>
+</ul>
+
+<h3>Tools</h3>
+<ul>
+  <li>SOLIDWORKS (parts, assemblies, drawings, mass properties), Autodesk 3ds Max, FDM 3D printing</li>
 </ul>`,
 
     media: [
-      { type: "image", src: "assets/media/images/cordless-powercleaner1.jpg", label: "Cordless Power Cleaner to be reverse engineered" },
+      { type: "image", src: "assets/projects/power-cleaner-cad-model/cordless-powercleaner1.jpg", label: "The Cordless Power Cleaner Being Reverse-Engineered" }
     ],
 
     attachments: [
-      { label: "SolidWorks Assembly Files (.zip) [Coming Soon]", src: "" }
+      { label: "SOLIDWORKS Assembly Files (.zip) [Coming Soon]", src: "" }
+    ]
+  },
+
+  {
+    id: "truss-fea-analysis",
+    title: "Truss Configurations Structural Analysis",
+    subtitle: "Pratt, Warren & Flat Trusses: Analytical (MATLAB) vs. Finite Element (ANSYS) Parametric Study",
+    status: "highlighted",
+    progress: "in-progress",
+    years: [2026],
+    tags: ["ansys", "fea", "matlab", "stress", "data"],
+    thumbnail: "assets/projects/truss-fea-analysis/thumbnail.png",
+
+    summary:
+      "Compared Pratt, Warren, and Flat trusses across 3 aerospace materials and 4 member sizes using a MATLAB virtual-work solver and ANSYS FEA. The two methods agreed within 2% across all 60 cases.",
+
+    detailHTML: `<h2>Overview</h2>
+<p>
+Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University. Asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
+</p>
+<p>
+Then analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
+</p>
+
+<h3>At a Glance</h3>
+<ul>
+  <li><strong>60 load cases</strong> across 3 truss types, 3 materials, 4 stiffness values, and 4 member sizes in 2 cross-section shapes</li>
+  <li><strong>&lt; 2% error</strong> in deflection and <strong>&lt; 0.1% error</strong> in stress between MATLAB and ANSYS</li>
+  <li><strong>Pratt truss performed best:</strong> lowest deflection (5.94 mm vs. 6.45 mm Warren and 6.96 mm Flat) and tied for lowest peak stress (50.93 MPa vs. 58.81 MPa Warren)</li>
+  <li><strong>Titanium carried 3.5× more load</strong> before yielding than steel (1,728 kN vs. 491 kN), while steel was the stiffest</li>
+  <li><strong>Doubling member size</strong> (15 → 30 mm) cut both deflection and stress by about <strong>75%</strong>, at the cost of 4× the material</li>
+</ul>
+
+<h3>What was done</h3>
+<ol>
+  <li>
+    <strong>Defined the study:</strong>
+    Set up Pratt, Warren, and Flat trusses with identical span, supports (pin and roller), and loading, then planned parameter sweeps over Young's modulus (ASTM A36 steel, 6061-T6 aluminum, Ti-6Al-4V titanium), circular radius, and square half-length.
+  </li>
+  <li>
+    <strong>Analytical solver (MATLAB):</strong>
+    Built a solver that assembles the method-of-joints equilibrium equations for any truss layout, finds every member force, computes center deflection with the unit-load (virtual work) method, and scales to each material's yield strength to find the critical load. The script was developed with AI assistance, then reviewed, and validated against the FEA results.
+  </li>
+  <li>
+    <strong>Finite element analysis (ANSYS):</strong>
+    Modeled all three trusses as beam structures in ANSYS Static Structural and ran every parameter combination to extract deflection, member stress, and yield load.
+  </li>
+  <li>
+    <strong>Validation and reporting:</strong>
+    Compared the two methods case by case with percent error, plotted both on shared axes, and wrote a technical paper and presentation on the findings.
+  </li>
+</ol>
+
+<h3>Key Engineering Insights</h3>
+<ul>
+  <li><strong>Stiffness and strength are different properties.</strong> Changing Young's modulus changed deflection but left stress unchanged, because member forces in a statically determinate truss depend only on geometry and load. Steel was the stiffest, yet titanium was by far the strongest.</li>
+  <li><strong>Layout alone changes performance.</strong> With identical members and material, the Warren truss stressed its members 15% more than the Pratt, purely because of how its diagonals route the load.</li>
+  <li><strong>Check where an improvement really comes from.</strong> Square members looked 21.5% better than circular ones, but they also carry 27% more area. Most of the gain is extra material, not the shape.</li>
+  <li><strong>Knowing what the model leaves out.</strong> The study did not include structural mass or compressive buckling, which are critical for real aerospace trusses. Strength-to-weight ratios and Euler buckling limits are the natural next step.</li>
+</ul>
+
+<h3>Tools &amp; Methods</h3>
+<ul>
+  <li>ANSYS Workbench (Static Structural, beam elements), MATLAB</li>
+  <li>Method of joints, unit-load / virtual work deflection, yield-load scaling</li>
+  <li>Verification by independent methods, parametric studies, technical writing and presentation</li>
+</ul>`,
+
+    media: [
+      { type: "video", src: "assets/projects/truss-fea-analysis/pratt-deformation.mp4", label: "ANSYS Deformation Animation: Pratt Truss Under 100 kN Load" },
+      { type: "pdf", src: "assets/projects/truss-fea-analysis/AE350_Project_Presentation.pdf", label: "Project Presentation" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/setup-boundary-conditions.png", label: "ANSYS Setup: Supports and 100 kN Center Load" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/pratt-deformation.png", label: "Pratt Truss: Total Deformation" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/warren-deformation.png", label: "Warren Truss: Total Deformation" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/flat-deformation.png", label: "Flat Truss: Total Deformation" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/pratt-stress.png", label: "Pratt Truss: Axial Stress" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/warren-stress.png", label: "Warren Truss: Axial Stress (Highest Peak Stress)" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/flat-stress.png", label: "Flat Truss: Axial Stress" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/matlab-vs-ansys.png", label: "MATLAB vs. ANSYS Agreement" },
+      { type: "pdf", src: "assets/projects/truss-fea-analysis/AE350_Project.pdf", label: "Full Technical Paper" }
+    ],
+
+    attachments: [
+      { label: "ANSYS Project Files (.wbpz)", src: "assets/projects/truss-fea-analysis/truss-fea-analysis.wbpz" }
     ]
   }
 ];
-

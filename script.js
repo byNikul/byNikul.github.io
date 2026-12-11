@@ -44,8 +44,9 @@ let activeYears = [];
 // =====================
 // DERIVED DATA
 // =====================
-const allTags = Object.keys(TAGS);
-const allYears = [...new Set(projects.flatMap(p => p.years))]
+const usedTagSet = new Set(projects.flatMap(p => p.tags || []));
+const allTags = Object.keys(TAGS).filter(tagKey => usedTagSet.has(tagKey));
+const allYears = [...new Set(projects.flatMap(p => p.years || []))]
   .sort((a, b) => b - a);
 
 // =====================
@@ -57,7 +58,8 @@ function renderTagFilters() {
 
   allTags.forEach(tagKey => {
     const tag = TAGS[tagKey];
-    const domain = DOMAINS[tag.domain];
+    const domain = tag && DOMAINS[tag.domain];
+    if (!tag || !domain) return;
 
     const el = document.createElement("span");
     el.className = "tag filter";
