@@ -646,7 +646,7 @@ Reverse engineering a real product exercises the full design-documentation chain
     title: "Truss Configurations Structural Analysis",
     subtitle: "Pratt, Warren & Flat Trusses: Analytical (MATLAB) vs. Finite Element (ANSYS) Parametric Study",
     status: "highlighted",
-    progress: "in-progress",
+    progress: "complete",
     years: [2026],
     tags: ["ansys", "fea", "matlab", "stress", "data"],
     thumbnail: "assets/projects/truss-fea-analysis/thumbnail.png",
