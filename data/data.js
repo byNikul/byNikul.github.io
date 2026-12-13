@@ -335,7 +335,7 @@ The difference between drawing geometry and designing a model. A part that rebui
 
   {
     id: "home-me",
-    title: "HomeMe",
+    title: "HomeMe: A Smart Relocation Assistant",
     subtitle: "48-Hour Hackathon: Enclosure Design for a Portable GPS Device",
     status: "highlighted",
     progress: "complete",
@@ -721,7 +721,10 @@ Then analyzed three common truss layouts (16 m span, 100 kN center load) two ind
     ],
 
     attachments: [
-      { label: "ANSYS Project Files (.wbpz)", src: "assets/projects/truss-fea-analysis/truss-fea-analysis.wbpz" }
+      { label: "ANSYS Project Files (.zip)", src: "assets/projects/truss-fea-analysis/truss-fea-analysis.zip" },
+      { label: "MATLAB Solver Script (.m)", src: "assets/projects/truss-fea-analysis/matlab_truss_solver.m" },
+      { label: "Technical Paper (.pdf)", src: "assets/projects/truss-fea-analysis/AE350_Project.pdf" },
+      { label: "Analytical Solutions (.zip)", src: "assets/projects/truss-fea-analysis/analytical-solutions.zip" }
     ]
   }
 ];
