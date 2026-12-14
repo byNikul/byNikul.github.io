@@ -579,7 +579,7 @@ A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson Univ
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["solidworks", "drawings", "gdt", "printing3d"],
+    tags: ["solidworks", "drawings", "printing3d"],
     thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.png",
 
     summary:
