@@ -86,11 +86,6 @@ const TAGS = {
   hackathon: { label: "HACKATHON", domain: "experimental" }
 };
 
-// ================================
-// 🖼️ MEDIA PLACEHOLDER [Temporary]
-// ================================
-const PLACEHOLDER_IMAGE = "assets/general/project-placeholder.jpg";
-
 // ============================================================================================
 // 🚀 PROJECT DATA
 // fields:
@@ -648,7 +643,7 @@ Reverse engineering a real product exercises the full design-documentation chain
     status: "highlighted",
     progress: "complete",
     years: [2026],
-    tags: ["ansys", "fea", "matlab", "stress", "data"],
+    tags: ["ansys", "fea", "matlab", "data"],
     thumbnail: "assets/projects/truss-fea-analysis/thumbnail.png",
 
     summary:
@@ -713,9 +708,9 @@ Then analyzed three common truss layouts (16 m span, 100 kN center load) two ind
       { type: "image", src: "assets/projects/truss-fea-analysis/pratt-deformation.png", label: "Pratt Truss: Total Deformation" },
       { type: "image", src: "assets/projects/truss-fea-analysis/warren-deformation.png", label: "Warren Truss: Total Deformation" },
       { type: "image", src: "assets/projects/truss-fea-analysis/flat-deformation.png", label: "Flat Truss: Total Deformation" },
-      { type: "image", src: "assets/projects/truss-fea-analysis/pratt-stress.png", label: "Pratt Truss: Axial Stress" },
-      { type: "image", src: "assets/projects/truss-fea-analysis/warren-stress.png", label: "Warren Truss: Axial Stress (Highest Peak Stress)" },
-      { type: "image", src: "assets/projects/truss-fea-analysis/flat-stress.png", label: "Flat Truss: Axial Stress" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/pratt-stress.png", label: "Pratt Truss: Axial Stress (Peak 50.9 MPa)" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/warren-stress.png", label: "Warren Truss: Axial Stress (Peak 58.8 MPa, 15% Higher: Shorter 3.46 m Depth, No Verticals)" },
+      { type: "image", src: "assets/projects/truss-fea-analysis/flat-stress.png", label: "Flat Truss: Axial Stress (Peak 50.9 MPa)" },
       { type: "image", src: "assets/projects/truss-fea-analysis/matlab-vs-ansys.png", label: "MATLAB vs. ANSYS Agreement" },
       { type: "pdf", src: "assets/projects/truss-fea-analysis/AE350_Project.pdf", label: "Full Technical Paper" }
     ],
