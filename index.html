@@ -4,9 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nikul Patel | Portfolio</title>
+  <title>Nikul Patel | Aerospace, Controls &amp; Robotics</title>
+  <meta name="description" content="Nikul Patel's engineering portfolio: spacecraft attitude control, robotics, simulation, and mechanical design.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nikul Patel | Aerospace, Controls &amp; Robotics">
+  <meta property="og:description" content="Nikul Patel's engineering portfolio: spacecraft attitude control, robotics, simulation, and mechanical design.">
+  <meta property="og:image" content="https://bynikul.github.io/assets/general/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cursor.css">
 </head>
@@ -35,6 +43,7 @@
       <span id="name-translation" class="name-translation">/nɪˈkul/</span>
     </div>
     <nav class="nav">
+      <a href="#research">Research</a>
       <a href="https://www.linkedin.com/in/n1kul" target="_blank">LinkedIn</a>
       <a href="assets/general/Resume-Nikul_Patel.pdf" target="_blank">Resume</a>
       <a href="mailto:pnikul165@gmail.com">Email Me</a>
@@ -48,24 +57,15 @@
     <div class="live-status" id="live-status" data-text="> CURRENTLY: Junior @ Clarkson University"></div>
     <h1>About Me</h1>
     <p class="bio">
-      Hello! I’m Nikul, a Junior studying Mechanical & Aerospace Engineering with a minor in Robotics.
+      Hello! I’m Nikul, a Junior double majoring in Aerospace and Mechanical Engineering at Clarkson University, with a minor in Robotics. I work on spacecraft attitude control, robotics, and simulation, and I’m looking for a robotics or controls internship for summer 2027.
       <br><br>
-      I genuinely enjoy learning new things and trying stuff outside my comfort zone. <br><br>
-      I am always up for a good conversation and would love to connect.<br>
-      If you would like to connect, please set up a virtual chat using the link above. <br><br>
-      This site is intended to document most of what I do - build, break, and learn.
+      I genuinely enjoy learning new things and trying stuff outside my comfort zone. This site documents most of what I do: build, break, and learn. I am always up for a good conversation, so feel free to set up a virtual chat using the link above.
     </p>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects" class="projects">
     <h2>Projects</h2>
-
-    <p class="projects-disclaimer">
-      * Thumbnail images are AI-generated to match the website’s visual theme and may not reflect the actual project
-      visuals.<br>
-    </p>
-
 
     <div class="project-filters" id="tag-filters"></div>
     <div class="project-filters" id="year-filters"></div>
@@ -89,8 +89,24 @@
     </div>
   </section>
 
+  <!-- RESEARCH (content lives in data/data.js) -->
+  <section id="research" class="research">
+    <h2>Research</h2>
+    <div class="research-interests" id="research-interests"></div>
+    <div class="research-columns">
+      <div>
+        <h3>Experience</h3>
+        <ul class="research-list" id="research-experience"></ul>
+      </div>
+      <div id="research-updates-wrapper" hidden>
+        <h3>Conferences &amp; Papers</h3>
+        <ul class="research-list" id="research-updates"></ul>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-    © 2025 Nikul Patel | Built with HTML, CSS & JavaScript from Scratch | Powered by ChatGPT and Google Antigravity
+    © <span id="footer-year">2026</span> Nikul Patel | Built with HTML, CSS &amp; JavaScript, with help from AI tools
   </footer>
 
   <script src="data/data.js"></script>

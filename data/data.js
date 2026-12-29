@@ -101,7 +101,7 @@ const projects = [
     progress: "complete",
     years: [2025],
     tags: ["matlab", "simulink"],
-    thumbnail: "assets/projects/jeopardy-clashroyale/thumbnail.jpg",
+    thumbnail: "assets/projects/jeopardy-clashroyale/thumbnail.webp",
 
     summary:
       "A five-window Jeopardy game built in MATLAB App Designer and Simulink, with an Excel-driven question bank, timed difficulty levels, and turn-based multiplayer.",
@@ -154,7 +154,7 @@ How to organize a larger piece of software so it stays maintainable: separating 
     progress: "complete",
     years: [2024],
     tags: ["python", "ml", "tensorflow", "data", "research", "kaggle"],
-    thumbnail: "assets/projects/gravityspy-ml/thumbnail.png",
+    thumbnail: "assets/projects/gravityspy-ml/thumbnail.webp",
 
     summary:
       "Designed and benchmarked three multi-view CNN architectures to classify noise glitches in LIGO gravitational wave data, reaching 95.85% validation accuracy across 22 classes.",
@@ -203,7 +203,7 @@ Gravitational wave detectors like LIGO are so sensitive that non-astrophysical n
       { type: "pdf", src: "assets/projects/gravityspy-ml/gravityspy-ml.pdf", label: "Research Paper" },
       { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml1.png", label: "Data Distribution" },
       { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml2.png", label: "Data Distribution Visualization" },
-      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml3.png", label: "Data Categorization" },
+      { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml3.webp", label: "Data Categorization" },
       { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml4.jpg", label: "Different Views of the Same Data Sample" },
       { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml5.jpg", label: "Early Fusion Model Architecture" },
       { type: "image", src: "assets/projects/gravityspy-ml/gravityspy-ml6.jpg", label: "Intermediate Fusion Model Architecture" },
@@ -223,7 +223,7 @@ Gravitational wave detectors like LIGO are so sensitive that non-astrophysical n
     progress: "complete",
     years: [2025, 2026],
     tags: ["web", "github", "git", "vscode"],
-    thumbnail: "assets/projects/portfolio-website/thumbnail.png",
+    thumbnail: "assets/projects/portfolio-website/thumbnail.webp",
 
     summary:
       "This site: a personal portfolio built from scratch in plain HTML, CSS, and JavaScript, with a data-driven project system and GitHub Pages deployment.",
@@ -271,7 +271,7 @@ How to pick up an unfamiliar technology stack quickly, structure content so it s
     progress: "complete",
     years: [2025, 2026],
     tags: ["solidworks", "drawings", "fea"],
-    thumbnail: "assets/projects/solidworks-model-mania/thumbnail.png",
+    thumbnail: "assets/projects/solidworks-model-mania/thumbnail.webp",
 
     summary:
       "Rebuilt 11 past SOLIDWORKS Model Mania® competition parts from technical drawings, with design changes and SimulationXpress stress studies, focusing on speed, accuracy, and robust design intent.",
@@ -336,7 +336,7 @@ The difference between drawing geometry and designing a model. A part that rebui
     progress: "complete",
     years: [2025],
     tags: ["solidworks", "printing3d", "prototyping", "dfma", "hackathon"],
-    thumbnail: "assets/projects/home-me/thumbnail.png",
+    thumbnail: "assets/projects/home-me/thumbnail.webp",
 
     summary:
       "Designed and 3D printed the enclosure for a portable GPS relocation assistant in 48 hours, packaging a Raspberry Pi, Arduino GPS module, and touchscreen into a print-safe PLA/TPU housing.",
@@ -373,7 +373,7 @@ Under a hard deadline with no second chances, design for manufacturing comes fir
 </ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/53a7dbeee48447498cb29ee4433de224/embed?ui_theme=dark", label: "Interactive 3D Model" },
+      { type: "model", src: "assets/projects/home-me/home-me.glb", poster: "assets/projects/home-me/home-me-model-poster.webp", size: "0.5 MB", label: "Interactive 3D Model" },
       { type: "image", src: "assets/projects/home-me/home-me1.jpg", label: "Hackathon Presentation" },
       { type: "image", src: "assets/projects/home-me/home-me2.png", label: "CAD Snapshot" },
       { type: "image", src: "assets/projects/home-me/home-me3.png", label: "AI-Polished Render of the Final Product" }
@@ -392,20 +392,21 @@ Under a hard deadline with no second chances, design for manufacturing comes fir
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["solidworks", "matlab", "digitaltwin", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "research"],
-    thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.jpeg",
+    tags: ["matlab", "arduino", "adcs", "ekf", "solidworks", "digitaltwin", "quaternion", "pdcontrol", "actuators"],
+    thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.webp",
 
     summary:
-      "A simulated 3U CubeSat that turns itself to a commanded attitude and holds it. SOLIDWORKS mass properties feed a MATLAB attitude simulation with a Kalman filter, PD control, reaction wheels, and magnetorquers. It holds within about 0.5° at the end of a 150-second test.",
+      "A simulated 3U CubeSat that turns to a commanded attitude and holds it. The controller also runs in C++ on an Arduino Uno, where a 45° slew matched the MATLAB run to within a millionth of a degree.",
 
     detailHTML: `<h2>Overview</h2>
-<p><strong>Active development: this project is a work in progress. Everything below is simulation; no hardware results yet.</strong></p>
+<p><strong>Active development.</strong> The spacecraft is simulated. The attitude controller has been tested on a real Arduino Uno.</p>
 <p>
 A digital twin lets engineers test a spacecraft in simulation before building it. This project models how a 3U CubeSat rotates: the CAD model supplies the mass and inertia, a physics model applies the torques the satellite would feel in low Earth orbit, and a control loop turns the satellite to a commanded attitude and holds it there.
 </p>
 
 <h3>At a Glance</h3>
 <ul>
+  <li><strong>Controller on real hardware:</strong> C++ on an Arduino Uno, within 0.000001° of the MATLAB controller over a 45° slew</li>
   <li><strong>120° slew from rest</strong>, settling to within 1° in about 24 seconds</li>
   <li><strong>About 0.5° pointing error</strong> at the end of the 150-second test</li>
   <li><strong>13.8° peak error</strong> under a constant 10⁻⁴ N·m push on each axis, which is the main weakness to fix next</li>
@@ -437,6 +438,21 @@ A digital twin lets engineers test a spacecraft in simulation before building it
   </li>
 </ol>
 
+<h3>Processor-in-the-Loop Test: Controller on an Arduino Uno</h3>
+<p>
+The spacecraft, sensor noise, and Kalman filter run in MATLAB on a PC. At every control step, the PC sends the attitude and rotation rate to the Uno over USB, and the Uno sends back the wheel torques.
+</p>
+<ul>
+  <li><strong>Serial link:</strong> 1,000 packets sent with none lost, and a deliberately damaged packet was rejected.</li>
+  <li><strong>Controller check:</strong> all 503 input cases matched MATLAB, with a worst torque difference of 1.0 × 10⁻⁹ N·m.</li>
+  <li><strong>Closed-loop 45° slew:</strong> the worst error was 0.147° over the last 10 seconds, against a 0.5° requirement.</li>
+  <li><strong>Timing:</strong> the median round trip was 15.4 ms and the worst was 39.6 ms. All 1,200 steps stayed under the 50 ms limit.</li>
+  <li><strong>Not met yet:</strong> it settled in 21.9 seconds, against a 15-second requirement.</li>
+</ul>
+<p>
+This is processor-in-the-loop, not full hardware-in-the-loop: the simulation waits for each reply, and data travels over USB instead of real sensor or actuator signals.
+</p>
+
 <h3>Simulation Test 1: Slew, Disturbance, and Recovery (150 s)</h3>
 <ul>
   <li><strong>Slew (0–30 s):</strong> starting at rest, the satellite makes a single 120° rotation to its first target.</li>
@@ -466,7 +482,8 @@ An earlier version left about 7° of error at the end of this test. Two mistakes
 
 <h3>Next Steps</h3>
 <ul>
-  <li><strong>Controller on a microcontroller:</strong> run the control law in C++ on an Arduino Uno while the simulation stays on the PC.</li>
+  <li><strong>Tougher hardware tests:</strong> add delays and sensor faults, then move to a simulation that runs in real time.</li>
+  <li><strong>Faster settling:</strong> retune the controller to meet the 15-second requirement.</li>
   <li><strong>Better disturbance rejection:</strong> add integral action or a disturbance estimate, and estimate gyro bias in the filter.</li>
   <li><strong>More missions:</strong> sun tracking, ground-station tracking, and magnetic detumbling.</li>
   <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis.</li>
@@ -474,19 +491,21 @@ An earlier version left about 7° of error at the end of this test. Two mistakes
 
 <h3>Tools</h3>
 <ul>
-  <li>SOLIDWORKS (CAD, mass properties), MATLAB, Satellite Scenario Viewer</li>
-  <li>The MATLAB code was developed with substantial AI assistance, including the two controller fixes above.</li>
+  <li>SOLIDWORKS (CAD, mass properties), MATLAB, Satellite Scenario Viewer, C++ on Arduino Uno</li>
+  <li>The MATLAB and Arduino code was developed with substantial AI assistance, including the two controller fixes above.</li>
 </ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/05f3b9d144fb48cfae423ccf7d74dcc9/embed", label: "Interactive 3D CAD Model (Completed 3U Assembly)" },
+      { type: "model", src: "assets/projects/cubesat-digital-twin/cubesat-exterior.glb", poster: "assets/projects/cubesat-digital-twin/cubesat-exterior-poster.webp", size: "0.5 MB", label: "3D CAD Model: Completed 3U Assembly (Colors Added for Clarity)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/pil-slew-45deg.png", label: "Arduino Uno Test: 45° Slew Compared With MATLAB" },
       { type: "image", src: "assets/projects/cubesat-digital-twin/pointing-error.png", label: "Simulation Test 1: Pointing Error (Python Re-Run of the MATLAB Model)" },
       { type: "image", src: "assets/projects/cubesat-digital-twin/mission-telemetry.png", label: "Simulation Test 1: Attitude, Body Rates & Wheel Speeds (MATLAB)" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/988333df49b84d5e8547e31b2508a53f/embed", label: "Interactive 3D CAD Model (Internal Avionics & Payload Stack)" },
+      { type: "model", src: "assets/projects/cubesat-digital-twin/cubesat-interior.glb", poster: "assets/projects/cubesat-digital-twin/cubesat-interior-poster.webp", size: "1.4 MB", label: "3D CAD Model: Inside View With Two Side Panels Removed (Colors Added for Clarity)" },
       { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "3D Attitude Animation (Earlier Run, Before the Controller Fixes)" }
     ],
 
     attachments: [
+      { label: "Arduino Uno Test Report (.pdf)", src: "assets/projects/cubesat-digital-twin/cubesat-pil-test.pdf" },
       { label: "CAD Assembly Files (.zip) [Coming Soon]", src: "" },
       { label: "Digital Twin System Architecture Document (.pdf) [Coming Soon]", src: "" }
     ]
@@ -500,14 +519,14 @@ An earlier version left about 7° of error at the end of this test. Two mistakes
     progress: "complete",
     years: [2026],
     tags: ["matlab", "statespace", "electromech", "data"],
-    thumbnail: "assets/projects/active-suspension-quarter-car/thumbnail.png",
+    thumbnail: "assets/projects/active-suspension-quarter-car/thumbnail.webp",
 
     summary:
       "Modeled, identified, and simulated a 2-DOF quarter-car suspension with an electromechanical voice coil actuator in MATLAB. A shaped actuator voltage cut peak body motion by 32% and RMS vibration by 38% compared with the passive suspension.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names ommited for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
+A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names omitted for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
 </p>
 
 <h3>At a Glance</h3>
@@ -600,7 +619,7 @@ A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson Univ
     progress: "in-progress",
     years: [2026],
     tags: ["solidworks", "drawings", "printing3d"],
-    thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.png",
+    thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.webp",
 
     summary:
       "Reverse-engineering a commercial cordless power cleaner into true-size SOLIDWORKS models, production drawings with GD&T, exploded assemblies with BOMs, and 3ds Max animations.",
@@ -664,17 +683,17 @@ Reverse engineering a real product exercises the full design-documentation chain
     progress: "complete",
     years: [2026],
     tags: ["ansys", "fea", "matlab", "data"],
-    thumbnail: "assets/projects/truss-fea-analysis/thumbnail.png",
+    thumbnail: "assets/projects/truss-fea-analysis/thumbnail.webp",
 
     summary:
       "Compared Pratt, Warren, and Flat trusses across 3 aerospace materials and 4 member sizes using a MATLAB virtual-work solver and ANSYS FEA. The two methods agreed within 2% across all 60 cases.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University. Asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
+Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
 </p>
 <p>
-Then analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
+I analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
 </p>
 
 <h3>At a Glance</h3>
@@ -737,9 +756,31 @@ Then analyzed three common truss layouts (16 m span, 100 kN center load) two ind
 
     attachments: [
       { label: "ANSYS Project Files (.zip)", src: "assets/projects/truss-fea-analysis/truss-fea-analysis.zip" },
-      { label: "MATLAB Solver Script (.m)", src: "assets/projects/truss-fea-analysis/matlab_truss_solver.m" },
+      { label: "MATLAB Solver Script (.m)", src: "assets/projects/truss-fea-analysis/matlab_truss_script.m" },
       { label: "Technical Paper (.pdf)", src: "assets/projects/truss-fea-analysis/AE350_Project.pdf" },
       { label: "Analytical Solutions (.zip)", src: "assets/projects/truss-fea-analysis/analytical-solutions.zip" }
     ]
   }
 ];
+
+// ============================================================================================
+// 🔬 RESEARCH SECTION (homepage)
+//   - updates: newest first. The Updates block stays hidden while the list is empty. Example:
+//       { date: "Mar 2027", type: "Conference", text: "Presenting a poster at ...", link: "https://..." }
+//     type can be anything short: Conference, Paper, Poster, Talk, Award
+// ============================================================================================
+const RESEARCH = {
+  interests: [
+    { title: "Spacecraft guidance, navigation, and control", text: "Estimating attitude from noisy sensors, and controlling it through disturbances and actuator limits." },
+    { title: "Space robotics", text: "Robots that can assemble and service structures in orbit." },
+    { title: "Simulation to hardware", text: "Checking that a controller behaves on a real processor the way it did in simulation." }
+  ],
+
+  experience: [
+    { when: "Dec 2025 – Present", title: "Undergraduate Researcher, Clarkson University", text: "Autonomous in-space assembly with Prof. Gordon Li. Details will be shared here once they are public." },
+    { when: "Jan – May 2025", title: "Photoacoustic Research Laboratory, Clarkson University", text: "Designed and 3D-printed fixtures for aligning ultrasonic sensors." },
+    { when: "Mar – Jul 2024", title: "Research Intern, Spartificial", text: "Compared three neural networks for classifying noise in LIGO gravitational wave data.", link: "project.html?id=gravityspy-ml", linkText: "See the project" }
+  ],
+
+  updates: []
+};

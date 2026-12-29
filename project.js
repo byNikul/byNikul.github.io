@@ -21,6 +21,8 @@ if (!project) {
   throw new Error("Project not found");
 }
 
+document.title = `${project.title} | Nikul Patel`;
+
 // ================================
 // 🧠 HELPERS
 // ================================
@@ -53,14 +55,14 @@ function renderMediaItem(item) {
   if (item.type === "image") {
     return `
       <div class="media-bg" style="background-image:url('${item.src}')"></div>
-      <img src="${item.src}" alt="Project media">
+      <img src="${item.src}" alt="${item.label || project.title}">
     `;
   }
 
   if (item.type === "video") {
     return `
       <div class="media-bg"></div>
-      <video src="${item.src}" controls></video>
+      <video src="${item.src}" controls preload="metadata"></video>
     `;
   }
 
@@ -69,7 +71,20 @@ function renderMediaItem(item) {
   }
 
   if (item.type === "sketchfab") {
-    return `<iframe src="${item.src}" allowfullscreen></iframe>`;
+    return `
+      <div class="model-start">
+        <button type="button" class="model-load" data-embed="${item.src}">View in 3D</button>
+        <span>Loads from Sketchfab</span>
+      </div>`;
+  }
+
+  if (item.type === "model") {
+    return `
+      <img src="${item.poster}" alt="${item.label}">
+      <div class="model-start over-poster">
+        <button type="button" class="model-load" data-model="${item.src}" data-poster="${item.poster}">View in 3D</button>
+        <span>${item.size}</span>
+      </div>`;
   }
 
   if (item.type === "website") {
@@ -86,7 +101,7 @@ function renderMediaItem(item) {
 }
 
 
-  return `<img src="${PLACEHOLDER_IMAGE}">`;
+  return "";
 }
 
 function renderAttachments(attachments = []) {
@@ -97,18 +112,17 @@ function renderAttachments(attachments = []) {
 
     <div class="attachment-list">
       ${attachments
-        .map(
-          a => `
-        <a
-          class="attachment-item"
-          href="${a.src}"
-          target="_blank"
-          download
-        >
+        .map(a => {
+          // Nothing uploaded yet: show the label without a dead link
+          if (!a.src || a.label.includes("[Coming Soon]")) {
+            return `<span class="attachment-item pending">📎 ${a.label}</span>`;
+          }
+          const external = /^https?:/.test(a.src);
+          return `
+        <a class="attachment-item" href="${a.src}" target="_blank" ${external ? 'rel="noopener"' : "download"}>
           📎 ${a.label}
-        </a>
-      `
-        )
+        </a>`;
+        })
         .join("")}
     </div>
   `;
@@ -119,7 +133,7 @@ function renderAttachments(attachments = []) {
 // ================================
 
 container.innerHTML = `
-  <section class="project-text">
+  <section class="project-text project-intro">
     <h1>${project.title}</h1>
     <h3 style="opacity:0.7;font-weight:400;">${project.subtitle}</h3>
 
@@ -136,11 +150,6 @@ container.innerHTML = `
       ${project.tags.map(getTagHTML).join("")}
     </div>
 
-    <div class="project-detail">
-      ${project.detailHTML}
-      ${renderAttachments(project.attachments)}
-    </div>
-    
   </section>
 
 <section class="media-panel">
@@ -168,6 +177,13 @@ container.innerHTML = `
 
   <div class="media-label" id="media-label"></div>
 </section>
+
+<section class="project-text project-body">
+  <div class="project-detail">
+    ${project.detailHTML}
+    ${renderAttachments(project.attachments)}
+  </div>
+</section>
   
 `;
 
@@ -194,6 +210,54 @@ function updateMedia() {
   }
 }
 
+
+// The 3D viewer (about 1 MB) is only fetched after a visitor asks for a model
+let viewerScript;
+function loadViewer() {
+  viewerScript = viewerScript || new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "assets/vendor/model-viewer.min.js";
+    s.onload = resolve;
+    s.onerror = () => { viewerScript = null; reject(); };
+    document.head.appendChild(s);
+  });
+  return viewerScript;
+}
+
+mediaFrame.addEventListener("click", async e => {
+  const btn = e.target.closest(".model-load");
+  if (!btn) return;
+
+  if (btn.dataset.embed) {
+    mediaFrame.innerHTML = `<iframe src="${btn.dataset.embed}" allowfullscreen></iframe>`;
+    return;
+  }
+
+  const index = currentMediaIndex;
+  btn.disabled = true;
+  btn.textContent = "Loading…";
+  const failed = () => {
+    btn.disabled = false;
+    btn.textContent = "Could not load. Try again";
+  };
+
+  try { await loadViewer(); } catch { return failed(); }
+  if (index !== currentMediaIndex || !btn.isConnected) return;
+
+  const viewer = document.createElement("model-viewer");
+  viewer.setAttribute("src", btn.dataset.model);
+  viewer.setAttribute("alt", project.media[index].label);
+  viewer.setAttribute("camera-controls", "");
+  viewer.setAttribute("touch-action", "pan-y");
+  viewer.setAttribute("camera-orbit", "35deg 72deg 105%");
+  viewer.setAttribute("shadow-intensity", "0.6");
+  viewer.addEventListener("load", () => {
+    mediaFrame.querySelectorAll("img, .model-start").forEach(el => el.remove());
+  });
+  viewer.addEventListener("error", () => { viewer.remove(); failed(); });
+  mediaFrame.prepend(viewer);
+});
 
 // Initial load
 updateMedia();

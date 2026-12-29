@@ -6,13 +6,13 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-@media (hover: hover) and (pointer: fine) {
+/* The normal pointer stays visible; the glow trails behind it. No glow on touch screens. */
+@media not all and (hover: hover) and (pointer: fine) {
+  #custom-cursor { display: none; }
+}
 
-  *,
-  *::before,
-  *::after {
-    cursor: none !important;
-  }
+@media (prefers-reduced-motion: reduce) {
+  #custom-cursor { display: none; }
 }
 
 /* Custom Cursor Styling */
@@ -22,6 +22,7 @@
   left: 0;
   width: 8px;
   height: 8px;
+  opacity: 0.6;
   background-color: #22d3ee;
   border-radius: 50%;
   pointer-events: none;

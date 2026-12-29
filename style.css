@@ -87,9 +87,8 @@ body::before {
 .r3 { width: 76vmin; height: 76vmin; animation-delay: 3s; animation-duration: 120s; opacity: 0.18; }
 
 @keyframes ringBreath {
-  0%   { opacity: 0.18; filter: blur(0px); }
-  50%  { opacity: 0.42; filter: blur(0.6px); }
-  100% { opacity: 0.18; filter: blur(0px); }
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.28; }
 }
 
 /*RADIAL SCAN PULSE*/
@@ -268,7 +267,7 @@ body::before {
 
 /* ABOUT ME */
 .about-me {
-  padding: 120px 64px 80px;
+  padding: 72px 64px 32px;
   max-width: 1200px;
   position: relative;
 }
@@ -332,7 +331,7 @@ body::before {
 
 /* PROJECTS */
 .projects {
-  padding: 100px 64px 120px;
+  padding: 48px 64px 64px;
   position: relative;
 }
 
@@ -358,18 +357,10 @@ body::before {
   border-radius: 2px;
 }
 
-.projects-disclaimer {
-  font-size: 0.7rem;
-  opacity: 0.6;
-  margin-left: 15px;
-  margin-top: 3px;
-  margin-bottom: 30px;
-}
-
 .project-filters {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-top: 16px;
   flex-wrap: wrap;
 }
 
@@ -386,7 +377,7 @@ body::before {
 .project-grid {
   display: grid;
   margin-top: 35px;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -478,7 +469,7 @@ body::before {
 ========================= */
 
 .project-thumb {
-  height: 200px;
+  aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
   z-index: 1;
@@ -502,7 +493,6 @@ body::before {
   padding: 24px;
   position: relative;
   flex-grow: 1;
-  margin-top: -16px;
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(2, 6, 23, 1) 100%);
   border-top: 1px solid rgba(34, 211, 238, 0.4);
   box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.7), inset 0 15px 20px -15px rgba(34, 211, 238, 0.15);
@@ -542,13 +532,8 @@ body::before {
 .project-info p {
   font-size: 0.85rem;
   line-height: 1.6;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  margin-top: 12px;
+  margin: 0 0 16px;
   color: #cbd5e1;
-  transition: opacity 0.6s ease, max-height 0.6s ease, transform 0.6s ease;
-  transform: translateY(10px);
 }
 
 .project-card:hover .project-info {
@@ -559,12 +544,6 @@ body::before {
 
 .project-card:hover .project-info::before {
   width: 80px;
-}
-
-.project-card:hover .project-info p {
-  opacity: 1;
-  max-height: 200px;
-  transform: translateY(0);
 }
 
 .tags {
@@ -585,6 +564,11 @@ body::before {
 .tag.year {
   background: #ef444420;
   color: #ff3b3b;
+}
+
+.tag.more {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
 }
 
 /* COMMON "ALL" TAG VISUAL */
@@ -752,6 +736,91 @@ body::before {
   letter-spacing: 0.3px;
 }
 
+/* RESEARCH */
+.research {
+  padding: 32px 64px 64px;
+}
+
+.research h2 {
+  font-size: 2.0rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 24px;
+}
+
+.research h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  height: 1.4em;
+  width: 3px;
+  background: linear-gradient(180deg, #22d3ee, #a855f7);
+  border-radius: 2px;
+}
+
+.research h3 {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  margin: 0 0 8px;
+}
+
+.research p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.research a {
+  color: #22d3ee;
+}
+
+.research-interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 20px;
+}
+
+.research-card {
+  padding: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.research-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.research-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.research-list strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 2px 0 4px;
+}
+
+.research-when {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #22d3ee;
+}
+
 /* FOOTER */
 .footer {
   padding: 48px;
@@ -771,7 +840,8 @@ body::before {
   html { font-size: 14.5px; }
 
   .about-me,
-  .projects {
+  .projects,
+  .research {
     padding-left: 40px;
     padding-right: 40px;
   }
@@ -794,7 +864,11 @@ body::before {
   }
 
   .projects {
-    padding: 40px 24px 70px;
+    padding: 40px 24px 48px;
+  }
+
+  .research {
+    padding: 24px 24px 48px;
   }
 
   .project-grid {
@@ -802,9 +876,6 @@ body::before {
     gap: 20px;
   }
   
-  .project-thumb {
-    height: 160px;
-  }
 
   /* Compact corner ribbon for mobile cards */
   .project-ribbon {
@@ -813,15 +884,6 @@ body::before {
     width: 125px;
     font-size: 0.56rem;
     padding: 3px 0;
-  }
-
-  /* Make project summaries visible on touch/mobile devices where hover is unavailable */
-  .project-info p {
-    opacity: 0.85;
-    max-height: none;
-    overflow: visible;
-    transform: none;
-    margin-top: 10px;
   }
 
   .other-projects-wrapper {
@@ -848,13 +910,23 @@ body::before {
   }
 
   .about-me,
-  .projects {
+  .projects,
+  .research {
     padding-left: 16px;
     padding-right: 16px;
   }
 
   .about-me h1,
-  .projects h2 {
+  .projects h2,
+  .research h2 {
     font-size: 1.7rem;
+  }
+}
+
+/* Respect visitors who turn off animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

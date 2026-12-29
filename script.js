@@ -44,8 +44,9 @@ let activeYears = [];
 // =====================
 // DERIVED DATA
 // =====================
-const usedTagSet = new Set(projects.flatMap(p => p.tags || []));
-const allTags = Object.keys(TAGS).filter(tagKey => usedTagSet.has(tagKey));
+const projectDomains = p => new Set((p.tags || []).map(t => TAGS[t] && TAGS[t].domain));
+const allDomains = Object.keys(DOMAINS).filter(d => projects.some(p => projectDomains(p).has(d)));
+const MAX_CARD_TAGS = 4;
 const allYears = [...new Set(projects.flatMap(p => p.years || []))]
   .sort((a, b) => b - a);
 
@@ -56,15 +57,12 @@ function renderTagFilters() {
   tagFilterContainer.innerHTML =
     `<span class="tag all filter active" data-tag="all">ALL CATEGORIES</span>`;
 
-  allTags.forEach(tagKey => {
-    const tag = TAGS[tagKey];
-    const domain = tag && DOMAINS[tag.domain];
-    if (!tag || !domain) return;
-
+  allDomains.forEach(key => {
+    const domain = DOMAINS[key];
     const el = document.createElement("span");
     el.className = "tag filter";
-    el.dataset.tag = tagKey;
-    el.textContent = tag.label;
+    el.dataset.tag = key;
+    el.textContent = domain.label;
     el.style.background = `${domain.color}20`;
     el.style.color = domain.color;
 
@@ -104,7 +102,7 @@ function createProjectCard(project) {
   card.innerHTML = `
     ${ribbonHTML}
     <div class="project-thumb">
-      <img src="${project.thumbnail}" alt="${project.title}">
+      <img src="${project.thumbnail}" alt="${project.title}" width="800" height="450" loading="lazy">
     </div>
 
     <div class="project-info">
@@ -112,7 +110,7 @@ function createProjectCard(project) {
       <p>${project.summary}</p>
 
       <div class="tags">
-        ${project.tags.map(tagKey => {
+        ${project.tags.slice(0, MAX_CARD_TAGS).map(tagKey => {
           const tag = TAGS[tagKey];
           if (!tag) return "";
           const domain = DOMAINS[tag.domain];
@@ -122,6 +120,9 @@ function createProjectCard(project) {
               ${tag.label}
             </span>`;
         }).join("")}
+
+        ${project.tags.length > MAX_CARD_TAGS
+          ? `<span class="tag more">+${project.tags.length - MAX_CARD_TAGS}</span>` : ""}
 
         ${project.years.map(y =>
           `<span class="tag year">${y}</span>`
@@ -150,7 +151,7 @@ function renderProjects() {
   sortedProjects.forEach(project => {
     const matchesTag =
       activeTags.length === 0 ||
-      project.tags.some(tag => activeTags.includes(tag));
+      activeTags.some(d => projectDomains(project).has(d));
 
     const matchesYear =
       activeYears.length === 0 ||
@@ -284,12 +285,37 @@ document.addEventListener("click", e => {
 });
 
 // =====================
+// RESEARCH SECTION
+// =====================
+function renderResearch() {
+  const link = r => r.link
+    ? ` <a href="${r.link}"${/^https?:/.test(r.link) ? ' target="_blank" rel="noopener"' : ""}>${r.linkText || "Read more"}</a>`
+    : "";
+
+  document.getElementById("research-interests").innerHTML = RESEARCH.interests
+    .map(i => `<div class="research-card"><h3>${i.title}</h3><p>${i.text}</p></div>`).join("");
+
+  document.getElementById("research-experience").innerHTML = RESEARCH.experience
+    .map(e => `<li><span class="research-when">${e.when}</span><strong>${e.title}</strong><p>${e.text}${link(e)}</p></li>`).join("");
+
+  if (RESEARCH.updates.length) {
+    document.getElementById("research-updates").innerHTML = RESEARCH.updates
+      .map(u => `<li><span class="research-when">${u.date} · ${u.type}</span><p>${u.text}${link(u)}</p></li>`).join("");
+    document.getElementById("research-updates-wrapper").hidden = false;
+  }
+}
+
+// =====================
 // INIT
 // =====================
 renderTagFilters();
 renderYearFilters();
 renderProjects();
 initOtherProjectsDropdown();
+renderResearch();
+
+const footerYear = document.getElementById("footer-year");
+if (footerYear) footerYear.textContent = new Date().getFullYear();
 
 // =====================
 // LIVE STATUS TYPEWRITER
