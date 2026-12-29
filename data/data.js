@@ -392,78 +392,98 @@ Under a hard deadline with no second chances, design for manufacturing comes fir
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["solidworks", "matlab", "digitaltwin", "orbital", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "research"],
+    tags: ["solidworks", "matlab", "digitaltwin", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "research"],
     thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.jpeg",
 
     summary:
-      "An end-to-end digital twin of a 3U CubeSat: SOLIDWORKS CAD feeds real mass properties into a MATLAB orbital physics engine, closed-loop EKF + PD attitude control, and 3D telemetry visualization.",
+      "A simulated 3U CubeSat that turns itself to a commanded attitude and holds it. SOLIDWORKS mass properties feed a MATLAB attitude simulation with a Kalman filter, PD control, reaction wheels, and magnetorquers. It holds within about 0.5° at the end of a 150-second test.",
 
     detailHTML: `<h2>Overview</h2>
-<p><strong>Active development: this project is a work in progress.</strong></p>
+<p><strong>Active development: this project is a work in progress. Everything below is simulation; no hardware results yet.</strong></p>
 <p>
-A digital twin lets engineers test a spacecraft in simulation before building it. This project models a 3U CubeSat from the hardware up: a detailed CAD model supplies the real mass and inertia, a physics engine simulates the space environment, and onboard flight software has to keep the satellite pointed correctly against disturbances. The workflow mirrors how professional aerospace teams verify a design before prototyping.
+A digital twin lets engineers test a spacecraft in simulation before building it. This project models how a 3U CubeSat rotates: the CAD model supplies the mass and inertia, a physics model applies the torques the satellite would feel in low Earth orbit, and a control loop turns the satellite to a commanded attitude and holds it there.
 </p>
 
 <h3>At a Glance</h3>
 <ul>
-  <li><strong>Full 3U CubeSat CAD</strong> to CubeSat Design Specification, with real materials (Al 6061-T6, FR-4)</li>
-  <li><strong>Mass properties from CAD</strong> (mass, center of mass, full inertia tensor) feed directly into the simulation</li>
-  <li><strong>Closed-loop flight software:</strong> Extended Kalman Filter + PD attitude controller driving reaction wheels and magnetorquers</li>
-  <li><strong>150-second mission test:</strong> slew to Earth-pointing, survive an injected disturbance, and recover to stable pointing</li>
+  <li><strong>120° slew from rest</strong>, settling to within 1° in about 24 seconds</li>
+  <li><strong>About 0.5° pointing error</strong> at the end of the 150-second test</li>
+  <li><strong>13.8° peak error</strong> under a constant 10⁻⁴ N·m push on each axis, which is the main weakness to fix next</li>
+  <li><strong>Mass properties from CAD:</strong> 2.45 kg and the full inertia tensor, exported from SOLIDWORKS</li>
+  <li><strong>20 Hz control loop</strong> with sensor noise, wheel torque limits, and wheel speed limits</li>
 </ul>
 
-<h3>What I've Built So Far</h3>
+<h3>What's Built So Far</h3>
 <ol>
   <li>
     <strong>Hardware (CAD):</strong>
-    Modeled the complete satellite in SOLIDWORKS: structural chassis, avionics stack, solar arrays, payload enclosure, and ADCS module. Realistic material assignments give the true mass distribution instead of an idealized rigid body.
+    Modeled the complete satellite in SOLIDWORKS: structural chassis, avionics stack, solar arrays, payload enclosure, and ADCS module. Material assignments (Al 6061-T6, FR-4) give a real mass distribution instead of an idealized box.
   </li>
   <li>
-    <strong>Physics engine:</strong>
-    Programmed the low Earth orbit environment in MATLAB: orbital motion, atmospheric drag, Earth's magnetic field, gravity-gradient torque, and rigid-body rotation using Euler's equations and quaternion kinematics.
+    <strong>Physics model:</strong>
+    Rigid-body rotation using Euler's equations and quaternion kinematics, including the momentum stored in the wheels. Disturbances are gravity-gradient torque and aerodynamic drag at a fixed 400 km altitude, with a simplified model of Earth's magnetic field.
   </li>
   <li>
-    <strong>Flight software:</strong>
-    An Extended Kalman Filter fuses noisy magnetometer, sun sensor, and gyroscope readings; a PD controller computes the torque needed for three-axis pointing; and actuator logic splits it between reaction wheels (precision pointing) and magnetorquers (momentum dumping).
+    <strong>State estimation:</strong>
+    A 7-state Extended Kalman Filter combines noisy star tracker and gyroscope readings to estimate attitude and rotation rate.
   </li>
   <li>
-    <strong>Closed-loop simulation:</strong>
-    Connected the flight software and physics engine in a time-stepped loop, so the controller must deal with sensor noise, disturbances, torque limits, and wheel saturation over time.
+    <strong>Control:</strong>
+    A quaternion PD controller computes the torque, and three reaction wheels apply it. Magnetorquers work against the momentum that builds up in the wheels.
   </li>
   <li>
     <strong>3D visualization:</strong>
-    Fed the simulated attitude telemetry into a MATLAB Aerospace Toolbox viewer that animates the CAD model in orbit, confirming that the numbers translate into correct physical motion.
+    The simulated attitude drives the CAD model in MATLAB's satellite viewer. The orbit in the animation is only for display; the physics model covers rotation, not orbital motion.
   </li>
 </ol>
 
 <h3>Simulation Test 1: Slew, Disturbance, and Recovery (150 s)</h3>
 <ul>
-  <li><strong>Slew:</strong> starting from an arbitrary tumbling orientation, the controller rotated the satellite to point its camera at Earth, converging with minimal overshoot.</li>
-  <li><strong>Disturbance:</strong> a large torque was injected to simulate an unexpected external disturbance.</li>
-  <li><strong>Recovery:</strong> the filter tracked the sudden rate change despite sensor noise, and the controller stopped the rotation and returned to stable Earth-pointing within the run.</li>
+  <li><strong>Slew (0–30 s):</strong> starting at rest, the satellite makes a single 120° rotation to its first target.</li>
+  <li><strong>Disturbance (30–60 s):</strong> a constant 10⁻⁴ N·m torque pushes on all three axes. The controller stops the drift, but holds 13.8° off target while the push lasts.</li>
+  <li><strong>Recovery (60–150 s):</strong> the push ends and the target changes. The satellite settles to within 1° in about 43 seconds and holds to about 0.5°.</li>
 </ul>
 <p>
-Pointing error, body rates, control torques, and wheel speeds are shown in the media panel alongside the mission animation.
+The media panel shows the pointing error, along with attitude, body rates, and wheel speeds from the MATLAB run.
 </p>
+
+<h3>What Changed in the Controller</h3>
+<p>
+An earlier version left about 7° of error at the end of this test. Two mistakes caused it, and both are now fixed:
+</p>
+<ul>
+  <li><strong>Wrong reference frame:</strong> the attitude error was computed in the inertial frame, while the gyro rates and wheel torques are in the body frame. The two nearly agree at small angles, so the problem only showed up in large slews.</li>
+  <li><strong>Reversed momentum dumping:</strong> the magnetorquer command had its cross product backwards, so it added wheel momentum instead of removing it.</li>
+</ul>
+
+<h3>Known Limitations</h3>
+<ul>
+  <li><strong>No integral action:</strong> a PD controller cannot remove the steady error from a constant push.</li>
+  <li><strong>Slower than the goal:</strong> my requirement is to settle in 15 seconds, but single slews from rest take 21 to 27 seconds to stay within 0.5°, and recovery after the push takes longer.</li>
+  <li><strong>Gyro bias is not estimated</strong> by the filter.</li>
+  <li><strong>Simplified environment:</strong> no orbit propagation, and an approximate magnetic field instead of the IGRF model.</li>
+</ul>
 
 <h3>Next Steps</h3>
 <ul>
-  <li><strong>Simulink model:</strong> move the physics and control into a modular Simulink framework for gain tuning and future hardware-in-the-loop testing.</li>
-  <li><strong>More missions:</strong> sun-tracking for power, ground-station tracking, and magnetic detumbling.</li>
-  <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis against standard CubeSat launch requirements.</li>
+  <li><strong>Controller on a microcontroller:</strong> run the control law in C++ on an Arduino Uno while the simulation stays on the PC.</li>
+  <li><strong>Better disturbance rejection:</strong> add integral action or a disturbance estimate, and estimate gyro bias in the filter.</li>
+  <li><strong>More missions:</strong> sun tracking, ground-station tracking, and magnetic detumbling.</li>
+  <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis.</li>
 </ul>
 
 <h3>Tools</h3>
 <ul>
-  <li>SOLIDWORKS (CAD, mass properties), MATLAB, MATLAB Aerospace Toolbox</li>
-  <li>Quaternion attitude dynamics, Extended Kalman Filter, PD control, reaction wheel and magnetorquer allocation</li>
+  <li>SOLIDWORKS (CAD, mass properties), MATLAB, Satellite Scenario Viewer</li>
+  <li>The MATLAB code was developed with substantial AI assistance, including the two controller fixes above.</li>
 </ul>`,
 
     media: [
       { type: "sketchfab", src: "https://sketchfab.com/models/05f3b9d144fb48cfae423ccf7d74dcc9/embed", label: "Interactive 3D CAD Model (Completed 3U Assembly)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/pointing-error.png", label: "Simulation Test 1: Pointing Error (Python Re-Run of the MATLAB Model)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/mission-telemetry.png", label: "Simulation Test 1: Attitude, Body Rates & Wheel Speeds (MATLAB)" },
       { type: "sketchfab", src: "https://sketchfab.com/models/988333df49b84d5e8547e31b2508a53f/embed", label: "Interactive 3D CAD Model (Internal Avionics & Payload Stack)" },
-      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation Test 1: Earth-Pointing Slew & Disturbance Recovery (Graphs in Next Tab)" },
-      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation Test 1: Telemetry, Attitude Error & Wheel Torques" }
+      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "3D Attitude Animation (Earlier Run, Before the Controller Fixes)" }
     ],
 
     attachments: [
