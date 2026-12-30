@@ -388,28 +388,29 @@ Under a hard deadline with no second chances, design for manufacturing comes fir
   {
     id: "cubesat-digital-twin",
     title: "CubeSat Digital Twin",
-    subtitle: "From SOLIDWORKS CAD to Closed-Loop Attitude Control and 3D Telemetry",
+    subtitle: "From SOLIDWORKS CAD to Closed-Loop Attitude Control, Processor-in-the-Loop & 3D Telemetry",
     status: "highlighted",
     progress: "in-progress",
     years: [2026],
-    tags: ["solidworks", "matlab", "digitaltwin", "orbital", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "research"],
+    tags: ["solidworks", "matlab", "digitaltwin", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "arduino", "research"],
     thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.jpeg",
 
     summary:
-      "An end-to-end digital twin of a 3U CubeSat: SOLIDWORKS CAD feeds real mass properties into a MATLAB orbital physics engine, closed-loop EKF + PD attitude control, and 3D telemetry visualization.",
+      "An end-to-end digital twin of a 3U CubeSat: SOLIDWORKS CAD feeds real mass properties into a MATLAB rotational dynamics engine, closed-loop EKF + PD attitude control, Arduino processor-in-the-loop testing, and 3D telemetry visualization.",
 
     detailHTML: `<h2>Overview</h2>
 <p><strong>Active development: this project is a work in progress.</strong></p>
 <p>
-A digital twin lets engineers test a spacecraft in simulation before building it. This project models a 3U CubeSat from the hardware up: a detailed CAD model supplies the real mass and inertia, a physics engine simulates the space environment, and onboard flight software has to keep the satellite pointed correctly against disturbances. The workflow mirrors how professional aerospace teams verify a design before prototyping.
+A digital twin lets engineers test spacecraft attitude control in simulation before building hardware. This project models a 3U CubeSat from the mechanical design up: a SOLIDWORKS assembly supplies real mass and inertia properties, a MATLAB physics engine simulates rotation-only rigid-body dynamics, and closed-loop flight software stabilizes and points the satellite under disturbances—verified both in pure simulation and with an Arduino Uno running processor-in-the-loop over USB serial.
 </p>
 
 <h3>At a Glance</h3>
 <ul>
   <li><strong>Full 3U CubeSat CAD</strong> to CubeSat Design Specification, with real materials (Al 6061-T6, FR-4)</li>
   <li><strong>Mass properties from CAD</strong> (mass, center of mass, full inertia tensor) feed directly into the simulation</li>
-  <li><strong>Closed-loop flight software:</strong> Extended Kalman Filter + PD attitude controller driving reaction wheels and magnetorquers</li>
-  <li><strong>150-second mission test:</strong> slew to Earth-pointing, survive an injected disturbance, and recover to stable pointing</li>
+  <li><strong>Closed-loop flight software:</strong> Extended Kalman Filter (star tracker + gyroscope) and PD attitude controller driving reaction wheels and magnetorquers</li>
+  <li><strong>150-second mission test:</strong> 120° slew from rest, 10⁻⁴ N·m disturbance injection, and recovery to ~0.5° pointing error</li>
+  <li><strong>Arduino Uno processor-in-the-loop:</strong> 1,000-packet serial link check and closed-loop 45° slew matching MATLAB within 8.0 × 10⁻⁷ deg (settling in 21.9 s vs. 15 s goal)</li>
 </ul>
 
 <h3>What I've Built So Far</h3>
@@ -419,51 +420,98 @@ A digital twin lets engineers test a spacecraft in simulation before building it
     Modeled the complete satellite in SOLIDWORKS: structural chassis, avionics stack, solar arrays, payload enclosure, and ADCS module. Realistic material assignments give the true mass distribution instead of an idealized rigid body.
   </li>
   <li>
-    <strong>Physics engine:</strong>
-    Programmed the low Earth orbit environment in MATLAB: orbital motion, atmospheric drag, Earth's magnetic field, gravity-gradient torque, and rigid-body rotation using Euler's equations and quaternion kinematics.
+    <strong>Physics engine (rotation-only):</strong>
+    Programmed the rotational rigid-body dynamics directly in MATLAB using Euler's equations and quaternion kinematics. The model simulates 3-axis rotational motion only (no orbital trajectory or atmospheric/magnetic environment model); external disturbances are applied as injected test torques.
   </li>
   <li>
     <strong>Flight software:</strong>
-    An Extended Kalman Filter fuses noisy magnetometer, sun sensor, and gyroscope readings; a PD controller computes the torque needed for three-axis pointing; and actuator logic splits it between reaction wheels (precision pointing) and magnetorquers (momentum dumping).
+    An Extended Kalman Filter fuses noisy star tracker and gyroscope readings; a PD controller computes the torque needed for three-axis pointing; and actuator logic splits it between reaction wheels (precision pointing) and magnetorquers (momentum dumping).
   </li>
   <li>
-    <strong>Closed-loop simulation:</strong>
-    Connected the flight software and physics engine in a time-stepped loop, so the controller must deal with sensor noise, disturbances, torque limits, and wheel saturation over time.
+    <strong>Closed-loop &amp; processor-in-the-loop simulation:</strong>
+    Connected the flight software and dynamics engine in a time-stepped loop, then ran the controller on an Arduino Uno in a <strong>processor-in-the-loop</strong> setup over USB serial—where MATLAB sends the simulated state and waits for each torque reply (without real physical sensor or actuator signals). Both the MATLAB/Arduino code and the two controller fixes were developed with substantial AI assistance.
   </li>
   <li>
     <strong>3D visualization:</strong>
-    Fed the simulated attitude telemetry into a MATLAB Aerospace Toolbox viewer that animates the CAD model in orbit, confirming that the numbers translate into correct physical motion.
+    Fed the simulated attitude telemetry into a MATLAB Aerospace Toolbox viewer that animates the CAD model's 3D attitude motion, confirming that the quaternion math translates into the expected physical maneuvers.
   </li>
 </ol>
 
+<h3>Measured Results</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Result</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>120° slew, time to stay within 1°</td>
+      <td>About 24 s</td>
+    </tr>
+    <tr>
+      <td>Pointing error at the end of the 150 s test</td>
+      <td>About 0.5°</td>
+    </tr>
+    <tr>
+      <td>Peak error under a constant 10⁻⁴ N·m push on each axis</td>
+      <td>13.8°</td>
+    </tr>
+    <tr>
+      <td>Arduino serial link</td>
+      <td>1,000 packets, none lost</td>
+    </tr>
+    <tr>
+      <td>Arduino torque check against MATLAB</td>
+      <td>503 cases, worst difference 1.0 × 10⁻⁹ N·m</td>
+    </tr>
+    <tr>
+      <td>Arduino 45° slew, worst error over the last 10 s</td>
+      <td>0.147° (goal: 0.5°)</td>
+    </tr>
+    <tr>
+      <td>Arduino round trip</td>
+      <td>15.4 ms median, 39.6 ms worst (limit: 50 ms)</td>
+    </tr>
+    <tr>
+      <td>Arduino 45° slew settling time</td>
+      <td>21.9 s (goal: 15 s, not met)</td>
+    </tr>
+  </tbody>
+</table>
+
 <h3>Simulation Test 1: Slew, Disturbance, and Recovery (150 s)</h3>
 <ul>
-  <li><strong>Slew:</strong> starting from an arbitrary tumbling orientation, the controller rotated the satellite to point its camera at Earth, converging with minimal overshoot.</li>
-  <li><strong>Disturbance:</strong> a large torque was injected to simulate an unexpected external disturbance.</li>
-  <li><strong>Recovery:</strong> the filter tracked the sudden rate change despite sensor noise, and the controller stopped the rotation and returned to stable Earth-pointing within the run.</li>
+  <li><strong>Initial slew:</strong> executing a 120° slew starting from rest, the controller rotated the satellite to the target attitude and stayed within 1° after about 24 s.</li>
+  <li><strong>Disturbance:</strong> a constant 10⁻⁴ N·m disturbance torque was injected on each axis, pushing peak pointing error to 13.8°.</li>
+  <li><strong>Recovery:</strong> the Extended Kalman Filter tracked the rate surge despite star tracker and gyro noise, and the controller reoriented and held pointing error at about 0.5° by the end of the 150 s run.</li>
 </ul>
 <p>
-Pointing error, body rates, control torques, and wheel speeds are shown in the media panel alongside the mission animation.
+Attitude quaternions, body angular rates, reaction wheel speeds, and the Arduino processor-in-the-loop verification plots are shown in the media panel alongside the mission animation.
 </p>
 
 <h3>Next Steps</h3>
 <ul>
-  <li><strong>Simulink model:</strong> move the physics and control into a modular Simulink framework for gain tuning and future hardware-in-the-loop testing.</li>
-  <li><strong>More missions:</strong> sun-tracking for power, ground-station tracking, and magnetic detumbling.</li>
+  <li><strong>Meet the 15-second settling goal:</strong> the Arduino 45° slew settled in 21.9 s against a 15 s target, so the next priority is retuning the controller gains and actuator limits to bring settling time under 15 s.</li>
+  <li><strong>Simulink model:</strong> move the rotational dynamics and control into a modular Simulink framework for gain tuning and future physical hardware-in-the-loop testing.</li>
+  <li><strong>More missions:</strong> sun-tracking slews, ground-station target tracking, and detumbling maneuvers.</li>
   <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis against standard CubeSat launch requirements.</li>
 </ul>
 
 <h3>Tools</h3>
 <ul>
-  <li>SOLIDWORKS (CAD, mass properties), MATLAB, MATLAB Aerospace Toolbox</li>
-  <li>Quaternion attitude dynamics, Extended Kalman Filter, PD control, reaction wheel and magnetorquer allocation</li>
+  <li>SOLIDWORKS (CAD, mass properties), MATLAB, MATLAB Aerospace Toolbox, Arduino Uno (USB serial processor-in-the-loop)</li>
+  <li>Quaternion rotational dynamics, Extended Kalman Filter, PD control, reaction wheel and magnetorquer allocation</li>
 </ul>`,
 
     media: [
       { type: "sketchfab", src: "https://sketchfab.com/models/05f3b9d144fb48cfae423ccf7d74dcc9/embed", label: "Interactive 3D CAD Model (Completed 3U Assembly)" },
       { type: "sketchfab", src: "https://sketchfab.com/models/988333df49b84d5e8547e31b2508a53f/embed", label: "Interactive 3D CAD Model (Internal Avionics & Payload Stack)" },
-      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation Test 1: Earth-Pointing Slew & Disturbance Recovery (Graphs in Next Tab)" },
-      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation Test 1: Telemetry, Attitude Error & Wheel Torques" }
+      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation Test 1: 120° Slew, Heavy Disturbance & Reorientation (150 s Run at 5x Speed)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation Test 1: Attitude Quaternions, Body Rates & Reaction Wheel Speeds (150 s)" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-slew.png", label: "Arduino Uno Processor-in-the-Loop: 45° Slew Comparison vs. MATLAB" },
+      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-latency.png", label: "Arduino Uno Processor-in-the-Loop: USB Serial Round-Trip Latency (1,200 Steps)" }
     ],
 
     attachments: [
@@ -487,7 +535,7 @@ Pointing error, body rates, control torques, and wheel speeds are shown in the m
 
     detailHTML: `<h2>Overview</h2>
 <p>
-A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names ommited for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
+A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names omitted for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
 </p>
 
 <h3>At a Glance</h3>
@@ -651,10 +699,10 @@ Reverse engineering a real product exercises the full design-documentation chain
 
     detailHTML: `<h2>Overview</h2>
 <p>
-Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University. Asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
+Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
 </p>
 <p>
-Then analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
+I analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
 </p>
 
 <h3>At a Glance</h3>
@@ -717,7 +765,7 @@ Then analyzed three common truss layouts (16 m span, 100 kN center load) two ind
 
     attachments: [
       { label: "ANSYS Project Files (.zip)", src: "assets/projects/truss-fea-analysis/truss-fea-analysis.zip" },
-      { label: "MATLAB Solver Script (.m)", src: "assets/projects/truss-fea-analysis/matlab_truss_solver.m" },
+      { label: "MATLAB Solver Script (.m)", src: "assets/projects/truss-fea-analysis/matlab_truss_script.m" },
       { label: "Technical Paper (.pdf)", src: "assets/projects/truss-fea-analysis/AE350_Project.pdf" },
       { label: "Analytical Solutions (.zip)", src: "assets/projects/truss-fea-analysis/analytical-solutions.zip" }
     ]

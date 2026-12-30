@@ -21,6 +21,8 @@ if (!project) {
   throw new Error("Project not found");
 }
 
+document.title = `${project.title} | Nikul Patel`;
+
 // ================================
 // 🧠 HELPERS
 // ================================
@@ -60,7 +62,7 @@ function renderMediaItem(item) {
   if (item.type === "video") {
     return `
       <div class="media-bg"></div>
-      <video src="${item.src}" controls></video>
+      <video src="${item.src}" controls preload="metadata"></video>
     `;
   }
 
@@ -97,18 +99,30 @@ function renderAttachments(attachments = []) {
 
     <div class="attachment-list">
       ${attachments
-        .map(
-          a => `
+        .map(a => {
+          const isComingSoon =
+            !a.src || /\[coming soon\]/i.test(a.label || "");
+
+          if (isComingSoon) {
+            return `
+        <span class="attachment-item attachment-pending">
+          ⏳ ${a.label}
+        </span>
+      `;
+          }
+
+          const isExternal = /^https?:\/\//i.test(a.src);
+          return `
         <a
           class="attachment-item"
           href="${a.src}"
           target="_blank"
-          download
+          ${isExternal ? 'rel="noopener noreferrer"' : "download"}
         >
           📎 ${a.label}
         </a>
-      `
-        )
+      `;
+        })
         .join("")}
     </div>
   `;

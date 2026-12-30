@@ -6,13 +6,8 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-  *,
-  *::before,
-  *::after {
-    cursor: none !important;
-  }
+@media not all and (hover: hover) and (pointer: fine) {
+  #custom-cursor { display: none; }
 }
 
 /* Custom Cursor Styling */

@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 /* RESET */
 *,
 *::before,
@@ -358,6 +362,138 @@ body::before {
   border-radius: 2px;
 }
 
+/* RESEARCH & AWARDS SECTIONS (EDITORIAL CV ROWS) */
+#research,
+#awards {
+  padding-top: 40px;
+  padding-bottom: 60px;
+  scroll-margin-top: 70px;
+  max-width: 1128px;
+}
+
+#awards {
+  padding-top: 20px;
+  padding-bottom: 80px;
+}
+
+.research-focus {
+  margin-top: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  border-left: 2px solid #22d3ee;
+}
+
+.research-focus p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+#research h3 {
+  margin: 34px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.cv-list {
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 8px 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: start;
+}
+
+.cv-row.compact {
+  padding: 14px 0;
+  align-items: baseline;
+}
+
+.cv-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: #22d3ee;
+  letter-spacing: 0.3px;
+}
+
+.cv-sub {
+  font-size: 0.78rem;
+  color: #a855f7;
+  margin-top: 3px;
+}
+
+.cv-sub.cv-accent {
+  color: #fcd34d;
+}
+
+.cv-sub.cv-muted {
+  color: #94a3b8;
+}
+
+.cv-body h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.cv-org {
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.cv-body p {
+  margin: 5px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.cv-body p + p {
+  margin-top: 8px;
+}
+
+.cv-body .award-line {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cv-links a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: #22d3ee;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.cv-links a:hover {
+  color: #a855f7;
+}
+
+@media (max-width: 700px) {
+  .cv-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
 .projects-disclaimer {
   font-size: 0.7rem;
   opacity: 0.6;
@@ -478,7 +614,8 @@ body::before {
 ========================= */
 
 .project-thumb {
-  height: 200px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
   z-index: 1;
@@ -501,6 +638,8 @@ body::before {
 .project-info {
   padding: 24px;
   position: relative;
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
   margin-top: -16px;
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(2, 6, 23, 1) 100%);
@@ -534,7 +673,7 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 2px;
+  margin-top: auto;
   margin-bottom: 4px;
   z-index: 1;
 }
@@ -542,13 +681,8 @@ body::before {
 .project-info p {
   font-size: 0.85rem;
   line-height: 1.6;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  margin-top: 12px;
+  margin: 0 0 16px;
   color: #cbd5e1;
-  transition: opacity 0.6s ease, max-height 0.6s ease, transform 0.6s ease;
-  transform: translateY(10px);
 }
 
 .project-card:hover .project-info {
@@ -559,12 +693,6 @@ body::before {
 
 .project-card:hover .project-info::before {
   width: 80px;
-}
-
-.project-card:hover .project-info p {
-  opacity: 1;
-  max-height: 200px;
-  transform: translateY(0);
 }
 
 .tags {
@@ -585,6 +713,13 @@ body::before {
 .tag.year {
   background: #ef444420;
   color: #ff3b3b;
+}
+
+/* EXTRA TAGS COUNT */
+.tag.more {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
 /* COMMON "ALL" TAG VISUAL */
@@ -801,10 +936,6 @@ body::before {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
-  .project-thumb {
-    height: 160px;
-  }
 
   /* Compact corner ribbon for mobile cards */
   .project-ribbon {
@@ -813,15 +944,6 @@ body::before {
     width: 125px;
     font-size: 0.56rem;
     padding: 3px 0;
-  }
-
-  /* Make project summaries visible on touch/mobile devices where hover is unavailable */
-  .project-info p {
-    opacity: 0.85;
-    max-height: none;
-    overflow: visible;
-    transform: none;
-    margin-top: 10px;
   }
 
   .other-projects-wrapper {

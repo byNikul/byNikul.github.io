@@ -5,8 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nikul Patel | Portfolio</title>
+  <meta name="description" content="Aerospace &amp; Mechanical Engineering and Robotics at Clarkson University — spacecraft GNC research for autonomous in-space assembly, FEA, CAD, control systems, and ML projects." />
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bynikul.github.io/" />
+  <meta property="og:title" content="Nikul Patel | Aerospace, Mechanical &amp; Robotics Portfolio" />
+  <meta property="og:description" content="Aerospace &amp; Mechanical Engineering and Robotics at Clarkson University — spacecraft GNC research for autonomous in-space assembly, FEA, CAD, control systems, and ML projects." />
+  <meta property="og:image" content="https://bynikul.github.io/assets/general/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cursor.css">
 </head>
@@ -35,6 +44,7 @@
       <span id="name-translation" class="name-translation">/nɪˈkul/</span>
     </div>
     <nav class="nav">
+      <a href="#research">Research</a>
       <a href="https://www.linkedin.com/in/n1kul" target="_blank">LinkedIn</a>
       <a href="assets/general/Resume-Nikul_Patel.pdf" target="_blank">Resume</a>
       <a href="mailto:pnikul165@gmail.com">Email Me</a>
@@ -48,12 +58,19 @@
     <div class="live-status" id="live-status" data-text="> CURRENTLY: Junior @ Clarkson University"></div>
     <h1>About Me</h1>
     <p class="bio">
-      Hello! I’m Nikul, a Junior studying Mechanical & Aerospace Engineering with a minor in Robotics.
+      Hello! I’m Nikul, a junior at Clarkson University double-majoring in Mechanical &amp; Aerospace Engineering with a
+      minor in Robotics.
       <br><br>
-      I genuinely enjoy learning new things and trying stuff outside my comfort zone. <br><br>
-      I am always up for a good conversation and would love to connect.<br>
-      If you would like to connect, please set up a virtual chat using the link above. <br><br>
-      This site is intended to document most of what I do - build, break, and learn.
+      I’m self-driven, curious, and always pushing to keep growing as an engineer and researcher. I like taking on
+      projects that span different skill sets, from spacecraft attitude control, FEA, and CAD to robotics hardware and
+      machine learning. I pick up new tools quickly by building things from scratch, testing them against physics or
+      data, and iterating until they work.
+      <br><br>
+      I’m actively seeking engineering roles and research opportunities where I can contribute to ambitious technical
+      problems and keep learning alongside strong teams. If you’d like to talk about a project, opportunity, or
+      collaboration, feel free to schedule a chat above or reach out by email.
+      <br><br>
+      This site documents what I do: build, break, test, and learn.
     </p>
   </section>
 
@@ -89,8 +106,137 @@
     </div>
   </section>
 
+  <!-- RESEARCH -->
+  <section id="research" class="projects">
+    <h2>Research</h2>
+
+    <h3>Interests</h3>
+    <div class="research-focus">
+      <p>
+        Guidance, navigation, and control (GNC) for autonomous in-space assembly and manufacturing. Current works
+        involve simulating how free-flying modules assemble to become a large self-sustained structure and how
+        air-bearing spacecraft testbeds stay balanced during onboard 3D printing.
+      </p>
+    </div>
+
+    <h3>Experience</h3>
+    <div class="cv-list">
+      <div class="cv-row">
+        <div class="cv-left">
+          <div class="cv-meta">Dec 2025 – Present</div>
+          <div class="cv-sub">Clarkson University</div>
+        </div>
+        <div class="cv-body">
+          <h4>Undergraduate Research Student <span class="cv-org">· Advisor: Prof. Gordon Li</span></h4>
+          <p>Build MATLAB simulations of autonomous spacecraft modules that fly to and hold assigned positions in a
+            planar assembly grid, modeling feedback control, thruster allocation, pulsed firing, and collision
+            avoidance.</p>
+          <p>Compare balancing methods for air-bearing testbeds during 3D printing, and develop a hybrid controller that
+            uses the printer's planned path to anticipate shifts in mass.</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <div class="cv-left">
+          <div class="cv-meta">Jan – May 2025</div>
+          <div class="cv-sub">Clarkson University</div>
+        </div>
+        <div class="cv-body">
+          <h4>Undergraduate Student <span class="cv-org">· Photoacoustic Research Laboratory</span></h4>
+          <p>Designed & 3D-printed fixtures for precise ultrasonic sensor alignment and assisted with PLC integration,
+            improving measurement consistency by 20%.</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <div class="cv-left">
+          <div class="cv-meta">Mar – Jul 2024</div>
+          <div class="cv-sub">Spartificial</div>
+        </div>
+        <div class="cv-body">
+          <h4>Research Intern <span class="cv-org">· Mentor: Rohan Shah</span></h4>
+          <p>Built and benchmarked multi-view convolutional neural networks to classify 22 types of detector glitches in
+            more than 22,000 LIGO gravitational-wave data samples.</p>
+          <div class="cv-links">
+            <a href="project.html?id=gravityspy-ml">Project →</a>
+            <a href="assets/projects/gravityspy-ml/gravityspy-ml.pdf" target="_blank" rel="noopener">Program Paper (PDF)
+              →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Conferences &amp; Papers</h3>
+    <div class="cv-list">
+      <div class="cv-row">
+        <div class="cv-left">
+          <div class="cv-meta">Feb 2027 · Abstract Accepted</div>
+          <div class="cv-sub cv-accent">Upcoming Poster Presentation</div>
+        </div>
+        <div class="cv-body">
+          <h4>AAS Rocky Mountain GN&amp;C Conference</h4>
+          <p>Automatic mass balancing of air-bearing spacecraft testbeds during in-space additive manufacturing.
+            Conference paper in preparation.</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <div class="cv-left">
+          <div class="cv-meta">2024 · Student Program Paper</div>
+          <div class="cv-sub cv-muted">Not Peer-Reviewed</div>
+        </div>
+        <div class="cv-body">
+          <h4>Gravity Spy Multi-View CNN Classification</h4>
+          <p>Final technical paper from the Spartificial research program, on classifying glitches in data from LIGO's
+            third observing run (O3).</p>
+          <div class="cv-links">
+            <a href="project.html?id=gravityspy-ml">Project →</a>
+            <a href="assets/projects/gravityspy-ml/gravityspy-ml.pdf" target="_blank" rel="noopener">Technical Paper
+              (PDF) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" class="projects">
+    <h2>Awards &amp; Honors</h2>
+    <div class="cv-list">
+      <div class="cv-row compact">
+        <div class="cv-left">
+          <div class="cv-meta">All Semesters</div>
+        </div>
+        <div class="cv-body">
+          <p class="award-line"><strong>Presidential Scholar</strong> <span class="cv-org">· Clarkson University -
+              Highest Academic Excellence Award based on GPA</span></p>
+        </div>
+      </div>
+
+      <div class="cv-row compact">
+        <div class="cv-left">
+          <div class="cv-meta">Apr 2025</div>
+        </div>
+        <div class="cv-body">
+          <p class="award-line"><strong>SASE Rising Leader</strong> <span class="cv-org">· SASE Clarkson University -
+              Recognition for proactiveness and leadership within the Clarkson SASE Chapter</span></p>
+        </div>
+      </div>
+
+      <div class="cv-row compact">
+        <div class="cv-left">
+          <div class="cv-meta">Feb 2023</div>
+        </div>
+        <div class="cv-body">
+          <p class="award-line"><strong>Master BSMS</strong> <span class="cv-org">· B.S. Memorial School -
+              Nominated best student of outgoing batch across all academic and extracurricular areas</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-    © 2025 Nikul Patel | Built with HTML, CSS & JavaScript from Scratch | Powered by ChatGPT and Google Antigravity
+    © 2026 Nikul Patel | Built with HTML, CSS & JavaScript from Scratch | Powered by ChatGPT and Google Antigravity
   </footer>
 
   <script src="data/data.js"></script>

@@ -38,33 +38,38 @@ const otherProjectsWrapper = document.getElementById("other-projects-wrapper");
 const tagFilterContainer = document.getElementById("tag-filters");
 const yearFilterContainer = document.getElementById("year-filters");
 
-let activeTags = [];
+let activeDomains = [];
 let activeYears = [];
 
 // =====================
 // DERIVED DATA
 // =====================
-const usedTagSet = new Set(projects.flatMap(p => p.tags || []));
-const allTags = Object.keys(TAGS).filter(tagKey => usedTagSet.has(tagKey));
+const usedDomainSet = new Set(
+  projects.flatMap(p =>
+    (p.tags || []).map(tagKey => TAGS[tagKey]?.domain).filter(Boolean)
+  )
+);
+const allDomains = Object.keys(DOMAINS).filter(domainKey =>
+  usedDomainSet.has(domainKey)
+);
 const allYears = [...new Set(projects.flatMap(p => p.years || []))]
   .sort((a, b) => b - a);
 
 // =====================
-// TAG FILTERS
+// DOMAIN FILTERS
 // =====================
 function renderTagFilters() {
   tagFilterContainer.innerHTML =
-    `<span class="tag all filter active" data-tag="all">ALL CATEGORIES</span>`;
+    `<span class="tag all filter active" data-domain="all">ALL CATEGORIES</span>`;
 
-  allTags.forEach(tagKey => {
-    const tag = TAGS[tagKey];
-    const domain = tag && DOMAINS[tag.domain];
-    if (!tag || !domain) return;
+  allDomains.forEach(domainKey => {
+    const domain = DOMAINS[domainKey];
+    if (!domain) return;
 
     const el = document.createElement("span");
     el.className = "tag filter";
-    el.dataset.tag = tagKey;
-    el.textContent = tag.label;
+    el.dataset.domain = domainKey;
+    el.textContent = domain.label;
     el.style.background = `${domain.color}20`;
     el.style.color = domain.color;
 
@@ -101,10 +106,16 @@ function createProjectCard(project) {
     ? `<span class="project-ribbon">In Progress</span>`
     : "";
 
+  const validTags = (project.tags || []).filter(
+    tagKey => TAGS[tagKey] && DOMAINS[TAGS[tagKey].domain]
+  );
+  const visibleTags = validTags.slice(0, 4);
+  const hiddenTagCount = validTags.length - visibleTags.length;
+
   card.innerHTML = `
     ${ribbonHTML}
     <div class="project-thumb">
-      <img src="${project.thumbnail}" alt="${project.title}">
+      <img src="${project.thumbnail}" alt="${project.title}" loading="lazy">
     </div>
 
     <div class="project-info">
@@ -112,9 +123,8 @@ function createProjectCard(project) {
       <p>${project.summary}</p>
 
       <div class="tags">
-        ${project.tags.map(tagKey => {
+        ${visibleTags.map(tagKey => {
           const tag = TAGS[tagKey];
-          if (!tag) return "";
           const domain = DOMAINS[tag.domain];
           return `
             <span class="tag"
@@ -122,6 +132,8 @@ function createProjectCard(project) {
               ${tag.label}
             </span>`;
         }).join("")}
+
+        ${hiddenTagCount > 0 ? `<span class="tag more">+${hiddenTagCount}</span>` : ""}
 
         ${project.years.map(y =>
           `<span class="tag year">${y}</span>`
@@ -148,15 +160,18 @@ function renderProjects() {
   const archivedMatches = [];
 
   sortedProjects.forEach(project => {
-    const matchesTag =
-      activeTags.length === 0 ||
-      project.tags.some(tag => activeTags.includes(tag));
+    const matchesDomain =
+      activeDomains.length === 0 ||
+      (project.tags || []).some(tagKey => {
+        const tag = TAGS[tagKey];
+        return tag && activeDomains.includes(tag.domain);
+      });
 
     const matchesYear =
       activeYears.length === 0 ||
       project.years.some(year => activeYears.includes(year));
 
-    if (!matchesTag || !matchesYear) return;
+    if (!matchesDomain || !matchesYear) return;
 
     if (project.status === "archived") {
       archivedMatches.push(project);
@@ -228,27 +243,27 @@ function initOtherProjectsDropdown() {
 // =====================
 document.addEventListener("click", e => {
 
-  // TAG FILTERS
-  if (e.target.dataset.tag) {
-    const tag = e.target.dataset.tag;
+  // DOMAIN FILTERS
+  if (e.target.dataset.domain) {
+    const domain = e.target.dataset.domain;
 
-    if (tag === "all") {
-      activeTags = [];
-      document.querySelectorAll("[data-tag]")
+    if (domain === "all") {
+      activeDomains = [];
+      document.querySelectorAll("[data-domain]")
         .forEach(el => el.classList.remove("active"));
       e.target.classList.add("active");
     } else {
       e.target.classList.toggle("active");
-      document.querySelector('[data-tag="all"]').classList.remove("active");
+      document.querySelector('[data-domain="all"]').classList.remove("active");
 
-      if (activeTags.includes(tag)) {
-        activeTags = activeTags.filter(t => t !== tag);
+      if (activeDomains.includes(domain)) {
+        activeDomains = activeDomains.filter(d => d !== domain);
       } else {
-        activeTags.push(tag);
+        activeDomains.push(domain);
       }
 
-      if (activeTags.length === 0) {
-        document.querySelector('[data-tag="all"]').classList.add("active");
+      if (activeDomains.length === 0) {
+        document.querySelector('[data-domain="all"]').classList.add("active");
       }
     }
 
