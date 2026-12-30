@@ -631,12 +631,12 @@ A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson Univ
     thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.png",
 
     summary:
-      "Reverse-engineering a commercial cordless power cleaner into true-size SOLIDWORKS models, production drawings with GD&T, exploded assemblies with BOMs, and 3ds Max animations.",
+      "Reverse-engineering a DeWalt cordless power cleaner into true-size SOLIDWORKS models, ANSI/ASME production drawings with GD&T, exploded assemblies with BOMs, and 3ds Max animations.",
 
     detailHTML: `<h2>Overview</h2>
-<p><strong>Work in progress: 3D models, drawings, and renders will be published here as they are completed.</strong></p>
+<p><strong>Nearly complete: the full spray-wand assembly, two 3ds Max animations, and the engineering drawings package are live below, with remaining files and renders being added soon.</strong></p>
 <p>
-For <strong>ME 444</strong> at Clarkson University, I am reverse-engineering a real cordless handheld power cleaner: measuring the physical product and rebuilding it as true-size, manufacturing-ready SOLIDWORKS models, then documenting it the way a production engineering team would.
+For <strong>ME 444</strong> at Clarkson University, I reverse-engineered a physical <strong>DeWalt cordless handheld power cleaner</strong>: measuring the commercial unit and rebuilding it as true-size, manufacturing-ready SOLIDWORKS models, then documenting it the way a production engineering team would. Brand logos and markings were intentionally altered in CAD rather than creating an exact copy of the OEM branding.
 </p>
 
 <h3>Scope</h3>
@@ -653,7 +653,7 @@ For <strong>ME 444</strong> at Clarkson University, I am reverse-engineering a r
   <li><strong>Production drawings</strong> to ANSI/ASME standards: third-angle projection, section views, dimensions, tolerances, and GD&amp;T</li>
   <li><strong>Assemblies:</strong> an internal shell subassembly plus two full product configurations (spray wand and foam reservoir)</li>
   <li><strong>Exploded views</strong> with balloon callouts and Bills of Materials</li>
-  <li><strong>Three 3ds Max animations:</strong> 360° turntable, exploded disassembly, and spray operation</li>
+  <li><strong>3ds Max animations:</strong> multi-configuration assembly and operation sequences</li>
   <li><strong>Extras:</strong> a scaled 3D-printed model, a technical marketing poster, and preliminary FEA stress analysis</li>
 </ul>
 
@@ -662,12 +662,11 @@ For <strong>ME 444</strong> at Clarkson University, I am reverse-engineering a r
 Reverse engineering a real product exercises the full design-documentation chain: measuring accurately, modeling complex ergonomic surfaces, building assemblies that fit together, and producing drawings someone else could manufacture from.
 </p>
 
-<h3>Coming Soon</h3>
+<h3>Still to Add</h3>
 <ul>
-  <li>Interactive 3D models of the shell assembly and both product configurations</li>
-  <li>Drawing sheets and exploded-view documentation</li>
-  <li>3ds Max animation clips</li>
-  <li>Final design report and CAD files</li>
+  <li>Remaining interactive 3D subassembly and wash-bottle configuration embeds</li>
+  <li>Additional animation renders and scaled 3D-print / poster visuals</li>
+  <li>Final design report and downloadable CAD assembly files</li>
 </ul>
 
 <h3>Tools</h3>
@@ -676,10 +675,15 @@ Reverse engineering a real product exercises the full design-documentation chain
 </ul>`,
 
     media: [
-      { type: "image", src: "assets/projects/power-cleaner-cad-model/cordless-powercleaner1.jpg", label: "The Cordless Power Cleaner Being Reverse-Engineered" }
+      { type: "sketchfab", src: "https://sketchfab.com/models/f5b8eb7c18c64efdbb0951124c11deb0/embed", label: "Interactive 3D Assembly: Full Power Cleaner (Spray Wand Configuration)" },
+      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wand_Animation.mp4", label: "3ds Max Animation: Spray Wand Configuration" },
+      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wash_Bottle_Animation.mp4", label: "3ds Max Animation: Wash Bottle Configuration" },
+      { type: "pdf", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf", label: "Dimensioned 2D Engineering Drawings Package" },
+      { type: "image", src: "assets/projects/power-cleaner-cad-model/cordless-powercleaner1.jpg", label: "Reference Unit: DeWalt Cordless Power Cleaner Being Reverse-Engineered" }
     ],
 
     attachments: [
+      { label: "Engineering Drawings Package (.pdf)", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf" },
       { label: "SOLIDWORKS Assembly Files (.zip) [Coming Soon]", src: "" }
     ]
   },
