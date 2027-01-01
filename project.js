@@ -147,8 +147,14 @@ function renderViewSwitcher() {
 
 let activeMediaList = getActiveMedia(activeView);
 
+function formatDetailHTML(html) {
+  return String(html || "")
+    .replace(/<table\b/gi, '<div class="table-scroll"><table')
+    .replace(/<\/table>/gi, '</table></div>');
+}
+
 container.innerHTML = `
-  <section class="project-text">
+  <section class="project-text project-intro">
     <h1>${project.title}</h1>
     <h3 style="opacity:0.7;font-weight:400;">${project.subtitle}</h3>
 
@@ -169,12 +175,6 @@ container.innerHTML = `
     </div>
 
     ${renderViewSwitcher()}
-
-    <div class="project-detail" id="project-detail">
-      ${getActiveDetailHTML(activeView)}
-      ${renderAttachments(getActiveAttachments(activeView))}
-    </div>
-    
   </section>
 
 <section class="media-panel">
@@ -199,7 +199,13 @@ container.innerHTML = `
 
   <div class="media-label" id="media-label"></div>
 </section>
-  
+
+  <section class="project-text project-detail-wrap">
+    <div class="project-detail" id="project-detail">
+      ${formatDetailHTML(getActiveDetailHTML(activeView))}
+      ${renderAttachments(getActiveAttachments(activeView))}
+    </div>
+  </section>
 `;
 
 // ================================
@@ -259,7 +265,7 @@ function setActiveView(viewId) {
 
   if (projectDetail) {
     projectDetail.innerHTML =
-      getActiveDetailHTML(activeView) +
+      formatDetailHTML(getActiveDetailHTML(activeView)) +
       renderAttachments(getActiveAttachments(activeView));
   }
 

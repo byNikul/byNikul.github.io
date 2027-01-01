@@ -61,9 +61,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 select{height:40px;background:#131d2c;border:1px solid var(--line);border-radius:10px;padding:0 10px;max-width:100%}
 #more{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #more .b{flex:none}
-@media(max-width:820px){#bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:10px 12px}#more{grid-column:1/-1}#more select{flex:1}
- #info{left:16px;right:16px;top:auto;bottom:186px;width:auto}header p{font-size:14px}}
-@media(max-width:480px){#bar{grid-template-columns:minmax(0,1fr)}.sl{height:38px}#info{bottom:248px;padding:12px}#info p{display:none}.cap{display:none}}
+@media(max-width:820px){#bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:8px 10px;border-radius:12px;bottom:8px;width:calc(100vw - 16px)}#more{grid-column:1/-1;gap:6px}#more select{flex:1;height:32px;font-size:12px}#more .b{min-height:32px;padding:4px 10px;font-size:12px}
+ #info{left:12px;right:12px;top:auto;bottom:140px;width:auto}header{top:10px;left:12px}h1{font-size:18px}header p{font-size:12px}}
+@media(max-width:520px),(max-height:520px){#sub{display:none}#bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;padding:7px 10px;bottom:8px}#bar label{font-size:11px}.sl{height:30px;gap:6px}#play{width:30px;height:30px}#play svg{width:13px;height:13px}input[type=range]{height:30px}input[type=range]::-webkit-slider-thumb{width:15px;height:15px;margin-top:-5.5px}input[type=range]::-moz-range-thumb{width:15px;height:15px}#more{gap:6px}#more select{height:30px;font-size:11.5px;padding:0 7px}#more .b{min-height:30px;padding:3px 9px;font-size:11.5px}#info{bottom:116px;padding:10px}#info p{display:none}}
 </style>
 <div id="bar">
 <div><label for="ex">Pull apart <b id="exl">Closed</b></label><div class="sl"><button id="play" aria-label="Play the exploded view"><svg viewBox="0 0 20 20"><path id="picon" d="M5 3l12 7-12 7z"/></svg></button><input id="ex" type="range" min="0" max="1000" value="0"></div></div>
@@ -1180,8 +1180,8 @@ function paint(){const cutOn=+$('cut').value>0;for(const i of inst){const v=seen
 let dirty=1;
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 function box(){const b=new T.Box3(),t=new T.Box3();for(const i of inst)if(i.a.visible){t.copy(i.p.geo.boundingBox).applyMatrix4(i.a.matrix);b.union(t)}return b.isEmpty()?new T.Box3(V(-50,-50,-170),V(50,50,170)):b}
-function fit(first){const b=box(),c=b.getCenter(V()),r=b.getSize(V()).length()/2,a=innerWidth/innerHeight,vis=innerWidth>820?.74:.60,h=Math.tan(cam.fov*Math.PI/360)*Math.min(a*1.15,vis),d=r/h*.93,dir=first?V(.72,1,.42).normalize():cam.position.clone().sub(ctl.target).normalize();
-  c.z-=r*(innerWidth>820?.10:.22);ctl.target.copy(c);cam.position.copy(c).addScaledVector(dir,d);dist=d;dirty=1}
+function fit(first){const b=box(),c=b.getCenter(V()),r=b.getSize(V()).length()/2,a=innerWidth/innerHeight,vis=innerWidth>820?.74:.66,h=Math.tan(cam.fov*Math.PI/360)*Math.min(a*1.15,vis),d=r/h*.95,dir=first?V(.72,1,.42).normalize():cam.position.clone().sub(ctl.target).normalize();
+  c.z-=r*(innerWidth>820?.10:.14);ctl.target.copy(c);cam.position.copy(c).addScaledVector(dir,d);dist=d;dirty=1}
 
 // ---- labels at the body axes
 const AX=[['+X, star tracker side',V(118,0,0),0xe2574c],['+Y, Sun side',V(0,118,0),0x57b36a],['+Z, away from Earth',V(0,0,225),0x5b8def]],axg=new T.Group();
