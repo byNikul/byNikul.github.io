@@ -101,10 +101,18 @@ function createProjectCard(project) {
   card.className = "project-card";
   card.href = `project.html?id=${project.id}`;
 
+  const isFeatured = project.featured === true;
   const isInProgress = project.progress === "in-progress" || project.progress === "in progress";
-  const ribbonHTML = isInProgress
-    ? `<span class="project-ribbon">In Progress</span>`
-    : "";
+
+  let ribbonHTML = "";
+  if (isFeatured || isInProgress) {
+    ribbonHTML = `
+      <div class="project-badges">
+        ${isFeatured ? `<span class="project-badge badge-featured">Featured</span>` : ""}
+        ${isInProgress ? `<span class="project-badge badge-progress">In Progress</span>` : ""}
+      </div>
+    `;
+  }
 
   const validTags = (project.tags || []).filter(
     tagKey => TAGS[tagKey] && DOMAINS[TAGS[tagKey].domain]

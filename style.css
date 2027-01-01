@@ -579,34 +579,50 @@ body::before {
 }
 
 /* =========================
-   PROJECT IN-PROGRESS CORNER RIBBON
+   PROJECT CORNER BADGES (FEATURED & IN PROGRESS)
 ========================= */
 
-.project-ribbon {
+.project-badges {
   position: absolute;
-  top: 18px;
-  left: -36px;
-  width: 140px;
-  transform: rotate(-45deg);
-  background: #facc15;
-  color: #020617;
-  text-align: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 4px 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 14px rgba(250, 204, 21, 0.35);
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   z-index: 10;
   pointer-events: none;
   user-select: none;
-  transition: box-shadow 0.3s ease, filter 0.3s ease;
 }
 
-.project-card:hover .project-ribbon {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 20px rgba(250, 204, 21, 0.55);
-  filter: brightness(1.05);
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #020617;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.project-badge.badge-featured {
+  background: #22d3ee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 12px rgba(34, 211, 238, 0.4);
+}
+
+.project-badge.badge-progress {
+  background: #facc15;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+.project-card:hover .project-badge {
+  filter: brightness(1.06);
 }
 
 /* =========================
@@ -937,13 +953,16 @@ body::before {
     gap: 20px;
   }
 
-  /* Compact corner ribbon for mobile cards */
-  .project-ribbon {
-    top: 14px;
-    left: -34px;
-    width: 125px;
-    font-size: 0.56rem;
-    padding: 3px 0;
+  /* Compact corner badges for mobile cards */
+  .project-badges {
+    top: 8px;
+    left: 8px;
+    gap: 5px;
+  }
+
+  .project-badge {
+    font-size: 0.58rem;
+    padding: 3px 8px;
   }
 
   .other-projects-wrapper {

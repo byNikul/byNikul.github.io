@@ -101,34 +101,31 @@ const projects = [
     progress: "complete",
     years: [2025],
     tags: ["matlab", "simulink"],
-    thumbnail: "assets/projects/jeopardy-clashroyale/thumbnail.jpg",
+    thumbnail: "assets/projects/jeopardy-clashroyale/thumbnail.webp",
 
     summary:
       "A five-window Jeopardy game built in MATLAB App Designer and Simulink, with an Excel-driven question bank, timed difficulty levels, and turn-based multiplayer.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-A semester-long team project to build a complete, playable Jeopardy-style game in MATLAB, themed around Clash Royale. I helped design both the user interface and the backend game engine.
+A semester-long team project to build a complete, playable Jeopardy-style game in MATLAB themed around Clash Royale. I helped architect both the frontend interface and the backend game engine.
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>5 connected windows:</strong> Main Menu, Single Player, Multiplayer, Instructions, and End Screen</li>
-  <li><strong>Data-driven content:</strong> questions, answers, hints, and point values load from Excel at runtime, so the game can be updated without touching code</li>
-  <li><strong>Full game logic:</strong> answer checking, scoring, difficulty-based timers, randomized Double Jeopardy, and turn-based multiplayer</li>
-</ul>
-
-<h3>What I Did</h3>
-<ul>
-  <li>Structured navigation between windows with event-driven callbacks and shared game state.</li>
-  <li>Wrote custom functions for question selection, answer validation, scoring, and timers.</li>
-  <li>Built the pipeline that reads and parses the Excel question bank at runtime.</li>
-  <li>Debugged a large set of interconnected callbacks across multiple windows.</li>
-</ul>
+<h3>System Architecture</h3>
+<table>
+  <thead>
+    <tr><th>Subsystem</th><th>Implementation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Multi-Window UI</strong></td><td>5 connected App Designer views (Main Menu, Single Player, Multiplayer, Instructions, End Screen) managed via event-driven callbacks</td></tr>
+    <tr><td><strong>Runtime Data Pipeline</strong></td><td>Loads questions, answers, hints, and point values dynamically from Excel spreadsheets so content updates without touching code</td></tr>
+    <tr><td><strong>Gameplay Engine</strong></td><td>Handles question selection, answer validation, score tracking, difficulty-based timers, randomized Double Jeopardy, and turn-based multiplayer</td></tr>
+  </tbody>
+</table>
 
 <h3>What I Learned</h3>
 <p>
-How to organize a larger piece of software so it stays maintainable: separating content from code, keeping state consistent across windows, and debugging systems where one callback triggers many others.
+How to keep multi-window software maintainable by separating content from code, managing shared state cleanly across screens, and debugging interconnected callback chains.
 </p>
 
 <h3>Tools</h3>
@@ -154,49 +151,44 @@ How to organize a larger piece of software so it stays maintainable: separating 
     progress: "complete",
     years: [2024],
     tags: ["python", "ml", "tensorflow", "data", "research", "kaggle"],
-    thumbnail: "assets/projects/gravityspy-ml/thumbnail.png",
+    thumbnail: "assets/projects/gravityspy-ml/thumbnail.webp",
 
     summary:
       "Designed and benchmarked three multi-view CNN architectures to classify noise glitches in LIGO gravitational wave data, reaching 95.85% validation accuracy across 22 classes.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-Gravitational wave detectors like LIGO are so sensitive that non-astrophysical noise bursts ("glitches") can hide or mimic real signals. This research project developed deep learning models that classify these glitches from LIGO's O3 observing run, using four time-window views of each event to improve accuracy.
+Gravitational-wave detectors like LIGO are so sensitive that non-astrophysical noise bursts ("glitches") can hide or mimic real signals. This research project built and benchmarked multi-view deep learning models on LIGO's O3 observing run (<strong>22,000+ samples</strong>, <strong>22 glitch classes</strong>), fusing four spectrogram time windows (0.5 s, 1.0 s, 2.0 s, 4.0 s) per event.
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>95.85%</strong> validation accuracy (Early Fusion), the best of three architectures</li>
-  <li><strong>22,000+</strong> samples across <strong>22</strong> glitch classes</li>
-  <li><strong>4 views per sample</strong> (0.5 s, 1.0 s, 2.0 s, 4.0 s spectrograms)</li>
-  <li><strong>3 fusion strategies</strong> designed and compared head-to-head</li>
-</ul>
+<h3>Architecture Benchmark</h3>
+<table>
+  <thead>
+    <tr><th>Strategy</th><th>How the 4 Views Are Combined</th><th>Validation Accuracy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Early Fusion</strong></td><td>Combines four 224×224 spectrograms into one 448×448 composite image before feature extraction</td><td><strong>95.85%</strong></td></tr>
+    <tr><td><strong>Late Fusion</strong></td><td>Trains four independent CNNs and aggregates class probabilities via a custom fusion class</td><td>95.76%</td></tr>
+    <tr><td><strong>Intermediate Fusion</strong></td><td>Extracts per-view features separately, then merges through custom attention layers and Inception-Residual blocks</td><td>94.40%</td></tr>
+  </tbody>
+</table>
 
-<h3>What I Did</h3>
+<h3>What I Built</h3>
 <ul>
-  <li>Helped design and implement a four-input deep learning framework in TensorFlow/Keras.</li>
-  <li>Restructured the dataset and built the multi-view data pipeline.</li>
-  <li>Engineered custom NumPy-based data generators that assemble inputs on the fly during training, working around RAM limits that prevented loading the full dataset.</li>
-  <li>Developed and benchmarked three architectures:
-    <ul>
-      <li><strong>Early Fusion</strong> (95.85%): four 224×224 views combined into one 448×448 image before feature extraction.</li>
-      <li><strong>Late Fusion</strong> (95.76%): four independent CNNs with predictions combined by a custom fusion class.</li>
-      <li><strong>Intermediate Fusion</strong> (94.40%): per-view feature extraction merged through custom attention layers and Inception-Residual blocks.</li>
-    </ul>
-  </li>
-  <li>Evaluated models with confusion matrices and classification reports, using checkpointing and validation monitoring during training.</li>
+  <li>Helped design and implement the four-input deep learning framework in TensorFlow/Keras and restructured the multi-view dataset pipeline.</li>
+  <li>Engineered custom NumPy-based data generators to assemble multi-view batches on the fly during training, bypassing RAM limits that prevented loading the full dataset.</li>
+  <li>Evaluated architectures with confusion matrices, classification reports, checkpointing, and validation monitoring.</li>
 </ul>
 
 <h3>Key Takeaways</h3>
 <ul>
-  <li><strong>More complexity did not mean more accuracy.</strong> The most sophisticated model (Intermediate Fusion) scored lowest, while the simplest approach scored highest.</li>
-  <li><strong>Engineering constraints shape ML work.</strong> Memory limits forced a custom data-loading design, which was as important to the project as the model architecture.</li>
+  <li><strong>More complexity did not mean higher accuracy.</strong> Intermediate Fusion scored lowest despite attention and Inception-Residual blocks, while Early Fusion scored highest.</li>
+  <li><strong>Engineering constraints drive ML design.</strong> Building the memory-efficient data generator was just as critical as tuning the CNN architectures.</li>
 </ul>
 
 <h3>Tools</h3>
 <ul>
-  <li>Python, TensorFlow/Keras, NumPy, Kaggle</li>
-  <li>Multi-view CNNs, attention layers, Inception-Residual blocks, Adam optimizer, categorical cross-entropy</li>
+  <li>Python, TensorFlow/Keras, NumPy, Kaggle (multi-view CNNs, attention layers, Inception-Residual blocks, Adam, categorical cross-entropy)</li>
 </ul>`,
 
     media: [
@@ -223,35 +215,32 @@ Gravitational wave detectors like LIGO are so sensitive that non-astrophysical n
     progress: "complete",
     years: [2025, 2026],
     tags: ["web", "github", "git", "vscode"],
-    thumbnail: "assets/projects/portfolio-website/thumbnail.png",
+    thumbnail: "assets/projects/portfolio-website/thumbnail.webp",
 
     summary:
       "This site: a personal portfolio built from scratch in plain HTML, CSS, and JavaScript, with a data-driven project system and GitHub Pages deployment.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-A personal portfolio built from scratch to document my engineering work. I had no prior web development experience when I started; the goal was a fast, lightweight site that I fully control instead of a template or website builder.
+A personal portfolio built from scratch to document my engineering work. With no prior web development experience going in, the goal was a fast, lightweight site I fully control rather than a template or site builder.
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>No frameworks:</strong> plain HTML, CSS, and JavaScript</li>
-  <li><strong>Data-driven:</strong> every project page is generated from one structured data file, so adding a project means adding an entry, not writing a new page</li>
-  <li><strong>Rich media:</strong> embedded videos, PDFs, images, and interactive 3D CAD models</li>
-  <li><strong>Live deployment</strong> through GitHub Pages with Git version control</li>
-</ul>
-
-<h3>What I Did</h3>
-<ul>
-  <li>Designed the site layout, styling system, and project rendering logic.</li>
-  <li>Built a tag and color system that groups skills by domain across all projects.</li>
-  <li>Learned and debugged layout, rendering, styling, and deployment issues by working through documentation and iterating, using AI tools as a learning aid along the way.</li>
-  <li>Set up Git and GitHub for the first time for version control and hosting.</li>
-</ul>
+<h3>Site Architecture</h3>
+<table>
+  <thead>
+    <tr><th>Layer</th><th>How It Works</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Core Stack</strong></td><td>Vanilla HTML, CSS, and JavaScript—zero frameworks or external template builders</td></tr>
+    <tr><td><strong>Data-Driven Pages</strong></td><td>Every card and detail page renders dynamically from one structured file (<code>data.js</code>)</td></tr>
+    <tr><td><strong>Domain Tagging &amp; Views</strong></td><td>Color-coded skill domains, dynamic filters, and multi-track view switching for large projects</td></tr>
+    <tr><td><strong>Rich Media &amp; Hosting</strong></td><td>Supports images, videos, PDFs, interactive 3D embeds, and live deployment on GitHub Pages via Git</td></tr>
+  </tbody>
+</table>
 
 <h3>What I Learned</h3>
 <p>
-How to pick up an unfamiliar technology stack quickly, structure content so it scales, and ship a working product that I keep improving. Suggestions and feedback are always welcome by email.
+How to pick up an unfamiliar stack quickly, debug layout and rendering issues by iterating (using AI tools as a learning aid along the way), and structure content so the site scales cleanly. Feedback is always welcome by email.
 </p>`,
 
     media: [
@@ -271,34 +260,37 @@ How to pick up an unfamiliar technology stack quickly, structure content so it s
     progress: "complete",
     years: [2025, 2026],
     tags: ["solidworks", "drawings", "fea"],
-    thumbnail: "assets/projects/solidworks-model-mania/thumbnail.png",
+    thumbnail: "assets/projects/solidworks-model-mania/thumbnail.webp",
 
     summary:
       "Rebuilt 11 past SOLIDWORKS Model Mania® competition parts from technical drawings, with design changes and SimulationXpress stress studies, focusing on speed, accuracy, and robust design intent.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-SOLIDWORKS Model Mania® is a timed competition that mirrors real engineering work: model a part from a 2D drawing, then make engineering changes without the model breaking. I worked through past challenges from 2000 to 2010 to build speed and to practice building models that hold up under revision. More models will be added.
+SOLIDWORKS Model Mania® is a timed competition mirroring real engineering workflows: model a part from a 2D drawing, then apply engineering changes without breaking the feature tree. I worked through past challenges from 2000 to 2010 to sharpen modeling speed and design intent (more models will be added).
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>11 competition parts</strong> modeled from drawings, viewable as interactive 3D models below</li>
-  <li><strong>3 stress studies</strong> in SOLIDWORKS SimulationXpress (2008, 2009, 2010 challenges)</li>
-  <li>Phase 2 design changes applied without rebuild failures</li>
-</ul>
+<h3>Challenge Summary</h3>
+<table>
+  <thead>
+    <tr><th>Scope</th><th>Completed Work</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Parametric Parts</strong></td><td>11 competition parts (2000–2010) rebuilt from technical drawings with interactive 3D embeds below</td></tr>
+    <tr><td><strong>Design Revisions</strong></td><td>Applied Phase 2 engineering modifications cleanly without rebuild failures</td></tr>
+    <tr><td><strong>Stress Studies</strong></td><td>3 static FEA studies in SOLIDWORKS SimulationXpress (2008, 2009, 2010 Phase 2)</td></tr>
+  </tbody>
+</table>
 
-<h3>What I Did</h3>
+<h3>What I Focused On</h3>
 <ul>
-  <li>Read and interpreted the competition drawings, then built fully defined sketches and features to match every dimension.</li>
-  <li>Planned feature order and reference geometry so that later dimension changes would not break the model.</li>
-  <li>Rebuilt several parts more than once to make the feature tree cleaner, faster to rebuild, and easier to modify.</li>
-  <li>Ran static stress studies on the challenges that included a simulation phase.</li>
+  <li>Interpreted 2D engineering drawings and built fully defined sketches matching every dimension.</li>
+  <li>Ordered features and reference geometry deliberately so downstream edits wouldn't break the model, rebuilding parts multiple times to clean up rebuild speed and tree clarity.</li>
 </ul>
 
 <h3>What I Learned</h3>
 <p>
-The difference between drawing geometry and designing a model. A part that rebuilds cleanly after a design change takes planning: which features depend on which, what is referenced to what, and what an engineer is likely to change next.
+The difference between drawing geometry and designing a parametric model: planning parent-child dependencies, stable references, and anticipating what an engineer is likely to change next.
 </p>
 
 <h3>Tools</h3>
@@ -307,24 +299,36 @@ The difference between drawing geometry and designing a model. A part that rebui
 </ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/f37feab56b7545d6936064cdd8c11b58/embed", label: "Model Mania Challenge Year 2000 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/bd5c6a26b017411083a42fcb77556969/embed", label: "Model Mania Challenge Year 2001 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/5d4b0e20e80f429c9d4c5a85a70088f4/embed", label: "Model Mania Challenge Year 2002 Phase 1" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/24d459a510f640cea27b65921498faaf/embed", label: "Model Mania Challenge Year 2003 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/a61d88c7bafe470ea3129179c2770b86/embed", label: "Model Mania Challenge Year 2004 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/2648ce4a717448b0bca068dee78653a1/embed", label: "Model Mania Challenge Year 2005 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/04a08f17703345e6904d5b77e266ef70/embed", label: "Model Mania Challenge Year 2006 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/4e5e083e4d6942f98b80b5460f8055d1/embed", label: "Model Mania Challenge Year 2007 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/6eb9548f6f4943f8afefe9ad79b90085/embed", label: "Model Mania Challenge Year 2008 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2000_phase_1.glb", label: "Model Mania Challenge Year 2000 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2000_phase_2.glb", label: "Model Mania Challenge Year 2000 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2001_phase_1.glb", label: "Model Mania Challenge Year 2001 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2001_phase_2.glb", label: "Model Mania Challenge Year 2001 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2002_phase_1.glb", label: "Model Mania Challenge Year 2002 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2002_phase_2b.glb", label: "Model Mania Challenge Year 2002 Phase 2 (Revision B)" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2002_phase_2c.glb", label: "Model Mania Challenge Year 2002 Phase 2 (Revision C)" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2002_phase_2d.glb", label: "Model Mania Challenge Year 2002 Phase 2 (Revision D)" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2003_phase_1.glb", label: "Model Mania Challenge Year 2003 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2003_phase_2.glb", label: "Model Mania Challenge Year 2003 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2004_phase_1.glb", label: "Model Mania Challenge Year 2004 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2004_phase_2.glb", label: "Model Mania Challenge Year 2004 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2005_phase_1.glb", label: "Model Mania Challenge Year 2005 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2005_phase_2.glb", label: "Model Mania Challenge Year 2005 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2006_phase_1.glb", label: "Model Mania Challenge Year 2006 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2006_phase_2.glb", label: "Model Mania Challenge Year 2006 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2007_phase_1.glb", label: "Model Mania Challenge Year 2007 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2007_phase_2.glb", label: "Model Mania Challenge Year 2007 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2008_phase_1.glb", label: "Model Mania Challenge Year 2008 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2008_phase_2.glb", label: "Model Mania Challenge Year 2008 Phase 2" },
       { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania1.pdf", label: "SOLIDWORKS SimulationXpress Study 2008 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/af23c09f140449389042c7e066e2214c/embed", label: "Model Mania Challenge Year 2009 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2009_phase_1.glb", label: "Model Mania Challenge Year 2009 Phase 1" },
       { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania2.pdf", label: "SOLIDWORKS SimulationXpress Study 2009 Phase 2" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/67c1a5534ad14803b2af969f999e05ee/embed", label: "Model Mania Challenge Year 2010 Phase 2" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2010_phase_1.glb", label: "Model Mania Challenge Year 2010 Phase 1" },
+      { type: "model", src: "assets/projects/solidworks-model-mania/model_mania_2010_phase_2.glb", label: "Model Mania Challenge Year 2010 Phase 2" },
       { type: "pdf", src: "assets/projects/solidworks-model-mania/solidworks-model-mania3.pdf", label: "SOLIDWORKS SimulationXpress Study 2010 Phase 2" }
     ],
 
     attachments: [
-      { label: "SOLIDWORKS Project Files (.zip) [Coming Soon]", src: "assets/projects/solidworks-model-mania/solidworks-model-mania.zip" }
+      { label: "SOLIDWORKS Project Files", src: "https://drive.google.com/drive/folders/1zZmsFENRIyL0FQykY5lsh5Y1aBI9uVhx?usp=drive_link" }
     ]
   },
 
@@ -343,37 +347,34 @@ The difference between drawing geometry and designing a model. A part that rebui
 
     detailHTML: `<h2>Overview</h2>
 <p>
-HomeMe was built at the STEM Connect Hackathon (Fall 2025): a portable device that uses GPS to show new residents nearby community events and utility providers. The team built the hardware, backend, and touchscreen interface; <strong>my role was the mechanical design and fabrication of the enclosure</strong>.
+HomeMe was built in 48 hours at the STEM Connect Hackathon (Fall 2025): a portable GPS device showing new residents nearby community events and utility providers. While teammates handled backend APIs, electronics, and UI, <strong>I led the mechanical enclosure design and 3D fabrication</strong>.
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>48 hours</strong> from concept to a printed, assembled enclosure</li>
-  <li>Housed a <strong>Raspberry Pi, Arduino with GPS shield, wiring, and a touchscreen</strong></li>
-  <li><strong>Two materials:</strong> rigid PLA for structure, flexible TPU for the screen retainer</li>
-  <li>Printed without failures on limited material with no spare parts</li>
-</ul>
-
-<h3>What I Did</h3>
-<ul>
-  <li>Designed a modular enclosure in SOLIDWORKS built around reliable printing: flat surfaces for bed adhesion, no steep overhangs, and minimal supports.</li>
-  <li>Planned internal clearances for wiring, mounting points, and ventilation, keeping assembly fast.</li>
-  <li>Chose materials by function: PLA where stiffness mattered, TPU where the part needed to flex to hold the screen securely.</li>
-  <li>Added engraved branding (the team's panda mascot and the SASE logo) without adding print risk.</li>
-</ul>
+<h3>Enclosure Breakdown</h3>
+<table>
+  <thead>
+    <tr><th>Constraint / Feature</th><th>Engineering Approach</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Timeline &amp; Risk</strong></td><td>48 hours from concept to assembled enclosure—printed cleanly on the first run with zero spare material</td></tr>
+    <tr><td><strong>Packaged Hardware</strong></td><td>Modular housing fitting a Raspberry Pi, Arduino with GPS shield, internal wiring paths, ventilation, and touchscreen</td></tr>
+    <tr><td><strong>Material Segmentation</strong></td><td>Rigid <strong>PLA</strong> for dimensional stability and stiffness; flexible <strong>TPU</strong> to hold the touchscreen securely</td></tr>
+    <tr><td><strong>Printability &amp; Branding</strong></td><td>Flat bed-friendly faces, avoided overhangs/supports, plus engraved team panda mascot and SASE logo</td></tr>
+  </tbody>
+</table>
 
 <h3>What I Learned</h3>
 <p>
-Under a hard deadline with no second chances, design for manufacturing comes first. Every geometry choice was judged by whether it would print correctly the first time, which is the same trade-off engineers make when designing for any production process.
+Under a hard deadline with no second chances, design for manufacturing comes first. Every geometry decision was judged by whether it would print reliably the first time—the same trade-off engineers face in production.
 </p>
 
 <h3>Tools</h3>
 <ul>
-  <li>SOLIDWORKS, FDM 3D printing (PLA, TPU), design for additive manufacturing</li>
+  <li>SOLIDWORKS, FDM 3D printing (PLA, TPU), Design for Additive Manufacturing (DfAM)</li>
 </ul>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/53a7dbeee48447498cb29ee4433de224/embed?ui_theme=dark", label: "Interactive 3D Model" },
+      { type: "model", src: "assets/projects/home-me/home-me.glb", label: "Interactive 3D CAD: HomeMe Enclosure" },
       { type: "image", src: "assets/projects/home-me/home-me1.jpg", label: "Hackathon Presentation" },
       { type: "image", src: "assets/projects/home-me/home-me2.png", label: "CAD Snapshot" },
       { type: "image", src: "assets/projects/home-me/home-me3.png", label: "AI-Polished Render of the Final Product" }
@@ -388,137 +389,191 @@ Under a hard deadline with no second chances, design for manufacturing comes fir
   {
     id: "cubesat-digital-twin",
     title: "CubeSat Digital Twin",
-    subtitle: "From SOLIDWORKS CAD to Closed-Loop Attitude Control, Processor-in-the-Loop & 3D Telemetry",
+    subtitle: "3U Spacecraft Design, Attitude Control & Processor-in-the-Loop Testing",
     status: "highlighted",
+    featured: true,
     progress: "in-progress",
-    years: [2026],
-    tags: ["solidworks", "matlab", "digitaltwin", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "arduino", "research"],
-    thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.jpeg",
+    years: [2025, 2026],
+    tags: ["solidworks", "gdt", "dfma", "drawings", "matlab", "digitaltwin", "quaternion", "adcs", "ekf", "pdcontrol", "actuators", "arduino", "research"],
+    thumbnail: "assets/projects/cubesat-digital-twin/thumbnail.webp",
 
     summary:
-      "An end-to-end digital twin of a 3U CubeSat: SOLIDWORKS CAD feeds real mass properties into a MATLAB rotational dynamics engine, closed-loop EKF + PD attitude control, Arduino processor-in-the-loop testing, and 3D telemetry visualization.",
+      "A 3U CubeSat designed down to the last screw, then taught to point itself: a 255-piece SOLIDWORKS assembly, a MATLAB attitude simulation, and the same controller running on a real Arduino.",
 
-    detailHTML: `<h2>Overview</h2>
-<p><strong>Active development: this project is a work in progress.</strong></p>
+    // Uses the Overview text below, so there is only one copy to edit
+    get detailHTML() { return this.views[0].detailHTML; },
+
+    views: [
+      {
+        id: "overview",
+        label: "Overview",
+        detailHTML: `<div class="project-guide">
+  <strong>Pick your track:</strong>
+  <button type="button" class="inline-view-link" data-switch-view="cad">Design &amp; Build</button> or
+  <button type="button" class="inline-view-link" data-switch-view="controls">Controls, Simulation &amp; Robotics</button>
+</div>
+
+<h2>One Satellite, Three Connected Parts</h2>
 <p>
-A digital twin lets engineers test spacecraft attitude control in simulation before building hardware. This project models a 3U CubeSat from the mechanical design up: a SOLIDWORKS assembly supplies real mass and inertia properties, a MATLAB physics engine simulates rotation-only rigid-body dynamics, and closed-loop flight software stabilizes and points the satellite under disturbances—verified both in pure simulation and with an Arduino Uno running processor-in-the-loop over USB serial.
+How do you test a satellite before it exists? I started this digital twin in 2025 to find out. The CAD sets the mass and inertia, the simulation flies it, and a real microcontroller steers it.
 </p>
-
-<h3>At a Glance</h3>
 <ul>
-  <li><strong>Full 3U CubeSat CAD</strong> to CubeSat Design Specification, with real materials (Al 6061-T6, FR-4)</li>
-  <li><strong>Mass properties from CAD</strong> (mass, center of mass, full inertia tensor) feed directly into the simulation</li>
-  <li><strong>Closed-loop flight software:</strong> Extended Kalman Filter (star tracker + gyroscope) and PD attitude controller driving reaction wheels and magnetorquers</li>
-  <li><strong>150-second mission test:</strong> 120° slew from rest, 10⁻⁴ N·m disturbance injection, and recovery to ~0.5° pointing error</li>
-  <li><strong>Arduino Uno processor-in-the-loop:</strong> 1,000-packet serial link check and closed-loop 45° slew matching MATLAB within 8.0 × 10⁻⁷ deg (settling in 21.9 s vs. 15 s goal)</li>
+  <li><strong>Design:</strong> 255 pieces, 50 unique parts, 19 drawing sheets, 3.46 kg</li>
+  <li><strong>Simulate:</strong> a 120° turn to within 1° of the target in about 24 s, with noisy sensors</li>
+  <li><strong>Test on hardware:</strong> an Arduino Uno matched the MATLAB controller to within a millionth of a degree</li>
 </ul>
 
-<h3>What I've Built So Far</h3>
-<ol>
-  <li>
-    <strong>Hardware (CAD):</strong>
-    Modeled the complete satellite in SOLIDWORKS: structural chassis, avionics stack, solar arrays, payload enclosure, and ADCS module. Realistic material assignments give the true mass distribution instead of an idealized rigid body.
-  </li>
-  <li>
-    <strong>Physics engine (rotation-only):</strong>
-    Programmed the rotational rigid-body dynamics directly in MATLAB using Euler's equations and quaternion kinematics. The model simulates 3-axis rotational motion only (no orbital trajectory or atmospheric/magnetic environment model); external disturbances are applied as injected test torques.
-  </li>
-  <li>
-    <strong>Flight software:</strong>
-    An Extended Kalman Filter fuses noisy star tracker and gyroscope readings; a PD controller computes the torque needed for three-axis pointing; and actuator logic splits it between reaction wheels (precision pointing) and magnetorquers (momentum dumping).
-  </li>
-  <li>
-    <strong>Closed-loop &amp; processor-in-the-loop simulation:</strong>
-    Connected the flight software and dynamics engine in a time-stepped loop, then ran the controller on an Arduino Uno in a <strong>processor-in-the-loop</strong> setup over USB serial—where MATLAB sends the simulated state and waits for each torque reply (without real physical sensor or actuator signals). Both the MATLAB/Arduino code and the two controller fixes were developed with substantial AI assistance.
-  </li>
-  <li>
-    <strong>3D visualization:</strong>
-    Fed the simulated attitude telemetry into a MATLAB Aerospace Toolbox viewer that animates the CAD model's 3D attitude motion, confirming that the quaternion math translates into the expected physical maneuvers.
-  </li>
-</ol>
+<h3>What's Next</h3>
+<ul>
+  <li>Cut settling time from 21.9 s to my 15 s goal</li>
+  <li>Structural FEA for launch loads and vibration</li>
+  <li>Sun tracking, ground station tracking, and detumbling</li>
+</ul>
 
-<h3>Measured Results</h3>
+<h3>My Role and AI Use</h3>
+<p>
+I set the requirements, built the frame, panels, layout, fasteners, and custom subsystems in SOLIDWORKS (referencing manufacturer CAD/specs only for COTS wheels, radio, and avionics), and ran the MATLAB and Arduino work.
+</p>
+<p><small>Student project, not built or reviewed for flight. Some purchased units use manufacturer CAD models, which belong to their owners.</small></p>`
+      },
+      {
+        id: "cad",
+        label: "Design & Build",
+        aspectFilter: "cad",
+        detailHTML: `<h2>A Full Satellite in a 10 × 10 × 34 cm Frame</h2>
+<p>
+A telescope, three reaction wheels, three magnetorquers, a star tracker, and the full avionics stack share one 3U aluminum frame, split into three modular bays clamped on M3 threaded rods.
+</p>
+<ul>
+  <li><strong>Scale &amp; effort:</strong> 255 pieces (50 unique parts), ~150 hours of SOLIDWORKS work since 2025</li>
+  <li><strong>19 drawing sheets:</strong> ASME Y14.5-2018 GD&amp;T, hole tables, assembly torque schedule, exploded view, and 50-item BOM</li>
+  <li><strong>Materials &amp; hardware:</strong> 6061-T6 frame &amp; spacers, 316/A2 stainless rods &amp; fasteners (M1.6–M3), PEEK bushings</li>
+</ul>
+
+<h3>Spacecraft Architecture (3 Bays)</h3>
 <table>
   <thead>
-    <tr>
-      <th>Result</th>
-      <th>Value</th>
-    </tr>
+    <tr><th>Section</th><th>Hardware Inside</th><th>Key Details</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <td>120° slew, time to stay within 1°</td>
-      <td>About 24 s</td>
-    </tr>
-    <tr>
-      <td>Pointing error at the end of the 150 s test</td>
-      <td>About 0.5°</td>
-    </tr>
-    <tr>
-      <td>Peak error under a constant 10⁻⁴ N·m push on each axis</td>
-      <td>13.8°</td>
-    </tr>
-    <tr>
-      <td>Arduino serial link</td>
-      <td>1,000 packets, none lost</td>
-    </tr>
-    <tr>
-      <td>Arduino torque check against MATLAB</td>
-      <td>503 cases, worst difference 1.0 × 10⁻⁹ N·m</td>
-    </tr>
-    <tr>
-      <td>Arduino 45° slew, worst error over the last 10 s</td>
-      <td>0.147° (goal: 0.5°)</td>
-    </tr>
-    <tr>
-      <td>Arduino round trip</td>
-      <td>15.4 ms median, 39.6 ms worst (limit: 50 ms)</td>
-    </tr>
-    <tr>
-      <td>Arduino 45° slew settling time</td>
-      <td>21.9 s (goal: 15 s, not met)</td>
-    </tr>
+    <tr><td><strong>Payload Bay</strong></td><td>Earth-facing telescope concept &amp; camera electronics</td><td>56 mm aperture, 200 mm focal length, primary/secondary mirrors on 3 thin arms, light baffle (~8.6 m/px @ 500 km, not ray-traced)</td></tr>
+    <tr><td><strong>ADCS Bay</strong></td><td>3 reaction wheels, 3 magnetorquer rods, star tracker</td><td>50 mN·m·s wheels per axis; star tracker tilted 25° above +X away from Earth &amp; Sun; wheel/tracker plates &amp; brackets</td></tr>
+    <tr><td><strong>Avionics Bay</strong></td><td>Battery pack, EPS, OBC, radio, IMU/magnetometer, UHF antenna</td><td>4×18650 cells (~50 Wh); IMU ~12 cm from nearest wheel; 5 Sun sensors + 1 coarse sensor in antenna cover</td></tr>
+    <tr><td><strong>Structure &amp; Mechanisms</strong></td><td>3-piece side rails, 12 ribs, panels, 2 deployment switches</td><td>12 M3×84 threaded rods with 4 spacer sizes; SS plungers (6.94 mm stroke) in PEEK bushings; 146+ fasteners</td></tr>
   </tbody>
 </table>
 
-<h3>Simulation Test 1: Slew, Disturbance, and Recovery (150 s)</h3>
+<h3>CDS rev 14.1 Design Checks</h3>
+<table>
+  <thead>
+    <tr><th>Design check</th><th>Limit</th><th>CAD Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mass (with 80 g wiring allowance)</td><td>4 kg (my goal)</td><td>3.46 kg</td></tr>
+    <tr><td>Center of mass offset (X / Y / Z)</td><td>20 / 20 / 70 mm</td><td>0.2 / 0.4 / 23.3 mm</td></tr>
+    <tr><td>Parts past the rails</td><td>6.5 mm</td><td>5.5 mm</td></tr>
+    <tr><td>Interferences</td><td>None</td><td>None found</td></tr>
+  </tbody>
+</table>
+<p><small>Center of mass and rail limits: CubeSat Design Specification rev 14.1. Purchased units use published or estimated masses.</small></p>
+
+<h3>Design Decisions &amp; Drawing Specs</h3>
 <ul>
-  <li><strong>Initial slew:</strong> executing a 120° slew starting from rest, the controller rotated the satellite to the target attitude and stayed within 1° after about 24 s.</li>
-  <li><strong>Disturbance:</strong> a constant 10⁻⁴ N·m disturbance torque was injected on each axis, pushing peak pointing error to 13.8°.</li>
-  <li><strong>Recovery:</strong> the Extended Kalman Filter tracked the rate surge despite star tracker and gyro noise, and the controller reoriented and held pointing error at about 0.5° by the end of the 150 s run.</li>
+  <li><strong>Made it machinable:</strong> Split a one-piece wheel mount that couldn't be milled from one side into a flat plate and two identical brackets.</li>
+  <li><strong>Made it buildable:</strong> Checking every joint caught oversized tapped holes and rod clearances through PCBs before anything was built.</li>
+  <li><strong>Planned the assembly &amp; torque spec (Sheet 18):</strong> Magnetorquers install before the wheels that cover their screws; includes flat-table rail alignment and A2-70 stainless tightening torques (0.09–0.65 N·m) with low-outgassing threadlocker notes.</li>
 </ul>
+
+<h3>What I Modeled vs. COTS References</h3>
+<table>
+  <thead>
+    <tr><th>Work / Subsystem</th><th>Qty</th><th>Source / Reference</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Frame, ribs, panels, bottom plate, switch brackets &amp; mounts</td><td>–</td><td>Custom SOLIDWORKS CAD (with revisions on standard switch hardware)</td></tr>
+    <tr><td>Telescope concept, star tracker, Sun sensors (5), magnetorquers (3), IMU board, 4×18650 battery</td><td>12</td><td>Custom SOLIDWORKS CAD from typical published dimensions (no single vendor SKU)</td></tr>
+    <tr><td>Fasteners, nuts, washers, M3 threaded rods &amp; spacers</td><td>150+</td><td>Standard ISO/metric hardware modeled and sized across M1.6–M3</td></tr>
+    <tr><td>Reaction wheels (RW400, 50 mN·m·s)</td><td>3</td><td>COTS reference CAD: <strong>AAC Clyde Space</strong></td></tr>
+    <tr><td>Radio (Beacon S)</td><td>1</td><td>COTS reference CAD: <strong>ANT61</strong></td></tr>
+    <tr><td>EPS I, OBC, UHF Antenna III, 3U Solar Panels (×2)</td><td>5</td><td>COTS sizing &amp; published mass reference: <strong>EnduroSat</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>What's Next</h3>
+<p>Modal and launch-load FEA, starting with one-piece versus three-piece side frames.</p>
+<p><small>SOLIDWORKS · GD&amp;T (ASME Y14.5-2018) · DFMA. Not built yet; drawing tolerances are proposals. Referenced COTS designs and standard hardware belong to their respective owners.</small></p>`
+      },
+      {
+        id: "controls",
+        label: "Controls, Simulation & Robotics",
+        aspectFilter: "controls",
+        detailHTML: `<h2>From Noisy Sensors to a Steady Satellite</h2>
 <p>
-Attitude quaternions, body angular rates, reaction wheel speeds, and the Arduino processor-in-the-loop verification plots are shown in the media panel alongside the mission animation.
+The loop runs at 20 Hz: estimate the attitude, compute the torque, drive the wheels. The controller runs in MATLAB and on an Arduino Uno, so I can compare the two step by step.
 </p>
-
-<h3>Next Steps</h3>
 <ul>
-  <li><strong>Meet the 15-second settling goal:</strong> the Arduino 45° slew settled in 21.9 s against a 15 s target, so the next priority is retuning the controller gains and actuator limits to bring settling time under 15 s.</li>
-  <li><strong>Simulink model:</strong> move the rotational dynamics and control into a modular Simulink framework for gain tuning and future physical hardware-in-the-loop testing.</li>
-  <li><strong>More missions:</strong> sun-tracking slews, ground-station target tracking, and detumbling maneuvers.</li>
-  <li><strong>Structural FEA:</strong> launch loads, random vibration, and modal analysis against standard CubeSat launch requirements.</li>
+  <li><strong>Dynamics:</strong> rigid-body rotation with quaternions, wheel momentum, gravity-gradient and drag torques, and a simplified magnetic field</li>
+  <li><strong>Estimation:</strong> a 7-state Extended Kalman Filter on star tracker and gyro data</li>
+  <li><strong>Control:</strong> quaternion PD on three reaction wheels, sized to match the CAD (8 mN·m, 50 mN·m·s each), with magnetorquers for momentum dumping</li>
+  <li><strong>Processor-in-the-loop:</strong> the Uno receives the simulated state over USB and sends back the torque</li>
 </ul>
 
-<h3>Tools</h3>
+<table>
+  <thead>
+    <tr><th>Test</th><th>Goal</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Uno: 45° slew, error after settling</td><td>0.5°</td><td>0.151°</td></tr>
+    <tr><td>Uno: reply time, 1,200 steps</td><td>Under 50 ms</td><td>15.4 ms median, 20.3 ms worst</td></tr>
+    <tr><td>Uno compared with MATLAB</td><td>Match</td><td>Within 7.3 × 10⁻⁷ deg</td></tr>
+    <tr><td>Uno: 45° slew, settling time</td><td>15 s</td><td><strong>21.9 s, not met yet</strong></td></tr>
+    <tr><td>Simulation: 120° slew to within 1°</td><td>–</td><td>About 24 s</td></tr>
+    <tr><td>Simulation: peak error under a constant 10⁻⁴ N·m push per axis</td><td>–</td><td>11.8°</td></tr>
+  </tbody>
+</table>
+
+<h3>What Broke, and Why</h3>
 <ul>
-  <li>SOLIDWORKS (CAD, mass properties), MATLAB, MATLAB Aerospace Toolbox, Arduino Uno (USB serial processor-in-the-loop)</li>
-  <li>Quaternion rotational dynamics, Extended Kalman Filter, PD control, reaction wheel and magnetorquer allocation</li>
-</ul>`,
+  <li><strong>Wrong frame:</strong> the attitude error was computed in the inertial frame, but the wheels act in the body frame. Small turns looked fine; large ones didn't.</li>
+  <li><strong>Reversed cross product:</strong> momentum dumping was adding wheel momentum instead of removing it.</li>
+</ul>
+
+<h3>Limits and Next Steps</h3>
+<ul>
+  <li><strong>Settling time:</strong> retune the gains; the wheels still have torque and momentum to spare</li>
+  <li><strong>Constant pushes:</strong> PD alone leaves a steady error, so add integral action or a disturbance estimate</li>
+  <li><strong>Gyro bias:</strong> add it to the filter, which doesn't estimate it yet</li>
+  <li><strong>Hardware:</strong> move from a simulation that waits for the Uno to one that runs in real time, with real sensor and actuator signals</li>
+</ul>
+
+<h3>My Role & AI Use</h3>
+<p>
+I set the requirements & wrote and ran the MATLAB and Arduino tests. Used AI to organize the code better and fix bugs.
+</p>
+<p><small>MATLAB · Aerospace Toolbox · C++ on Arduino Uno. Rotation only; the orbit in the video is for display.</small></p>`
+      }
+    ],
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/05f3b9d144fb48cfae423ccf7d74dcc9/embed", label: "Interactive 3D CAD Model (Completed 3U Assembly)" },
-      { type: "sketchfab", src: "https://sketchfab.com/models/988333df49b84d5e8547e31b2508a53f/embed", label: "Interactive 3D CAD Model (Internal Avionics & Payload Stack)" },
-      { type: "video", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation Test 1: 120° Slew, Heavy Disturbance & Reorientation (150 s Run at 5x Speed)" },
-      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation Test 1: Attitude Quaternions, Body Rates & Reaction Wheel Speeds (150 s)" },
-      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-slew.png", label: "Arduino Uno Processor-in-the-Loop: 45° Slew Comparison vs. MATLAB" },
-      { type: "image", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-latency.png", label: "Arduino Uno Processor-in-the-Loop: USB Serial Round-Trip Latency (1,200 Steps)" }
+      { type: "website", aspect: "cad", src: "assets/projects/cubesat-digital-twin/cubesat-3d-viewer.html", label: "Interactive 3D CubeSat Explorer (255 Parts, Exploded View, Cutaway & Part Inspector) Built by Claude AI" },
+      { type: "model", aspect: "cad", up: "z", src: "assets/projects/cubesat-digital-twin/3U_CubeSat-Open.glb", label: "Interactive 3D CAD: Inside, Panels Removed" },
+      { type: "model", aspect: "cad", up: "z", src: "assets/projects/cubesat-digital-twin/3U_CubeSat.glb", label: "Interactive 3D CAD: Complete Satellite" },
+      { type: "video", aspect: "cad", src: "assets/projects/cubesat-digital-twin/cubesat-exploded-animation.mp4", label: "How 255 Pieces Go Together" },
+      { type: "image", aspect: "cad", src: "assets/projects/cubesat-digital-twin/cubesat-section.png", label: "Section View: Telescope, Attitude Control, Avionics" },
+      { type: "pdf", aspect: "cad", src: "assets/projects/cubesat-digital-twin/cubesat-drawings.pdf", label: "Engineering Drawings, 19 Sheets" },
+      { type: "image", aspect: "cad", src: "assets/projects/cubesat-digital-twin/cubesat-exploded.png", label: "Exploded View: 50 Unique Parts" },
+      { type: "video", aspect: "controls", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.mp4", label: "Simulation: 120° Slew, Disturbance & Recovery (150 s at 2x Speed)" },
+      { type: "image", aspect: "controls", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-slew.png", label: "Arduino vs. MATLAB: 45° Slew" },
+      { type: "image", aspect: "controls", src: "assets/projects/cubesat-digital-twin/cubesat-arduino-latency.png", label: "Arduino Reply Time: 1,200 Steps, None Over 50 ms" },
+      { type: "image", aspect: "controls", src: "assets/projects/cubesat-digital-twin/cubesat-digital-twin1.png", label: "Simulation: Attitude, Body Rates & Wheel Speeds" }
     ],
 
     attachments: [
-      { label: "CAD Assembly Files (.zip) [Coming Soon]", src: "" },
-      { label: "Digital Twin System Architecture Document (.pdf) [Coming Soon]", src: "" }
+      { aspect: "cad", label: "Download Engineering Drawings, 19 Sheets (.pdf)", src: "assets/projects/cubesat-digital-twin/cubesat-drawings.pdf" },
+      { aspect: "controls", label: "COMING SOON -- MATLAB & Arduino Code (GitHub Repository)", src: "" }
     ]
   },
+
 
   {
     id: "active-suspension-quarter-car",
@@ -528,67 +583,55 @@ Attitude quaternions, body angular rates, reaction wheel speeds, and the Arduino
     progress: "complete",
     years: [2026],
     tags: ["matlab", "statespace", "electromech", "data"],
-    thumbnail: "assets/projects/active-suspension-quarter-car/thumbnail.png",
+    thumbnail: "assets/projects/active-suspension-quarter-car/thumbnail.webp",
 
     summary:
       "Modeled, identified, and simulated a 2-DOF quarter-car suspension with an electromechanical voice coil actuator in MATLAB. A shaped actuator voltage cut peak body motion by 32% and RMS vibration by 38% compared with the passive suspension.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson University (teammate names omitted for privacy). We modeled a vehicle suspension from first principles, extracted its real parameters from test data, and then added an electromechanical <strong>voice coil actuator</strong> to see how much active control could improve the ride when the car hits a 5 cm road bump.
+A team project (teammate names omitted for privacy). We modeled a 2-DOF quarter-car suspension from first principles, identified real physical parameters from test data, and added an electromechanical <strong>voice coil actuator</strong> to study active ride control over a 5 cm road bump.
 </p>
 
-<h3>At a Glance</h3>
-<ul>
-  <li><strong>32% lower</strong> peak body displacement with a −24 V actuator pulse</li>
-  <li><strong>47% smaller</strong> rebound and <strong>38% lower</strong> RMS vibration with a shaped, time-varying voltage</li>
-  <li><strong>10% lower</strong> peak tire deflection, so road holding improved as well as ride comfort</li>
-  <li>Suspension parameters identified from test data: <i>k</i>₁ = 16,776 N/m, <i>b</i>₁ = 2,498 N·s/m, damping ratio ζ = 0.431</li>
-  <li>961-case design-space sweep mapping peak body motion across stiffness and damping</li>
-</ul>
+<h3>Measured Results &amp; Identified Parameters</h3>
+<table>
+  <thead>
+    <tr><th>Metric / Parameter</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>−24 V actuator pulse</strong></td><td><strong>32% lower</strong> peak body displacement vs. passive suspension</td></tr>
+    <tr><td><strong>Shaped ±24 V profile</strong></td><td><strong>47% smaller</strong> rebound, <strong>38% lower</strong> RMS vibration, <strong>10% lower</strong> peak tire deflection</td></tr>
+    <tr><td><strong>Identified suspension stiffness (<i>k</i>₁)</strong></td><td>16,776 N/m (least-squares fit to static loading data)</td></tr>
+    <tr><td><strong>Identified damping (<i>b</i>₁) &amp; ratio (ζ)</strong></td><td>2,498 N·s/m, ζ = 0.431 (logarithmic decrement across 4 decay cycles)</td></tr>
+    <tr><td><strong>Design-space sweep</strong></td><td>961-case sweep across stiffness &amp; damping (minimum peak motion near 2× nominal damping)</td></tr>
+  </tbody>
+</table>
 
-<h3>What Was Done</h3>
-<ol>
-  <li>
-    <strong>Modeling from first principles:</strong>
-    Derived the coupled equations of motion for the car body (<i>m</i>₁ = 500 kg) and wheel (<i>m</i>₂ = 15 kg) using free-body diagrams and Newton's second law, then rewrote them as a 4-state model in standard state-space form (<b>ẋ</b> = <b>Ax</b> + <b>Bu</b>).
-  </li>
-  <li>
-    <strong>Parameter identification from test data:</strong>
-    Found the suspension stiffness with a least-squares fit to static loading data, and the damping with the logarithmic decrement of a measured free-vibration decay. The peak ratios stayed constant across all four cycles, which confirmed that a viscous damping model fits.
-  </li>
-  <li>
-    <strong>Simulation and sensitivity studies:</strong>
-    Simulated the response to a 0.05 m road bump and repeated it with the stiffness and damping each increased and decreased tenfold. A finer sweep showed the nominal damping is <em>not</em> the optimum: peak body motion is lowest at about 2× the nominal damping.
-  </li>
-  <li>
-    <strong>Electromechanical actuator modeling:</strong>
-    Added a voice coil actuator in parallel with the suspension. It is modeled with a Lorentz force (<i>F<sub>a</sub></i> = α<i>i<sub>a</sub></i>), a back-EMF voltage (<i>e</i><sub>emf</sub> = α(<i>ẏ</i>₁ − <i>ẏ</i>₂)), and a coil circuit equation from Kirchhoff's voltage law. The coil current becomes a fifth state, giving a coupled electrical–mechanical model with two inputs and three outputs.
-  </li>
-  <li>
-    <strong>Control strategy:</strong>
-    Compared five constant voltages (−24 V to +24 V) against the passive suspension. Then designed a shaped voltage profile: −24 V during the bump, then +24 V to catch the rebound, with the switching time tuned by a parameter sweep.
-  </li>
-  <li>
-    <strong>Visualization pipeline:</strong>
-    Built a single MATLAB script that reproduces every result and automatically renders the animations, design-space map, pole map, frequency response, and summary dashboard shown here.
-  </li>
-</ol>
+<h3>Modeling &amp; Control Pipeline</h3>
+<table>
+  <thead>
+    <tr><th>Stage</th><th>What Was Done</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Mechanical Model</strong></td><td>Derived coupled equations for car body (<i>m</i>₁ = 500 kg) and wheel (<i>m</i>₂ = 15 kg) into a 4-state model (<b>ẋ</b> = <b>Ax</b> + <b>Bu</b>)</td></tr>
+    <tr><td><strong>2. Sensitivity Sweeps</strong></td><td>Simulated a 0.05 m road bump across 0.1× / 1× / 10× stiffness and damping variations plus a finer 961-case sweep</td></tr>
+    <tr><td><strong>3. Voice Coil Coupling</strong></td><td>Added Lorentz force (<i>F<sub>a</sub></i> = α<i>i<sub>a</sub></i>), back-EMF (<i>e</i><sub>emf</sub> = α(<i>ẏ</i>₁ − <i>ẏ</i>₂)), and Kirchhoff coil dynamics as a 5th state (2 inputs, 3 outputs)</td></tr>
+    <tr><td><strong>4. Control Strategy</strong></td><td>Benchmarked five constant voltages (−24 V to +24 V), then tuned a switching time (−24 V during bump, +24 V to catch rebound)</td></tr>
+    <tr><td><strong>5. Visualization</strong></td><td>Single MATLAB script reproducing all results, pole maps, transmissibility plots, animations (MP4/GIF), and dashboard</td></tr>
+  </tbody>
+</table>
 
 <h3>Key Engineering Insights</h3>
 <ul>
-  <li><strong>Passive design is always a compromise.</strong> A 10× softer spring cut peak motion by 30%, but the car would sag about 2.9 m under its own weight, which is impossible. Isolation has to be balanced against static deflection.</li>
-  <li><strong>The actuator adds damping even when switched off.</strong> With 0 V applied, the back-EMF drives current through the coil resistance, adding α²/<i>R<sub>w</sub></i> = 2,000 N·s/m of damping, nearly doubling the suspension's own.</li>
-  <li><strong>Timing matters more than magnitude.</strong> A constant voltage reduces the peak but leaves the rebound almost unchanged. Reversing the voltage at the right moment removes most of the rebound within the same ±24 V limit.</li>
-  <li><strong>Open-loop has limits.</strong> The shaped profile only works because the bump timing is known in advance. A real vehicle would need feedback, such as a voltage proportional to measured body velocity ("skyhook" control).</li>
+  <li><strong>Passive design is always a compromise.</strong> A 10× softer spring cut peak motion by 30%, but the car would sag ~2.9 m under its own weight—isolation must balance static deflection.</li>
+  <li><strong>The actuator damps even at 0 V.</strong> Back-EMF drives current through coil resistance, adding α²/<i>R<sub>w</sub></i> = 2,000 N·s/m of damping (nearly doubling the passive damper).</li>
+  <li><strong>Timing matters more than magnitude.</strong> Constant voltage cuts the initial peak but leaves rebound unchanged; reversing polarity at the tuned time suppresses rebound within the same ±24 V limit.</li>
+  <li><strong>Open-loop has limits.</strong> Pre-shaped voltage assumes bump timing is known; a real vehicle needs feedback such as velocity-proportional "skyhook" control.</li>
 </ul>
 
 <h3>Tools &amp; Methods</h3>
 <ul>
-  <li>MATLAB, Control System Toolbox (<code>ss</code>, <code>lsim</code>, <code>freqresp</code>, pole analysis)</li>
-  <li>State-space modeling of coupled electromechanical systems</li>
-  <li>System identification: least-squares regression, logarithmic decrement</li>
-  <li>Parametric sweeps, transmissibility analysis, and programmatic animation (MP4 and GIF export)</li>
+  <li>MATLAB, Control System Toolbox (<code>ss</code>, <code>lsim</code>, <code>freqresp</code>, pole analysis), state-space electromechanical modeling, least-squares &amp; logarithmic decrement ID, programmatic MP4/GIF export</li>
 </ul>`,
 
     media: [
@@ -623,68 +666,77 @@ A team project for <strong>EE/ME 324 Dynamical Systems</strong> at Clarkson Univ
   {
     id: "power-cleaner-cad-model",
     title: "Cordless Power Cleaner Reverse-Engineering",
-    subtitle: "Full-Scale Solid Modeling, Production Drawings & 3ds Max Animations",
+    subtitle: "SOLIDWORKS Modeling, GD&T Drawings & Two Product Configurations",
     status: "highlighted",
-    progress: "in-progress",
+    progress: "complete",
     years: [2026],
-    tags: ["solidworks", "drawings", "printing3d"],
-    thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.png",
+    tags: ["solidworks", "drawings", "gdt", "dfma"], // add "printing3d" back when a photo of the print is on the page
+    thumbnail: "assets/projects/power-cleaner-cad-model/thumbnail.webp",
 
     summary:
-      "Reverse-engineering a DeWalt cordless power cleaner into true-size SOLIDWORKS models, ANSI/ASME production drawings with GD&T, exploded assemblies with BOMs, and 3ds Max animations.",
+      "A DeWalt cordless power cleaner rebuilt as a full-size CAD assembly: 31 parts, two working configurations, and 16 drawings with GD&T.",
 
     detailHTML: `<h2>Overview</h2>
-<p><strong>Nearly complete: the full spray-wand assembly, two 3ds Max animations, and the engineering drawings package are live below, with remaining files and renders being added soon.</strong></p>
 <p>
-For <strong>ME 444</strong> at Clarkson University, I reverse-engineered a physical <strong>DeWalt cordless handheld power cleaner</strong>: measuring the commercial unit and rebuilding it as true-size, manufacturing-ready SOLIDWORKS models, then documenting it the way a production engineering team would. Brand logos and markings were intentionally altered in CAD rather than creating an exact copy of the OEM branding.
+For this project, I took a real <strong>DeWalt cordless power cleaner</strong> and rebuilt it as a full-size CAD assembly. The model opens up like the real product: two housing halves, a hinged battery box, a trigger, swappable nozzles, and the screws that hold it together—all measured using just a basic vernier caliper and a lot of intuition.
 </p>
 
-<h3>Scope</h3>
+<h3>Assembly Breakdown</h3>
+<table>
+  <thead>
+    <tr><th>Scope</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Total Parts</strong></td><td><strong>31 parts</strong> (22 detailed main parts from housing halves to labels + 9 internal stand-in parts)</td></tr>
+    <tr><td><strong>Configurations</strong></td><td><strong>2 configurations</strong> on one shared body &amp; nose socket: spray wand and soap bottle</td></tr>
+    <tr><td><strong>Fasteners &amp; Fit</strong></td><td><strong>17 screws</strong> standardized to two lengths, with matching posts, ribs, and tongue-and-groove seams</td></tr>
+    <tr><td><strong>Documentation</strong></td><td><strong>16 drawing sheets</strong> to ASME Y14.5-2018 GD&amp;T with dimensions, exploded views, and parts lists</td></tr>
+    <tr><td><strong>Effort</strong></td><td><strong>100+ hours</strong> of measurement, SOLIDWORKS 2026 modeling, fit iteration, and drafting</td></tr>
+  </tbody>
+</table>
+
+<h3>The Hard Parts</h3>
 <ul>
-  <li><strong>9 modeled components</strong> from real measurements:
-    <ul>
-      <li>Two-piece clam-shell housing with handle, trigger, vents, screw bosses, and ribbing (Parts 1–2)</li>
-      <li>Removable battery compartment with guide rails, latch, and contact interface (Parts 3–5)</li>
-      <li>Spray lance wand, angled nozzle, and detergent reservoir with functional threads (Parts 6–8)</li>
-      <li>Internal pump fittings, connectors, motor brackets, and O-rings (Part 9)</li>
-    </ul>
-  </li>
-  <li><strong>Mass properties</strong> for every part and assembly from assigned materials (mass, volume, surface area, center of mass)</li>
-  <li><strong>Production drawings</strong> to ANSI/ASME standards: third-angle projection, section views, dimensions, tolerances, and GD&amp;T</li>
-  <li><strong>Assemblies:</strong> an internal shell subassembly plus two full product configurations (spray wand and foam reservoir)</li>
-  <li><strong>Exploded views</strong> with balloon callouts and Bills of Materials</li>
-  <li><strong>3ds Max animations:</strong> multi-configuration assembly and operation sequences</li>
-  <li><strong>Extras:</strong> a scaled 3D-printed model, a technical marketing poster, and preliminary FEA stress analysis</li>
+  <li><strong>Making the housing close.</strong> The two halves, battery box, and back cover meet along curved edges—the back cover had to be refitted to both battery halves before seams lined up.</li>
+  <li><strong>Designing the inside, not just the shell.</strong> Built internal ribs, screw posts, and mounts plus simplified stand-in dummies for the motor, pump, hose, and control board to reserve packaging space.</li>
+  <li><strong>One nose, two attachments.</strong> The spray wand and soap head lock into the same socket, so both had to fit cleanly without modifying the housing.</li>
 </ul>
 
-<h3>Why It Matters</h3>
-<p>
-Reverse engineering a real product exercises the full design-documentation chain: measuring accurately, modeling complex ergonomic surfaces, building assemblies that fit together, and producing drawings someone else could manufacture from.
-</p>
-
-<h3>Still to Add</h3>
+<h3>What I Did &amp; Next Step</h3>
 <ul>
-  <li>Remaining interactive 3D subassembly and wash-bottle configuration embeds</li>
-  <li>Additional animation renders and scaled 3D-print / poster visuals</li>
-  <li>Final design report and downloadable CAD assembly files</li>
+  <li>Measured and photographed the physical unit with a vernier caliper, iterated through 100+ hours of SOLIDWORKS 2026 modeling and fit checks, and built the 16-sheet drawing package.</li>
+  <li>Built exploded-view animations and exported interactive 3D assemblies of all three configurations for the embedded Three.js CAD viewer.</li>
+  <li><strong>Next:</strong> Build a full-size 3D-printed prototype to test real-world fits and tolerances.</li>
+</ul>
+
+<h3>What I Learned</h3>
+<ul>
+  <li><strong>Individual parts look fine until you assemble them.</strong> Most of the real work happens at interfaces—curved seams, internal clearances, matching screw posts, and shared attachment sockets.</li>
+  <li><strong>Hand-measuring curved geometry teaches which dimensions matter most.</strong> With a vernier caliper, you lock down critical mating features first and fair the ergonomic shell around them.</li>
+  <li><strong>Design for assembly has to start early.</strong> Planning internal ribs, wall thicknesses, and two standardized screw lengths forces real-world manufacturing thinking from day one.</li>
+  <li><strong>2D drawings catch mistakes that 3D hides.</strong> Defining datums, section cuts, and GD&amp;T across 16 ASME Y14.5-2018 sheets forces inspectable, buildable geometry.</li>
 </ul>
 
 <h3>Tools</h3>
-<ul>
-  <li>SOLIDWORKS (parts, assemblies, drawings, mass properties), Autodesk 3ds Max, FDM 3D printing</li>
-</ul>`,
+<p>SOLIDWORKS, GD&amp;T (ASME Y14.5-2018), Three.js interactive 3D CAD viewer, image/video editing &amp; AI tools for animations</p>
+
+<p><em>Student learning project, a close reproduction with minor adjustments for structural integrity and ease of manufacturing, not an exact clone. Not affiliated with or endorsed by DeWalt; original logos were replaced with generic labels, and tolerances and materials are proposed estimates.</em></p>`,
 
     media: [
-      { type: "sketchfab", src: "https://sketchfab.com/models/f5b8eb7c18c64efdbb0951124c11deb0/embed", label: "Interactive 3D Assembly: Full Power Cleaner (Spray Wand Configuration)" },
-      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wand_Animation.mp4", label: "3ds Max Animation: Spray Wand Configuration" },
-      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wash_Bottle_Animation.mp4", label: "3ds Max Animation: Wash Bottle Configuration" },
-      { type: "pdf", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf", label: "Dimensioned 2D Engineering Drawings Package" },
-      { type: "image", src: "assets/projects/power-cleaner-cad-model/cordless-powercleaner1.jpg", label: "Reference Unit: DeWalt Cordless Power Cleaner Being Reverse-Engineered" }
+      { type: "model", src: "assets/projects/power-cleaner-cad-model/power_cleaner_wand.glb", label: "Interactive 3D CAD: Full Assembly with Spray Wand" },
+      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wand_Animation.mp4", label: "Exploded Animation: Spray Wand" },
+      { type: "video", src: "assets/projects/power-cleaner-cad-model/Power_Cleaner_Wash_Bottle_Animation.mp4", label: "Exploded Animation: Soap Bottle" },
+      { type: "image", src: "assets/projects/power-cleaner-cad-model/inside-view.png", label: "Inside the Housing: Ribs, Screw Posts, and Simplified Internals" },
+      { type: "image", src: "assets/projects/power-cleaner-cad-model/exploded-view.png", label: "Exploded View with 22 Main Parts" },
+      { type: "model", src: "assets/projects/power-cleaner-cad-model/power_cleaner_wand_exploded.glb", label: "Interactive 3D CAD: Exploded View (22 Main Parts)" },
+      { type: "model", src: "assets/projects/power-cleaner-cad-model/power_cleaner_wash_bottle.glb", label: "Interactive 3D CAD: Soap Bottle Configuration" },
+      { type: "pdf", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf", label: "Engineering Drawings, 16 Sheets" },
+      { type: "image", src: "assets/projects/power-cleaner-cad-model/cordless-powercleaner1.jpg", label: "The Real Unit" }
     ],
 
     attachments: [
-      { label: "Engineering Drawings Package (.pdf)", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf" },
-      { label: "SOLIDWORKS Assembly Files (.zip) [Coming Soon]", src: "" }
+      { label: "Engineering Drawings (.pdf)", src: "assets/projects/power-cleaner-cad-model/power-cleaner-engineering-drawings.pdf" },
+      { label: "CAD Files and Drawings (Google Drive)", src: "https://drive.google.com/drive/folders/17i7bI6iEFLhvOIJzZPWwP_9PMgufyOaG?usp=drive_link" }
     ]
   },
 
@@ -696,61 +748,57 @@ Reverse engineering a real product exercises the full design-documentation chain
     progress: "complete",
     years: [2026],
     tags: ["ansys", "fea", "matlab", "data"],
-    thumbnail: "assets/projects/truss-fea-analysis/thumbnail.png",
+    thumbnail: "assets/projects/truss-fea-analysis/thumbnail.webp",
 
     summary:
       "Compared Pratt, Warren, and Flat trusses across 3 aerospace materials and 4 member sizes using a MATLAB virtual-work solver and ANSYS FEA. The two methods agreed within 2% across all 60 cases.",
 
     detailHTML: `<h2>Overview</h2>
 <p>
-Aerospace structures have to be strong and light at the same time, because every extra kilogram costs fuel. This project for <strong>AE 350 Aerospace Structures I</strong> at Clarkson University asked a practical design question: <em>how do truss geometry, member size, member shape, and material each change how a structure deflects and how close it gets to failure?</em>
-</p>
-<p>
-I analyzed three common truss layouts (16 m span, 100 kN center load) two independent ways, by hand-derived theory in MATLAB and by finite element analysis in ANSYS, then used each method to check the other.
+Aerospace structures must be strong and light because every extra kilogram costs fuel. I analyzed three truss layouts (16 m span, 100 kN center load, pin-and-roller supports) across <strong>60 parametric cases</strong> using two independent methods: hand-derived virtual work in MATLAB and beam FEA in ANSYS Static Structural.
 </p>
 
-<h3>At a Glance</h3>
+<h3>Truss Layout Comparison (16 m Span, 100 kN Load)</h3>
+<table>
+  <thead>
+    <tr><th>Truss Layout</th><th>Center Deflection</th><th>Peak Axial Stress</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Pratt Truss</strong></td><td><strong>5.94 mm</strong> (lowest)</td><td><strong>50.93 MPa</strong> (tied lowest)</td><td>Best overall stiffness &amp; stress performance</td></tr>
+    <tr><td><strong>Warren Truss</strong></td><td>6.45 mm</td><td>58.81 MPa (15% higher)</td><td>Shorter 3.46 m depth and no vertical members</td></tr>
+    <tr><td><strong>Flat Truss</strong></td><td>6.96 mm</td><td>50.93 MPa (tied lowest)</td><td>Highest deflection across the three layouts</td></tr>
+  </tbody>
+</table>
+
+<h3>Parametric Study &amp; Validation Summary</h3>
+<table>
+  <thead>
+    <tr><th>Metric / Sweep</th><th>Finding</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>MATLAB vs. ANSYS Agreement (60 cases)</strong></td><td><strong>&lt; 2% error</strong> in deflection and <strong>&lt; 0.1% error</strong> in stress</td></tr>
+    <tr><td><strong>Materials (3 aerospace alloys)</strong></td><td>ASTM A36 steel was stiffest; Ti-6Al-4V titanium carried <strong>3.5× more load</strong> before yielding than steel (1,728 kN vs. 491 kN), alongside 6061-T6 aluminum</td></tr>
+    <tr><td><strong>Cross-Section Size (4 sizes, 2 shapes)</strong></td><td>Doubling member size (15 → 30 mm) cut both deflection and stress by ~<strong>75%</strong> at 4× material cost</td></tr>
+  </tbody>
+</table>
+
+<h3>Workflow</h3>
 <ul>
-  <li><strong>60 load cases</strong> across 3 truss types, 3 materials, 4 stiffness values, and 4 member sizes in 2 cross-section shapes</li>
-  <li><strong>&lt; 2% error</strong> in deflection and <strong>&lt; 0.1% error</strong> in stress between MATLAB and ANSYS</li>
-  <li><strong>Pratt truss performed best:</strong> lowest deflection (5.94 mm vs. 6.45 mm Warren and 6.96 mm Flat) and tied for lowest peak stress (50.93 MPa vs. 58.81 MPa Warren)</li>
-  <li><strong>Titanium carried 3.5× more load</strong> before yielding than steel (1,728 kN vs. 491 kN), while steel was the stiffest</li>
-  <li><strong>Doubling member size</strong> (15 → 30 mm) cut both deflection and stress by about <strong>75%</strong>, at the cost of 4× the material</li>
+  <li><strong>Analytical Solver (MATLAB):</strong> Built a general method-of-joints + unit-load (virtual work) solver to find every member force, center deflection, and critical yield load (script developed with AI assistance, then reviewed and validated against FEA).</li>
+  <li><strong>FEA &amp; Reporting (ANSYS):</strong> Modeled all 60 cases across 3 layouts, 3 materials, 4 stiffness values, and circular/square sections in ANSYS Workbench, then cross-checked percent error and documented findings in a technical paper and presentation.</li>
 </ul>
-
-<h3>What was done</h3>
-<ol>
-  <li>
-    <strong>Defined the study:</strong>
-    Set up Pratt, Warren, and Flat trusses with identical span, supports (pin and roller), and loading, then planned parameter sweeps over Young's modulus (ASTM A36 steel, 6061-T6 aluminum, Ti-6Al-4V titanium), circular radius, and square half-length.
-  </li>
-  <li>
-    <strong>Analytical solver (MATLAB):</strong>
-    Built a solver that assembles the method-of-joints equilibrium equations for any truss layout, finds every member force, computes center deflection with the unit-load (virtual work) method, and scales to each material's yield strength to find the critical load. The script was developed with AI assistance, then reviewed, and validated against the FEA results.
-  </li>
-  <li>
-    <strong>Finite element analysis (ANSYS):</strong>
-    Modeled all three trusses as beam structures in ANSYS Static Structural and ran every parameter combination to extract deflection, member stress, and yield load.
-  </li>
-  <li>
-    <strong>Validation and reporting:</strong>
-    Compared the two methods case by case with percent error, plotted both on shared axes, and wrote a technical paper and presentation on the findings.
-  </li>
-</ol>
 
 <h3>Key Engineering Insights</h3>
 <ul>
-  <li><strong>Stiffness and strength are different properties.</strong> Changing Young's modulus changed deflection but left stress unchanged, because member forces in a statically determinate truss depend only on geometry and load. Steel was the stiffest, yet titanium was by far the strongest.</li>
-  <li><strong>Layout alone changes performance.</strong> With identical members and material, the Warren truss stressed its members 15% more than the Pratt, purely because of how its diagonals route the load.</li>
-  <li><strong>Check where an improvement really comes from.</strong> Square members looked 21.5% better than circular ones, but they also carry 27% more area. Most of the gain is extra material, not the shape.</li>
-  <li><strong>Knowing what the model leaves out.</strong> The study did not include structural mass or compressive buckling, which are critical for real aerospace trusses. Strength-to-weight ratios and Euler buckling limits are the natural next step.</li>
+  <li><strong>Stiffness and strength are separate properties.</strong> Changing Young's modulus changed deflection while leaving stress identical in a statically determinate truss—steel was stiffest, titanium was strongest.</li>
+  <li><strong>Geometry routes load.</strong> With identical members and material, the Warren truss carried 15% higher peak stress purely due to diagonal layout and shorter depth.</li>
+  <li><strong>Normalize shape gains by area.</strong> Square sections looked 21.5% better than circular ones, largely because they carry 27% more cross-sectional area.</li>
+  <li><strong>Know model limits.</strong> This study excluded structural self-weight and compressive Euler buckling—both essential next steps for aerospace sizing.</li>
 </ul>
 
 <h3>Tools &amp; Methods</h3>
 <ul>
-  <li>ANSYS Workbench (Static Structural, beam elements), MATLAB</li>
-  <li>Method of joints, unit-load / virtual work deflection, yield-load scaling</li>
-  <li>Verification by independent methods, parametric studies, technical writing and presentation</li>
+  <li>ANSYS Workbench (Static Structural, beam elements), MATLAB, method of joints, virtual work deflection, yield-load scaling</li>
 </ul>`,
 
     media: [

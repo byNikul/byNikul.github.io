@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D CAD Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #0f172a 0%, #020617 85%);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      user-select: none;
+    }
+
+    #canvas-host {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #canvas-host:active {
+      cursor: grabbing;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: #22d3ee;
+      color: #22d3ee;
+    }
+
+    .hud-btn.active {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.16);
+      color: #22d3ee;
+    }
+
+    .hud-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      color: #94a3b8;
+      font-size: 11px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(2, 6, 23, 0.88);
+      transition: opacity 0.25s ease;
+    }
+
+    .loader-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader-label {
+      font-size: 12px;
+      color: #22d3ee;
+      letter-spacing: 0.4px;
+    }
+
+    .loader-track {
+      width: min(260px, 70vw);
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #22d3ee, #a855f7);
+      transition: width 0.12s ease;
+    }
+
+    .loader-error {
+      max-width: 420px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #f87171;
+    }
+
+    @media (max-width: 640px) {
+      .hud-hint {
+        font-size: 10px;
+        max-width: calc(100vw - 24px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./three/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div class="hud-top">
+    <button type="button" class="hud-btn" id="btn-light">Light: Orbit</button>
+    <button type="button" class="hud-btn" id="btn-reset">Reset View</button>
+    <button type="button" class="hud-btn active" id="btn-spin">Auto-Spin</button>
+    <button type="button" class="hud-btn" id="btn-wire">Wireframe</button>
+  </div>
+
+  <div class="hud-hint">Drag: 360° Rotate &middot; Right-Drag: Pan &middot; Scroll: Zoom</div>
+
+  <div class="loader-overlay" id="loader">
+    <div class="loader-label" id="loader-text">Loading 3D CAD model...</div>
+    <div class="loader-track">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { ArcballControls } from "./three/ArcballControls.js";
+    import { GLTFLoader } from "./three/GLTFLoader.js";
+    import { DRACOLoader } from "./three/DRACOLoader.js";
+    import { MeshoptDecoder } from "./three/meshopt_decoder.module.js";
+    import { RoomEnvironment } from "./three/RoomEnvironment.js";
+
+    const host = document.getElementById("canvas-host");
+    const loaderOverlay = document.getElementById("loader");
+    const loaderText = document.getElementById("loader-text");
+    const loaderBar = document.getElementById("loader-bar");
+    const btnLight = document.getElementById("btn-light");
+    const btnReset = document.getElementById("btn-reset");
+    const btnSpin = document.getElementById("btn-spin");
+    const btnWire = document.getElementById("btn-wire");
+
+    const params = new URLSearchParams(window.location.search);
+    const rawModel = params.get("model") || "";
+    const upAxis = (params.get("up") || "y").toLowerCase();
+
+    function resolveModelUrl(path) {
+      if (!path) return "";
+      if (/^(https?:|data:|blob:|\/|\.)/i.test(path)) return path;
+      // glb-viewer.html sits in assets/vendor/, two levels below site root
+      return "../../" + path;
+    }
+
+    function showError(message) {
+      loaderBar.parentElement.style.display = "none";
+      loaderText.className = "loader-error";
+      loaderText.textContent = message;
+    }
+
+    const modelUrl = resolveModelUrl(rawModel);
+    if (!modelUrl) {
+      showError("No 3D model path specified.");
+      throw new Error("Missing model query parameter.");
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmremGenerator.dispose();
+
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x090d16, 0.3);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.5);
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.85);
+    rimLight.position.set(-5, 2.5, -5.5);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xa855f7, 0.95);
+    fillLight.position.set(-3.5, -4, 4);
+    scene.add(fillLight);
+
+    const LIGHT_PRESETS = [
+      {
+        name: "Orbit",
+        env: 0.22,
+        exposure: 1.08,
+        hemi: [0x93c5fd, 0x020617, 0.14],
+        key: [0xfffbeb, 3.6, [6, 5.5, 4]],
+        rim: [0x0ea5e9, 1.45, [-2, -6, -4]],
+        fill: [0x1d4ed8, 0.55, [-4, -3, 5]]
+      },
+      {
+        name: "Studio",
+        env: 0.38,
+        exposure: 1.02,
+        hemi: [0xdbeafe, 0x090d16, 0.28],
+        key: [0xfff5e6, 2.5, [4, 7, 5]],
+        rim: [0x38bdf8, 1.85, [-5, 2.5, -5.5]],
+        fill: [0xa855f7, 0.95, [-3.5, -4, 4]]
+      },
+      {
+        name: "CAD",
+        env: 0.88,
+        exposure: 1.0,
+        hemi: [0xf8fafc, 0x334155, 0.58],
+        key: [0xffffff, 1.35, [4, 7, 5]],
+        rim: [0x93c5fd, 0.65, [-5, 2.5, -5.5]],
+        fill: [0xcbd5e1, 0.5, [-3.5, -4, 4]]
+      }
+    ];
+    let presetIdx = 0;
+
+    function applyLightPreset(idx, scale = fitRadius || 1) {
+      const p = LIGHT_PRESETS[idx];
+      scene.environmentIntensity = p.env;
+      renderer.toneMappingExposure = p.exposure;
+      hemiLight.color.setHex(p.hemi[0]);
+      hemiLight.groundColor.setHex(p.hemi[1]);
+      hemiLight.intensity = p.hemi[2];
+      keyLight.color.setHex(p.key[0]);
+      keyLight.intensity = p.key[1];
+      keyLight.position.set(p.key[2][0] * scale, p.key[2][1] * scale, p.key[2][2] * scale);
+      rimLight.color.setHex(p.rim[0]);
+      rimLight.intensity = p.rim[1];
+      rimLight.position.set(p.rim[2][0] * scale, p.rim[2][1] * scale, p.rim[2][2] * scale);
+      fillLight.color.setHex(p.fill[0]);
+      fillLight.intensity = p.fill[1];
+      fillLight.position.set(p.fill[2][0] * scale, p.fill[2][1] * scale, p.fill[2][2] * scale);
+      btnLight.textContent = `Light: ${p.name}`;
+    }
+    applyLightPreset(0, 1);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.01, 2000);
+    camera.position.set(1.2, 0.9, 1.2);
+
+    // ArcballControls uses quaternion trackball math (no gimbal/pole lock)
+    const controls = new ArcballControls(camera, renderer.domElement, scene);
+    controls.setGizmosVisible(false);
+    controls.enableAnimations = true;
+    controls.enableGrid = false;
+    controls.cursorZoom = false;
+    controls.dampingFactor = 18;
+
+    const pivotGroup = new THREE.Group();
+    scene.add(pivotGroup);
+
+    let loadedRoot = null;
+    let fitRadius = 1;
+    let autoSpin = true;
+    let wireframeOn = false;
+    let pointerDown = false;
+
+    renderer.domElement.addEventListener("pointerdown", () => {
+      pointerDown = true;
+    });
+    window.addEventListener("pointerup", () => {
+      pointerDown = false;
+    });
+
+    function frameModel(root) {
+      // Convert Z-up exports (e.g., SolidWorks CAD assemblies) to Y-up when requested
+      root.rotation.x = upAxis === "z" ? -Math.PI / 2 : 0;
+      root.updateMatrixWorld(true);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      // Center model at origin inside pivotGroup
+      root.position.sub(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      fitRadius = maxDim;
+      applyLightPreset(presetIdx, maxDim);
+
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const aspect = Math.max(window.innerWidth / Math.max(window.innerHeight, 1), 0.5);
+      const vDist = (size.y / (2 * Math.tan(fovRad / 2))) * 1.38;
+      const hDist = (Math.max(size.x, size.z) * 1.45) / (2 * Math.tan(fovRad / 2) * aspect) * 1.25;
+      const dist = Math.max(vDist, hDist);
+
+      // SolidWorks Isometric (+X, +Y, +Z) viewing corner
+      const isoDir = new THREE.Vector3(1, 0.72, 1).normalize();
+      camera.near = Math.max(maxDim / 500, 0.001);
+      camera.far = maxDim * 120;
+      camera.position.copy(isoDir).multiplyScalar(dist);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+
+      controls.minDistance = maxDim * 0.12;
+      controls.maxDistance = maxDim * 12;
+      controls.update();
+      controls.saveState();
+    }
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("./three/draco/");
+    dracoLoader.setDecoderConfig({ type: "wasm" });
+
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+
+    window.addEventListener("unhandledrejection", ev => {
+      const msg = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason || "Unknown async error");
+      console.error("Unhandled:", ev.reason);
+      showError(`3D loader error: ${msg}`);
+    });
+
+    gltfLoader.load(
+      modelUrl,
+      gltf => {
+        try {
+          loadedRoot = gltf.scene;
+          pivotGroup.add(loadedRoot);
+          frameModel(loadedRoot);
+          loaderOverlay.classList.add("hidden");
+          dracoLoader.dispose();
+          console.log("GLB_LOADED_OK");
+        } catch (err) {
+          console.error(err);
+          showError(`Could not display 3D model (${err && err.message ? err.message : err}).`);
+        }
+      },
+      xhr => {
+        if (xhr.lengthComputable && xhr.total > 0) {
+          const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+          loaderBar.style.width = `${pct}%`;
+          loaderText.textContent = pct >= 100 ? "Decoding 3D CAD geometry..." : `Loading 3D CAD model... ${pct}%`;
+        } else {
+          const mb = (xhr.loaded / (1024 * 1024)).toFixed(1);
+          loaderText.textContent = `Loading 3D CAD model... ${mb} MB`;
+        }
+      },
+      err => {
+        console.error(err);
+        showError(`Could not load 3D model (${err && err.message ? err.message : "check console"}). Serve over http://localhost or HTTPS.`);
+      }
+    );
+
+    btnLight.addEventListener("click", () => {
+      presetIdx = (presetIdx + 1) % LIGHT_PRESETS.length;
+      applyLightPreset(presetIdx, fitRadius || 1);
+    });
+
+    btnReset.addEventListener("click", () => {
+      pivotGroup.rotation.set(0, 0, 0);
+      controls.reset();
+    });
+
+    btnSpin.addEventListener("click", () => {
+      autoSpin = !autoSpin;
+      btnSpin.classList.toggle("active", autoSpin);
+    });
+
+    btnWire.addEventListener("click", () => {
+      if (!loadedRoot) return;
+      wireframeOn = !wireframeOn;
+      btnWire.classList.toggle("active", wireframeOn);
+      loadedRoot.traverse(obj => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach(m => {
+          m.wireframe = wireframeOn;
+        });
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (loadedRoot && autoSpin && !pointerDown) {
+        pivotGroup.rotation.y += dt * 0.45;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

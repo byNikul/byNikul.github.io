@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .pdf-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pdf-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(2, 6, 23, 0.94);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .pdf-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pdf-status {
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .pdf-btn,
+    .pdf-raw {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pdf-btn:hover,
+    .pdf-raw:hover {
+      border-color: #22d3ee;
+      color: #22d3ee;
+    }
+
+    .pdf-pages {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-page-wrap {
+      position: relative;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .pdf-page-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pdf-msg {
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .pdf-msg.error {
+      color: #f87171;
+    }
+
+    @media (max-width: 480px) {
+      .pdf-bar {
+        padding: 6px 8px;
+        font-size: 10px;
+      }
+
+      .pdf-pages {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .pdf-btn,
+      .pdf-raw {
+        padding: 4px 6px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pdf-shell">
+    <div class="pdf-bar">
+      <span class="pdf-status" id="pdf-status">Loading PDF...</span>
+      <div class="pdf-group">
+        <button type="button" class="pdf-btn" id="zoom-out" title="Zoom out">-</button>
+        <button type="button" class="pdf-btn" id="zoom-fit" title="Fit width">Fit</button>
+        <button type="button" class="pdf-btn" id="zoom-in" title="Zoom in">+</button>
+        <a class="pdf-raw" id="pdf-raw" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+      </div>
+    </div>
+    <div class="pdf-pages" id="pdf-pages">
+      <div class="pdf-msg" id="pdf-msg">Loading document...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as pdfjsLib from "./pdfjs/pdf.min.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdfjs/pdf.worker.min.mjs";
+
+    const pagesEl = document.getElementById("pdf-pages");
+    const statusEl = document.getElementById("pdf-status");
+    const rawEl = document.getElementById("pdf-raw");
+    const msgEl = document.getElementById("pdf-msg");
+
+    const rawFile = new URLSearchParams(window.location.search).get("file") || "";
+    function resolveFileUrl(path) {
+      if (!path) return "";
+      if (/^(https?:|data:|blob:|\/|\.)/i.test(path)) return path;
+      return "../../" + path;
+    }
+
+    const pdfUrl = resolveFileUrl(rawFile);
+    if (!pdfUrl) {
+      msgEl.className = "pdf-msg error";
+      msgEl.textContent = "No PDF file specified.";
+      throw new Error("Missing file parameter");
+    }
+    rawEl.href = pdfUrl;
+
+    let pdfDoc = null;
+    let zoomMultiplier = 1;
+    let basePageBoxes = [];
+    let renderToken = 0;
+    let io = null;
+
+    function getFitScale(pageWidthPts) {
+      const availWidth = Math.max(pagesEl.clientWidth - 28, 180);
+      return (availWidth / pageWidthPts) * zoomMultiplier;
+    }
+
+    async function renderPageSlot(slot, pageNum, token) {
+      if (!pdfDoc || slot.dataset.rendered === String(token)) return;
+      slot.dataset.rendered = String(token);
+
+      const page = await pdfDoc.getPage(pageNum);
+      if (token !== renderToken) return;
+
+      const baseVp = page.getViewport({ scale: 1 });
+      const cssScale = getFitScale(baseVp.width);
+      const vp = page.getViewport({ scale: cssScale });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      slot.style.width = `${Math.floor(vp.width)}px`;
+      slot.style.height = `${Math.floor(vp.height)}px`;
+
+      let canvas = slot.querySelector("canvas");
+      if (!canvas) {
+        canvas = document.createElement("canvas");
+        slot.appendChild(canvas);
+      }
+      canvas.width = Math.max(1, Math.floor(vp.width * dpr));
+      canvas.height = Math.max(1, Math.floor(vp.height * dpr));
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    }
+
+    function updateVisiblePageIndicator() {
+      const slots = [...pagesEl.querySelectorAll(".pdf-page-wrap")];
+      if (!slots.length || !pdfDoc) return;
+      const viewMid = pagesEl.scrollTop + pagesEl.clientHeight * 0.35;
+      let active = 1;
+      for (const s of slots) {
+        if (s.offsetTop <= viewMid) active = Number(s.dataset.page);
+      }
+      statusEl.textContent = `Page ${active} / ${pdfDoc.numPages}`;
+    }
+
+    function rebuildLayout() {
+      if (!pdfDoc) return;
+      renderToken++;
+      const token = renderToken;
+      if (io) io.disconnect();
+
+      const prevScrollRatio = pagesEl.scrollHeight > 0 ? pagesEl.scrollTop / pagesEl.scrollHeight : 0;
+      pagesEl.innerHTML = "";
+
+      const slots = basePageBoxes.map((dims, idx) => {
+        const cssScale = getFitScale(dims.width);
+        const w = Math.floor(dims.width * cssScale);
+        const h = Math.floor(dims.height * cssScale);
+        const wrap = document.createElement("div");
+        wrap.className = "pdf-page-wrap";
+        wrap.dataset.page = String(idx + 1);
+        wrap.style.width = `${w}px`;
+        wrap.style.height = `${h}px`;
+        pagesEl.appendChild(wrap);
+        return wrap;
+      });
+
+      io = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              renderPageSlot(entry.target, Number(entry.target.dataset.page), token);
+            }
+          });
+        },
+        { root: pagesEl, rootMargin: "450px 0px" }
+      );
+      slots.forEach(s => io.observe(s));
+
+      // Immediately render first 2 pages so initial load never waits
+      renderPageSlot(slots[0], 1, token);
+      if (slots[1]) renderPageSlot(slots[1], 2, token);
+
+      if (prevScrollRatio > 0) {
+        pagesEl.scrollTop = prevScrollRatio * pagesEl.scrollHeight;
+      }
+      updateVisiblePageIndicator();
+    }
+
+    pagesEl.addEventListener("scroll", updateVisiblePageIndicator, { passive: true });
+
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      zoomMultiplier = Math.min(2.5, +(zoomMultiplier + 0.25).toFixed(2));
+      rebuildLayout();
+    });
+
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      zoomMultiplier = Math.max(0.5, +(zoomMultiplier - 0.25).toFixed(2));
+      rebuildLayout();
+    });
+
+    document.getElementById("zoom-fit").addEventListener("click", () => {
+      zoomMultiplier = 1;
+      rebuildLayout();
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => rebuildLayout(), 160);
+    });
+
+    try {
+      pdfDoc = await pdfjsLib.getDocument(pdfUrl).promise;
+      statusEl.textContent = `Page 1 / ${pdfDoc.numPages}`;
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i);
+        const vp = page.getViewport({ scale: 1 });
+        basePageBoxes.push({ width: vp.width, height: vp.height });
+      }
+      rebuildLayout();
+    } catch (err) {
+      console.error(err);
+      pagesEl.innerHTML = `<div class="pdf-msg error">Could not render PDF inline (${err && err.message ? err.message : "error"}). Use Open &nearr; above to view directly.</div>`;
+      statusEl.textContent = "PDF error";
+    }
+  </script>
+</body>
+</html>
