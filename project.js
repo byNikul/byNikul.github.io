@@ -182,10 +182,7 @@ container.innerHTML = `
 
     <div class="media-header">
       <span>MEDIA VIEWPORT</span>
-      <div class="media-header-actions">
-        <a class="media-newtab" id="open-media-tab" href="#" target="_blank" rel="noopener noreferrer" title="Open full-tab media viewer">OPEN IN NEW TAB ↗</a>
-        <button class="media-expand" id="expand-media" title="Expand">⤢</button>
-      </div>
+      <a class="media-expand-link" id="open-media-full" href="#" title="Open full media viewer">EXPAND ⤢</a>
     </div>
 
     <div class="media-viewport" id="media-frame"></div>
@@ -217,7 +214,7 @@ const mediaFrame = document.getElementById("media-frame");
 const mediaLabel = document.getElementById("media-label");
 const mediaControls = document.getElementById("media-controls");
 const projectDetail = document.getElementById("project-detail");
-const openMediaTab = document.getElementById("open-media-tab");
+const openMediaFull = document.getElementById("open-media-full");
 
 function updateMedia() {
   const item = activeMediaList[currentMediaIndex] || activeMediaList[0];
@@ -225,8 +222,8 @@ function updateMedia() {
 
   mediaFrame.innerHTML = renderMediaItem(item);
 
-  if (openMediaTab) {
-    openMediaTab.href = buildMediaGalleryUrl(
+  if (openMediaFull) {
+    openMediaFull.href = buildMediaGalleryUrl(
       project.id,
       activeView ? activeView.id : null,
       currentMediaIndex
@@ -319,33 +316,4 @@ if (nextBtn) {
       (currentMediaIndex + 1) % activeMediaList.length;
     updateMedia();
   };
-}
-
-// ================================
-// 🖥 MEDIA EXPAND LOGIC
-// ================================
-
-const expandBtn = document.getElementById("expand-media");
-const mediaWrapper = document.getElementById("media-wrapper");
-
-if (expandBtn && mediaWrapper) {
-  expandBtn.addEventListener("click", () => {
-    mediaWrapper.classList.toggle("expanded");
-    document.body.classList.toggle("media-open");
-
-    // Toggle icon
-    if (mediaWrapper.classList.contains("expanded")) {
-      expandBtn.textContent = "✕";
-    } else {
-      expandBtn.textContent = "⤢";
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      mediaWrapper.classList.remove("expanded");
-      document.body.classList.remove("media-open");
-      expandBtn.textContent = "⤢";
-    }
-  });
 }
